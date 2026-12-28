@@ -1,73 +1,50 @@
 # ScottyGoldenBell
 
-A multilingual, collector-first putter catalogue built with Next.js App Router, React Server Components, TypeScript, Tailwind CSS, Neon Postgres, and Drizzle ORM. Traditional Chinese is the default; Simplified Chinese and English are supported at equivalent URLs.
+ScottyGoldenBell is a private golf collection with a searchable catalogue, inquiries, customer interest lists and an owner console. It uses Next.js App Router, TypeScript, Tailwind CSS, Neon Postgres and Drizzle ORM.
 
-The initial release is intentionally not commerce: there is no cart, checkout, payment processing, stock quantity, customer login, or runtime image upload.
+The public site supports English (`/en`), Traditional Chinese (`/zh-hant`) and Simplified Chinese (`/zh-hans`). The root URL uses a saved language preference, then visitor region. A new local session defaults to English.
 
 ## Local development
 
-Requirements: Node.js 22 and npm.
+Use npm with Node.js 22.13 or newer in the 22.x series, or Node.js 24 or later. If the project root has no `.env` file, copy `.env.example` to `.env`. On Windows use `Copy-Item .env.example .env` in PowerShell. Keep local credentials out of Git.
 
 ```bash
-cp .env.example .env.local
 npm ci
-npm run admin:hash
-npm run db:migrate
-npm run db:seed
 npm run dev
 ```
 
-The admin setup command asks you to enter the password twice, writes its hash to `ADMIN_PASSWORD_HASH`, and generates `ADMIN_SESSION_SECRET` when needed. Restart the development server after changing the admin password. Never commit environment files.
+Open [localhost:3000](http://localhost:3000). Leave `DATABASE_URL` empty to browse the built-in sample collection. Images load from Picsum. In this mode, the inquiry form shows a confirmation without saving the message. Customer sign-up and database writes are disabled.
 
-## Customer accounts
+### Owner login
 
-Customer signup is powered by Better Auth and is separate from owner access. Generate a dedicated secret with `openssl rand -base64 32`, then add it to `.env.local`:
+Run `npm run admin:hash`, enter your password twice, then restart the server and open [the admin login](http://localhost:3000/admin/login). The command saves a bcrypt hash and generates a session secret if needed. It updates `.env.local` if that file exists, otherwise it updates `.env`. Next.js gives values in `.env.local` priority, including empty strings.
 
-```env
-BETTER_AUTH_SECRET="paste-the-generated-value-here"
-BETTER_AUTH_URL="http://localhost:3000"
-```
+### Persistent data and customer accounts
 
-Customer accounts require `DATABASE_URL`. Apply the included migrations with `npm run db:migrate`, restart the app, then use `/en/account/signup` (or the equivalent localized URL). Better Auth stores password hashes—not plaintext passwords—in `customer_account`. Customer sessions, profile preferences, and interest lists use their own customer tables; the existing environment-password admin login is unchanged.
-
-The default language and public contact channels are managed in **Admin → Settings**. The language controls both the root homepage redirect and the owner console; visitors can still switch between Traditional Chinese, Simplified Chinese, and English. Contact email, WhatsApp, WeChat, Instagram, and Xiaohongshu settings are stored in Postgres and no longer use public environment variables, so `DATABASE_URL` must be configured.
+1. Set `DATABASE_URL` to a **development** Neon branch. The app uses the Neon HTTP driver.
+2. Set `BETTER_AUTH_URL` to the local origin, normally `http://localhost:3000`. If `BETTER_AUTH_SECRET` is empty, generate a separate secret with `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"` and save it in `.env`.
+3. Run `npm run db:migrate`. To populate a fresh development branch, optionally run `npm run db:seed`. The seed replaces matching catalogue records, translations and image lists. Keep it away from production data.
+4. Restart the server. Try [customer signup](http://localhost:3000/en/account/signup) or open **Admin → Settings** to manage the console language and public contact channels.
 
 ### Product images
 
-The admin product editor uploads JPEG, PNG, and WebP files directly to Cloudinary with a short-lived, server-signed request. Add `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` to `.env.local` and to the deployment environment. The API secret is server-only. Neon stores the delivered URL, dimensions, ordering, and Cloudinary asset key; the image bytes remain in Cloudinary. Removing an image and saving the record also removes the managed Cloudinary asset.
+To test uploads, set `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET` for a development Cloudinary account. The admin editor uploads JPEG, PNG and WebP files with a short-lived signed request. Postgres stores image metadata. Removing an image and saving a product can delete the corresponding Cloudinary asset.
 
-Without `DATABASE_URL`, the public site uses clearly identified development seed records and Picsum placeholder images. Database mutations remain unavailable, except that inquiry submission reports success locally to support interface review. Configure Neon before accepting real inquiries.
-
-## Neon setup
-
-Create the production Neon project in AWS Asia Pacific (Singapore), copy its connection string to `DATABASE_URL`, then run the Drizzle migration and seed commands. The app uses `@neondatabase/serverless` with `drizzle-orm/neon-http`; browsers never connect to Neon.
-
-Before production, replace every Picsum URL with repository images under `public/images/putters/[slug]/`, review all seed copy, delete the development sample inquiry, and leave development testimonials unpublished.
-
-## Quality gates
+## Checks
 
 ```bash
 npm run lint
 npm run typecheck
 npm test
 npm run build
+npx playwright install chromium --only-shell
 npm run test:e2e
 ```
 
-Authenticated Playwright tests require a disposable Neon branch plus `E2E_ADMIN_PASSWORD`; destructive test records should never target production.
+The public Playwright tests expect the built-in sample catalogue. Run them with `DATABASE_URL` empty. The authenticated write test requires a disposable Neon branch and `E2E_ADMIN_PASSWORD` in the test process environment.
 
 ## Deployment
 
-The app reads only standard environment variables and avoids platform-specific storage or request APIs. Recommended settings for Tencent EdgeOne Pages, Vercel, or Netlify:
+For Tencent EdgeOne Pages, Vercel or Netlify, select Next.js at the repository root, install dependencies with `npm ci` and build with `npm run build`. For standard Node hosting, run `npm run start` after building.
 
-- Node.js 22
-- Install: `npm ci`
-- Build: `npm run build`
-- Framework: Next.js
-- Root directory: repository root
-
-For standard Node hosting, run `npm ci`, `npm run build`, then `npm run start`. Environment variable changes require a redeploy on most managed platforms.
-
-## Image transition
-
-Version one stores image URLs and metadata in Postgres. The repository adapter validates local public paths and development Picsum URLs. Replace placeholders with paths such as `/images/putters/atelier-01/01-front.webp`; product components do not need to change when a future S3, COS, R2, or Blob adapter is introduced.
+Configure production secrets and URLs separately. The recommended Neon region is AWS Asia Pacific (Singapore). Apply migrations and verify the published catalogue images and contact details before accepting inquiries. Replace Picsum placeholders with managed Cloudinary images or local files such as `public/images/putters/atelier-01/01-front.webp`.

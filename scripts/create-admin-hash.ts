@@ -1,5 +1,6 @@
 import { hash } from "bcryptjs";
 import { randomBytes } from "node:crypto";
+import { existsSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { createInterface } from "node:readline/promises";
@@ -25,7 +26,9 @@ async function main() {
   if (password.length < 12) throw new Error("Use at least 12 characters.");
   if (password !== confirmation) throw new Error("Passwords do not match. Run the command again.");
 
-  const envPath = join(process.cwd(), ".env.local");
+  // A new .env.local copied from the template would shadow settings in .env.
+  const envFile = existsSync(".env.local") ? ".env.local" : ".env";
+  const envPath = join(process.cwd(), envFile);
   let env: string;
   try {
     env = await readFile(envPath, "utf8");
@@ -42,7 +45,7 @@ async function main() {
   }
   await writeFile(envPath, env.endsWith("\n") ? env : `${env}\n`, { mode: 0o600 });
 
-  console.log("Admin login configured in .env.local.");
+  console.log(`Admin login configured in ${envFile}.`);
   console.log("Restart the development server, then sign in with the password you just entered.");
 }
 main().catch((error) => { console.error(error instanceof Error ? error.message : error); process.exit(1); });

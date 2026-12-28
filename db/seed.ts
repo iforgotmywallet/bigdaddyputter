@@ -1,3 +1,4 @@
+import { loadEnvConfig } from "@next/env";
 import { eq } from "drizzle-orm";
 import { catalogSeedItems } from "@/db/catalog-seed-items";
 import { getDb } from "@/db/client";
@@ -8,6 +9,10 @@ import type { Locale } from "@/lib/types";
 const locales: Locale[] = ["zh-hant", "zh-hans", "en"];
 
 async function seedCatalog() {
+  loadEnvConfig(process.cwd(), process.env.NODE_ENV !== "production");
+  if (!process.env.DATABASE_URL) {
+    throw new Error("Set DATABASE_URL to a development database before seeding. The sample catalogue needs no seed step.");
+  }
   const db = getDb();
 
   for (const category of DEFAULT_CATALOG_CATEGORIES) {
