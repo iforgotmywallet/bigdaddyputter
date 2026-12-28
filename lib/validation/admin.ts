@@ -48,9 +48,10 @@ const adminImageSchema = z.object({
   height: z.number().int().positive().max(20000).nullable().optional(),
 });
 
-const adminImagesSchema = z.string().max(50_000).transform((value, context) => {
+const adminImagesSchema = z.string().trim().max(50_000).transform((value, context) => {
+  if (!value) return undefined;
   try {
-    const parsed = z.array(adminImageSchema).max(12).safeParse(JSON.parse(value || "[]"));
+    const parsed = z.array(adminImageSchema).max(12).safeParse(JSON.parse(value));
     if (parsed.success) return parsed.data;
     context.addIssue({ code: "custom", message: "The product image list is invalid." });
   } catch {
@@ -59,11 +60,19 @@ const adminImagesSchema = z.string().max(50_000).transform((value, context) => {
   return z.NEVER;
 });
 
-const optionalShortText = (max: number) => z.string().trim().max(max).optional().default("");
-const optionalNumber = (minimum: number, maximum: number) => z.literal("").or(z.coerce.number().min(minimum).max(maximum)).optional().default("");
-const optionalInteger = (minimum: number, maximum: number) => z.literal("").or(z.coerce.number().int().min(minimum).max(maximum)).optional().default("");
-const priceAmountSchema = z.literal("").or(z.string().trim().regex(/^\d{1,9}(?:\.\d{1,2})?$/));
-const optionalDate = z.string().trim().refine((value) => !value || /^\d{4}-\d{2}-\d{2}$/.test(value)).optional().default("");
+// A blank field explicitly clears a value. Omit unusable optional details from
+// the update instead of rejecting the entire listing or writing invalid data.
+const optionalShortText = (max: number) => z.string().trim().max(max).optional().catch(undefined);
+const optionalMeasurement = (schema: z.ZodNumber) => z.preprocess(
+  (value) => typeof value === "string" ? value.trim() && Number(value) : value,
+  z.literal("").or(schema).optional().catch(undefined),
+);
+const optionalNumber = (min: number, max: number) => optionalMeasurement(z.number().min(min).max(max));
+const optionalInteger = (min: number, max: number) => optionalMeasurement(z.number().int().min(min).max(max));
+const optionalDate = z.string().trim().pipe(z.literal("").or(z.iso.date())).optional().catch(undefined);
+const priceAmountSchema = z.string().trim().regex(/^\d{1,8}(?:\.\d{1,2})?$/)
+  .refine((value) => Math.round(Number(value) * 100) <= 2_147_483_647)
+  .catch("");
 
 export const putterAdminSchema = z.object({
   id: z.string().uuid().optional(),
@@ -111,7 +120,7 @@ export const putterAdminSchema = z.object({
   conditionScore: optionalNumber(0, 10),
   location: optionalShortText(120),
   provenanceSummary: optionalShortText(5000),
-  titleZhHant: z.string().trim().min(1).max(180),
+  titleZhHant: optionalShortText(180),
   subtitleZhHant: optionalShortText(240),
   overviewZhHant: optionalShortText(6000),
   collectorNotesZhHant: optionalShortText(6000),
@@ -120,7 +129,7 @@ export const putterAdminSchema = z.object({
   includedItemsZhHant: optionalShortText(6000),
   seoTitleZhHant: optionalShortText(180),
   seoDescriptionZhHant: optionalShortText(320),
-  titleZhHans: z.string().trim().min(1).max(180),
+  titleZhHans: optionalShortText(180),
   subtitleZhHans: optionalShortText(240),
   overviewZhHans: optionalShortText(6000),
   collectorNotesZhHans: optionalShortText(6000),
@@ -129,7 +138,7 @@ export const putterAdminSchema = z.object({
   includedItemsZhHans: optionalShortText(6000),
   seoTitleZhHans: optionalShortText(180),
   seoDescriptionZhHans: optionalShortText(320),
-  titleEn: z.string().trim().min(1).max(180),
+  titleEn: optionalShortText(180),
   subtitleEn: optionalShortText(240),
   overviewEn: optionalShortText(6000),
   collectorNotesEn: optionalShortText(6000),
@@ -138,15 +147,23 @@ export const putterAdminSchema = z.object({
   includedItemsEn: optionalShortText(6000),
   seoTitleEn: optionalShortText(180),
   seoDescriptionEn: optionalShortText(320),
-  status: z.enum(["available", "reserved", "sold", "display_only", "private"]),
-  priceMode: z.enum(["hidden", "amount", "on_request"]),
+  status: z.enum(["available", "reserved", "sold", "display_only", "private"]).catch("private"),
+  priceMode: z.enum(["hidden", "amount", "on_request"]).catch("hidden"),
   priceAmount: priceAmountSchema,
-  priceCurrency: z.string().trim().length(3).default("HKD"),
-  imagesJson: adminImagesSchema,
+  priceCurrency: z.string().trim().regex(/^[a-z]{3}$/i).catch("HKD"),
+  imagesJson: adminImagesSchema.optional(),
   isFeatured: z.boolean().default(false),
   isPublished: z.boolean().default(false),
 }).superRefine((data, context) => {
   if (data.priceMode === "amount" && data.priceAmount === "") {
     context.addIssue({ code: "custom", path: ["priceAmount"], message: "Enter an amount when the price is shown." });
   }
+}).transform((data) => {
+  const fallbackTitle = Array.from(`${data.brand} ${data.model}`).slice(0, 180).join("");
+  return {
+    ...data,
+    titleZhHant: data.titleZhHant || fallbackTitle,
+    titleZhHans: data.titleZhHans || fallbackTitle,
+    titleEn: data.titleEn || fallbackTitle,
+  };
 });

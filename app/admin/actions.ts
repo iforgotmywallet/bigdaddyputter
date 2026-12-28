@@ -62,15 +62,19 @@ function emptyToNull<T>(value: T | "") { return value === "" ? null : value; }
 export async function savePutterAction(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
   await requireAdmin();
   const editorMessages = getAdminMessages(adminLocaleFrom(formData)).putterEditor;
-  if (!hasDatabase()) return { status: "error", message: editorMessages.errors.databaseRequired };
   const result = putterAdminSchema.safeParse(toObject(formData));
-  if (!result.success) { const fields = result.error.flatten().fieldErrors; return { status: "error", message: editorMessages.errors.reviewFields, errors: Object.fromEntries(Object.keys(fields).map((key) => [key, editorMessages.errors.invalidField])) }; }
+  if (!result.success) {
+    const fields = result.error.flatten().fieldErrors;
+    if (fields.imagesJson) return { status: "error", message: editorMessages.errors.invalidImages };
+    return { status: "error", message: editorMessages.errors.reviewFields, errors: Object.fromEntries(Object.keys(fields).map((key) => [key, editorMessages.errors.invalidField])) };
+  }
+  if (!hasDatabase()) return { status: "error", message: editorMessages.errors.databaseRequired };
   const data = result.data; const db = getDb();
   const [selectedCategory] = await db.select({ id: catalogCategories.id, slug: catalogCategories.slug }).from(catalogCategories).where(and(eq(catalogCategories.id, data.catalogCategoryId), eq(catalogCategories.isActive, true))).limit(1);
   if (!selectedCategory) return { status: "error", message: editorMessages.errors.reviewFields, errors: { catalogCategoryId: editorMessages.errors.invalidField } };
   const isPutter = selectedCategory.slug === "putters";
   const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
-  const invalidImage = data.imagesJson.find((image) => !isApprovedImageSource(image.src, cloudName) || (image.storageKey && !isManagedCloudinaryKey(image.storageKey)));
+  const invalidImage = data.imagesJson?.find((image) => !isApprovedImageSource(image.src, cloudName) || (image.storageKey && !isManagedCloudinaryKey(image.storageKey)));
   if (invalidImage) return { status: "error", message: editorMessages.errors.invalidImages };
   const values = {
     slug: data.slug,
@@ -110,7 +114,7 @@ export async function savePutterAction(_previous: AdminActionState, formData: Fo
   const id = data.id ?? randomUUID();
   let previousImages: Array<{ storageKey: string | null }> = [];
   try {
-    previousImages = data.id ? await db.select({ storageKey: putterImages.storageKey }).from(putterImages).where(eq(putterImages.putterId, data.id)) : [];
+    previousImages = data.id && data.imagesJson ? await db.select({ storageKey: putterImages.storageKey }).from(putterImages).where(eq(putterImages.putterId, data.id)) : [];
     const putterMutation = data.id
       ? db.update(putters).set({ ...values, publishedAt: data.isPublished ? sql`coalesce(${putters.publishedAt}, now())` : null }).where(eq(putters.id, data.id))
       : db.insert(putters).values({ id, ...values, publishedAt: data.isPublished ? new Date() : null });
@@ -123,7 +127,10 @@ export async function savePutterAction(_previous: AdminActionState, formData: Fo
     const resetImages = db.delete(putterImages).where(eq(putterImages.putterId, id));
 
     // drizzle/neon-http batches execute as one non-interactive Neon transaction.
-    if (data.imagesJson.length) {
+    // Only an explicit image list replaces photos. An omitted list leaves them intact.
+    if (!data.imagesJson) {
+      await db.batch([putterMutation, translationZhHant, translationZhHans, translationEn]);
+    } else if (data.imagesJson.length) {
       const insertImages = db.insert(putterImages).values(data.imagesJson.map((image, index) => ({
         putterId: id, src: image.src, storageKey: image.storageKey || null,
         width: image.width || null, height: image.height || null,
@@ -138,7 +145,7 @@ export async function savePutterAction(_previous: AdminActionState, formData: Fo
     console.error("Could not save putter atomically", error);
     return { status: "error", message: editorMessages.errors.saveFailed };
   }
-  const retainedKeys = new Set(data.imagesJson.map((image) => image.storageKey).filter(Boolean));
+  const retainedKeys = new Set(data.imagesJson?.map((image) => image.storageKey).filter(Boolean));
   const removedKeys = previousImages.map((image) => image.storageKey).filter((key): key is string => Boolean(key) && !retainedKeys.has(key));
   try {
     const cleanup = await deleteUnreferencedCloudinaryImages(removedKeys);

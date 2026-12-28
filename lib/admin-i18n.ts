@@ -9,6 +9,7 @@ export interface AdminPutterEditorMessages {
   previewUnavailable: string;
   identity: string;
   identityIntro: string;
+  optionalDetails: string;
   playingSpecifications: string;
   playingSpecificationsIntro: string;
   categoryFields: {
@@ -176,7 +177,8 @@ const messages = {
     },
     putterEditor: {
       newEyebrow: "Catalogue / New", newTitle: "New collection item", editEyebrow: "Catalogue / Edit", preview: "View public page", previewUnavailable: "Public page unavailable while private",
-      identity: "Item identity", identityIntro: "Choose the main category first, then record the maker and exact item name. Use the optional subcategory for a series or specialist grouping.",
+      identity: "Item identity", identityIntro: "Required fields. You can save the item with just these details.",
+      optionalDetails: "Specifications, collector notes and translations (optional)",
       playingSpecifications: "Head and playing specifications", playingSpecificationsIntro: "Record the measurements and build details a player or serious collector will look for first.",
       categoryFields: {
         sections: {
@@ -191,7 +193,7 @@ const messages = {
         examples: { releaseEvent: "2026 U.S. Open / Open Championship", edition: "Limited Release / Gallery Exclusive", colorway: "Liberty Blue / Black–Pink", material: "SSS / leather / technical fabric", bagType: "Pathfinder stand bag", headcoverFit: "Blade / Mid-Round / Mallet", accessoryType: "Ball marker / pivot tool", galleryOrigin: "Gallery Encinitas / Club Cameron" },
       },
       collectorDetails: "Collector details", collectorDetailsIntro: "Document the accompanying pieces, authentication, condition, and internal source record.",
-      localizedContent: "Visitor-facing copy", localizedContentIntro: "Write naturally for each audience. Product names such as GSS, Circle T, Timeless, and TourType should normally remain unchanged.", localeEditorHint: "Title, notes, included items, and search copy",
+      localizedContent: "Visitor-facing copy", localizedContentIntro: "Leave a title blank to use the maker and model in that language.", localeEditorHint: "Title, notes, included items, and search copy",
       catalogueState: "Availability, price, and visibility", catalogueStateIntro: "Status describes the item. Publishing controls whether the record appears on the public site.",
       slug: "Public page address", slugHelp: "The final part of the page URL. Use lowercase words separated by hyphens; change only when necessary.", brand: "Maker", model: "Item name / model", modelFamily: "Series / product family", modelFamilyHelp: "Group related designs, such as Timeless, Pathfinder, Gentleman Jackpot, or Gallery markers.", catalogCategory: "Main category", category: "Optional subcategory", releaseYear: "Release year",
       traditionalChinese: "Traditional Chinese", simplifiedChinese: "Simplified Chinese", english: "English",
@@ -242,7 +244,8 @@ const messages = {
     },
     putterEditor: {
       newEyebrow: "收藏目錄 / 新增", newTitle: "新增藏品", editEyebrow: "收藏目錄 / 編輯", preview: "查看公開頁面", previewUnavailable: "未公開的草稿尚無公開頁面",
-      identity: "藏品識別資料", identityIntro: "先選擇主要分類，再填寫品牌及藏品名稱；系列或專門分組可填在選填的次分類。",
+      identity: "藏品識別資料", identityIntro: "為必填欄位。填妥以下資料即可儲存藏品。",
+      optionalDetails: "規格、收藏資料及多語文案（選填）",
       playingSpecifications: "桿頭與實打規格", playingSpecificationsIntro: "優先記錄球手與資深藏家最關心的尺寸、重量及組裝配置。",
       categoryFields: {
         sections: {
@@ -257,7 +260,7 @@ const messages = {
         examples: { releaseEvent: "2026 美國公開賽 / 英國公開賽", edition: "限量發售 / Gallery 限定", colorway: "Liberty Blue / 黑粉配色", material: "SSS / 皮革 / 機能布料", bagType: "Pathfinder 企袋", headcoverFit: "Blade / Mid-Round / Mallet", accessoryType: "球標 / Pivot Tool", galleryOrigin: "Gallery Encinitas / Club Cameron" },
       },
       collectorDetails: "收藏資料", collectorDetailsIntro: "記錄隨附配件、認證、品相，以及僅供內部查核的來源。",
-      localizedContent: "訪客頁面文案", localizedContentIntro: "三種語言應分別自然撰寫；GSS、Circle T、Timeless、TourType 等正式名稱一般毋須翻譯。", localeEditorHint: "標題、說明、隨附配件與搜尋摘要",
+      localizedContent: "訪客頁面文案", localizedContentIntro: "如未填寫某種語言的標題，系統會使用品牌及型號作為標題。", localeEditorHint: "標題、說明、隨附配件與搜尋摘要",
       catalogueState: "供應狀態、價格與公開設定", catalogueStateIntro: "供應狀態描述藏品本身；公開設定則決定訪客能否在網站看到此記錄。",
       slug: "公開頁面網址", slugHelp: "頁面網址最後一段。請使用小寫英文與連字號；非必要請勿更改。", brand: "品牌／製作者", model: "藏品名稱／型號", modelFamily: "系列／產品家族", modelFamilyHelp: "用於歸類相近設計，例如 Timeless、Pathfinder、Gentleman Jackpot 或 Gallery 球標。", catalogCategory: "主要分類", category: "選填次分類", releaseYear: "發售年份",
       traditionalChinese: "繁體中文", simplifiedChinese: "簡體中文", english: "英文",
@@ -308,7 +311,8 @@ const messages = {
     },
     putterEditor: {
       newEyebrow: "收藏目录 / 新增", newTitle: "新增藏品", editEyebrow: "收藏目录 / 编辑", preview: "查看公开页面", previewUnavailable: "未公开的草稿暂无公开页面",
-      identity: "藏品识别资料", identityIntro: "先选择主要分类，再填写品牌和藏品名称；系列或专门分组可填在选填的次分类。",
+      identity: "藏品识别资料", identityIntro: "为必填项。填写以下信息即可保存藏品。",
+      optionalDetails: "规格、收藏资料和多语言文案（选填）",
       playingSpecifications: "杆头与实打规格", playingSpecificationsIntro: "优先记录球手与资深藏家最关心的尺寸、重量及组装配置。",
       categoryFields: {
         sections: {
@@ -323,7 +327,7 @@ const messages = {
         examples: { releaseEvent: "2026 美国公开赛 / 英国公开赛", edition: "限量发售 / Gallery 限定", colorway: "Liberty Blue / 黑粉配色", material: "SSS / 皮革 / 功能布料", bagType: "Pathfinder 支架包", headcoverFit: "Blade / Mid-Round / Mallet", accessoryType: "球标 / Pivot Tool", galleryOrigin: "Gallery Encinitas / Club Cameron" },
       },
       collectorDetails: "收藏资料", collectorDetailsIntro: "记录随附配件、认证、品相，以及仅供内部核对的来源。",
-      localizedContent: "访客页面文案", localizedContentIntro: "三种语言应分别自然撰写；GSS、Circle T、Timeless、TourType 等正式名称通常无需翻译。", localeEditorHint: "标题、说明、随附配件与搜索摘要",
+      localizedContent: "访客页面文案", localizedContentIntro: "如果某种语言的标题留空，系统会使用品牌和型号作为标题。", localeEditorHint: "标题、说明、随附配件与搜索摘要",
       catalogueState: "供应状态、价格与公开设置", catalogueStateIntro: "供应状态描述藏品本身；公开设置决定访客能否在网站看到这条记录。",
       slug: "公开页面网址", slugHelp: "页面网址的最后一段。请使用小写英文和连字符；非必要请勿更改。", brand: "品牌／制作者", model: "藏品名称／型号", modelFamily: "系列／产品家族", modelFamilyHelp: "用于归类相近设计，例如 Timeless、Pathfinder、Gentleman Jackpot 或 Gallery 球标。", catalogCategory: "主要分类", category: "选填次分类", releaseYear: "发售年份",
       traditionalChinese: "繁体中文", simplifiedChinese: "简体中文", english: "英文",

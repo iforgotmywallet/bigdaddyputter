@@ -11,5 +11,27 @@ test("customer account routes are public while the profile is protected", async 
 
 test.describe("authenticated admin flow", () => {
   test.skip(!process.env.E2E_ADMIN_PASSWORD || !process.env.DATABASE_URL, "Requires disposable Neon branch and E2E_ADMIN_PASSWORD");
-  test("admin can create, publish, and archive a draft", async ({ page }) => { await page.goto("/admin/login"); await page.locator('input[name="password"]').fill(process.env.E2E_ADMIN_PASSWORD!); await page.getByRole("button", { name: "Enter archive" }).click(); await page.goto("/admin/putters/new"); const slug = `e2e-putter-${Date.now()}`; await page.locator('input[name="slug"]').fill(slug); await page.locator('input[name="brand"]').fill("E2E Workshop"); await page.locator('input[name="model"]').fill("Test One"); for (const name of ["titleZhHant", "titleZhHans", "titleEn"]) await page.locator(`input[name="${name}"]`).fill("E2E Test One"); await page.locator('select[name="status"]').selectOption("available"); await page.locator('input[name="isPublished"]').check(); await page.getByRole("button", { name: "Save putter" }).click(); await page.goto(`/en/collection/${slug}`); await expect(page.getByRole("heading", { level: 1 })).toContainText("E2E Test One"); });
+  test("admin can publish a putter with just the required details and a generated title", async ({ page }) => {
+    await page.goto("/admin/login");
+    const login = page.locator("form.admin-login-form");
+    await login.locator('input[name="password"]').fill(process.env.E2E_ADMIN_PASSWORD!);
+    await login.locator('button[type="submit"]').click();
+    await expect(page).toHaveURL("/admin");
+
+    await page.goto("/admin/putters/new");
+    const form = page.locator("form.admin-form");
+    const slug = `e2e-putter-${Date.now()}`;
+    await expect(form.locator('select[name="catalogCategoryId"]:required')).toHaveValue(/\S+/);
+    await form.locator('input[name="brand"]:required').fill("E2E Workshop");
+    await form.locator('input[name="model"]:required').fill("Test One");
+    await form.locator('input[name="slug"]:required').fill(slug);
+    await expect(form.locator('input[name^="title"]:required')).toHaveCount(0);
+    await form.locator('select[name="status"]').selectOption("available");
+    await form.locator('input[name="isPublished"]').check();
+    await form.locator('button[type="submit"]').click();
+    await expect(page).toHaveURL(/\/admin\/putters\/[\da-f-]+\?saved=1$/i, { timeout: 15_000 });
+
+    await page.goto(`/en/collection/${slug}`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("E2E Workshop Test One");
+  });
 });

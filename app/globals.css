@@ -532,6 +532,20 @@ button, select { cursor: pointer; }
 .admin-form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .admin-form label { display: grid; gap: 7px; }
 .admin-form label > span { color: var(--muted); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+.admin-page-header:has(+ .admin-putter-form) { margin-bottom: 24px; }
+.admin-putter-form { gap: 24px; }
+.admin-putter-form .admin-form-grid { align-items: start; }
+.admin-putter-form :is(input, select, textarea, summary) { scroll-margin-bottom: 110px; }
+.admin-putter-form label[hidden] { display: none; }
+.admin-putter-form label > span { font-size: 11px; }
+.admin-required-mark { margin-inline-start: .25em; color: #962f24; font: 700 15px/1 sans-serif; }
+.admin-fieldset-intro .admin-required-mark { margin-inline-start: 0; }
+.admin-optional-fields > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 22px; border: 1px solid #c7c3b9; color: var(--green); cursor: pointer; list-style: none; font-size: 14px; font-weight: 500; }
+.admin-optional-fields > summary::-webkit-details-marker { display: none; }
+.admin-optional-fields > summary::after { content: "+"; font-size: 24px; line-height: 1; }
+.admin-optional-fields[open] > summary::after { content: "−"; }
+.admin-optional-fields > .admin-form-grid { padding: 22px; }
+.admin-optional-fields > fieldset { margin-top: 24px; }
 .admin-form input:not([type="checkbox"]), .admin-form select, .admin-form textarea, .admin-delete-tool input { width: 100%; min-height: 45px; padding: 9px 10px; border: 1px solid #c7c3b9; border-radius: 0; background: rgba(255,255,255,.55); color: var(--ink); }
 .admin-form input:focus, .admin-form select:focus, .admin-form textarea:focus, .admin-delete-tool input:focus { border-color: var(--green); outline: 1px solid var(--green); outline-offset: 0; }
 .admin-form textarea { resize: vertical; }
@@ -582,6 +596,7 @@ button, select { cursor: pointer; }
 .admin-image-actions button.remove:hover { border-color: #8b2e27; background: #8b2e27; color: white; }
 .admin-image-empty { margin: 22px 0 0; padding: 26px; border: 1px solid #d1cdc4; color: var(--muted); font-size: 11px; text-align: center; }
 .admin-pricing-grid { grid-template-columns: repeat(4, 1fr); }
+.admin-pricing-grid:has([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .admin-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 30px; }
 .admin-checks label, .admin-checkbox { display: flex !important; align-items: flex-start; grid-template-columns: auto 1fr; }
 .admin-check-card { gap: 13px !important; min-height: 92px; padding: 17px; border: 1px solid #c7c3b9; background: rgba(255,255,255,.28); }
@@ -661,13 +676,17 @@ button, select { cursor: pointer; }
   .admin-page-header { align-items: start; flex-direction: column; }
   .admin-metrics { grid-template-columns: repeat(2, 1fr); }
   .admin-form-grid { grid-template-columns: 1fr; }
-  .admin-pricing-grid, .admin-locale-fields, .admin-checks, .admin-tool-grid { grid-template-columns: 1fr; }
+  .admin-pricing-grid, .admin-pricing-grid:has([hidden]), .admin-locale-fields, .admin-checks, .admin-tool-grid { grid-template-columns: 1fr; }
   .admin-span-2, .admin-span-3 { grid-column: auto; }
   .admin-locale-editor summary { align-items: flex-start; flex-direction: column; }
   .admin-locale-editor summary span { margin-left: 0; }
   .admin-locale-editor summary::after { position: absolute; right: 32px; }
   .admin-save-bar { align-items: stretch; flex-direction: column; bottom: 8px; }
   .admin-save-bar .admin-primary { width: 100%; }
+  .admin-putter-form fieldset { min-width: 0; padding: 16px; }
+  .admin-putter-form .admin-form-grid { gap: 14px; }
+  .admin-putter-form .admin-save-bar { padding: 10px; }
+  .admin-putter-form .admin-save-bar p { display: none; }
   .admin-delete-tool form { grid-template-columns: 1fr; }
   .admin-image-heading { grid-template-columns: 1fr; gap: 12px; }
   .admin-image-count { justify-self: start; }

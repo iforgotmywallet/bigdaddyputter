@@ -52,29 +52,75 @@ describe("admin site settings validation", () => {
 });
 
 describe("admin putter validation", () => {
-  const valid = {
+  const required = {
     slug: "scotty-cameron-gss-circle-t",
     catalogCategoryId: "10000000-0000-4000-8000-000000000001",
     brand: "Scotty Cameron",
     model: "GSS Timeless TourType Circle T",
-    titleZhHant: "Scotty Cameron GSS Timeless TourType Circle T",
-    titleZhHans: "Scotty Cameron GSS Timeless TourType Circle T",
-    titleEn: "Scotty Cameron GSS Timeless TourType Circle T",
-    status: "private",
+  };
+  const valid = {
+    ...required,
     priceMode: "amount",
     priceAmount: "35000",
     priceCurrency: "USD",
     imagesJson: "[]",
   };
 
+  it("needs only the category, maker, model and slug for a private draft", () => {
+    const title = `${required.brand} ${required.model}`;
+    expect(putterAdminSchema.parse(required)).toMatchObject({
+      titleZhHant: title, titleZhHans: title, titleEn: title,
+      status: "private", priceMode: "hidden", priceCurrency: "HKD",
+      isFeatured: false, isPublished: false,
+    });
+  });
+
+  it.each(Object.keys(required))("rejects a missing or blank %s", (name) => {
+    for (const value of [undefined, "   "]) {
+      const result = putterAdminSchema.safeParse({ ...required, [name]: value });
+      expect(result.error?.issues.map((issue) => issue.path)).toEqual([[name]]);
+    }
+  });
+
+  it("preserves custom titles and fills blank ones on published listings", () => {
+    const item = putterAdminSchema.parse({
+      ...required, titleZhHant: "  收藏版  ", titleEn: "   ", priceCurrency: "",
+      isPublished: true, status: "available", headWeightGrams: "", conditionScore: " ",
+    });
+    expect(item.titleZhHant).toBe("收藏版");
+    expect(item.titleEn).toBe(`${required.brand} ${required.model}`);
+    expect(item.titleZhHans).toBe(item.titleEn);
+    expect(item.priceCurrency).toBe("HKD");
+    expect(item.headWeightGrams).toBe("");
+    expect(item.conditionScore).toBe("");
+  });
+
+  it("fits generated titles into the translation column", () => {
+    const item = putterAdminSchema.parse({ ...required, brand: "A".repeat(100), model: "B".repeat(120) });
+    expect(item.titleEn).toHaveLength(180);
+  });
+
   it("accepts a normal display amount instead of requiring cents", () => expect(putterAdminSchema.safeParse(valid).success).toBe(true));
   it("requires an amount only when amount display is selected", () => {
-    expect(putterAdminSchema.safeParse({ ...valid, priceAmount: "" }).success).toBe(false);
-    expect(putterAdminSchema.safeParse({ ...valid, priceMode: "hidden", priceAmount: "" }).success).toBe(true);
+    for (const priceAmount of [undefined, "", " ", "invalid", "-5", "21474836.48"]) {
+      expect(putterAdminSchema.safeParse({ ...valid, priceAmount }).success).toBe(false);
+      expect(putterAdminSchema.safeParse({ ...valid, priceMode: "hidden", priceAmount }).success).toBe(true);
+      expect(putterAdminSchema.safeParse({ ...valid, priceMode: "on_request", priceAmount }).success).toBe(true);
+    }
   });
-  it("validates category-specific dates and numeric measurements", () => {
-    expect(putterAdminSchema.safeParse({ ...valid, releaseDate: "2026-06-15", pocketCount: "7", weightPounds: "5.8" }).success).toBe(true);
-    expect(putterAdminSchema.safeParse({ ...valid, releaseDate: "June 15" }).success).toBe(false);
+  it("keeps valid optional details and skips unusable ones without blocking a listing", () => {
+    const item = putterAdminSchema.parse({ ...valid, releaseDate: "2026-06-15", pocketCount: "7", weightPounds: "5.8", loftDegrees: "0" });
+    expect(item).toMatchObject({ releaseDate: "2026-06-15", pocketCount: 7, weightPounds: 5.8, loftDegrees: 0 });
+    const partial = putterAdminSchema.parse({ ...required, releaseDate: "June 15", headWeightGrams: "unknown", releaseYear: "1000" });
+    expect(partial.releaseDate).toBeUndefined();
+    expect(partial.headWeightGrams).toBeUndefined();
+    expect(partial.releaseYear).toBeUndefined();
+  });
+
+  it("distinguishes omitted images from explicit removal and rejects malformed image lists", () => {
+    expect(putterAdminSchema.parse(required).imagesJson).toBeUndefined();
+    expect(putterAdminSchema.parse(valid).imagesJson).toEqual([]);
+    expect(putterAdminSchema.safeParse({ ...required, imagesJson: "broken" }).success).toBe(false);
   });
 });
 
