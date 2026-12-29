@@ -6,7 +6,7 @@ import { savePutterAction, type AdminActionState } from "@/app/admin/actions";
 import { AdminImageManager } from "@/components/admin/image-manager";
 import type { AdminPutterEditorMessages } from "@/lib/admin-i18n";
 import type { AdminImageInput } from "@/lib/images/paths";
-import type { CatalogCategory, CategorySpecifications, Locale, PutterStatus, PutterTranslation } from "@/lib/types";
+import type { AdminLocale, CatalogCategory, CategorySpecifications, PutterStatus, PutterTranslation } from "@/lib/types";
 
 const initialState: AdminActionState = { status: "idle", message: "" };
 const statuses: PutterStatus[] = ["available", "reserved", "sold", "display_only", "private"];
@@ -46,14 +46,14 @@ interface PutterFormData {
   priceCurrency?: string | null;
   isFeatured?: boolean;
   isPublished?: boolean;
-  translations?: Partial<Record<Locale, Partial<PutterTranslation>>>;
+  translations?: Partial<Record<AdminLocale, Partial<PutterTranslation>>>;
   images?: AdminImageInput[];
 }
 
 interface PutterFormProps {
   data?: PutterFormData;
   labels: AdminPutterEditorMessages;
-  locale: Locale;
+  locale: AdminLocale;
   statusLabels: Record<PutterStatus, string>;
   categories: CatalogCategory[];
   defaultCategoryId: string;

@@ -1,4 +1,8 @@
-export const locales = ["zh-hant", "zh-hans", "en"] as const;
+export const adminLocales = ["zh-hant", "zh-hans", "en"] as const;
+export type AdminLocale = (typeof adminLocales)[number];
+export const visitorOnlyLocales = ["vi", "th", "ms", "id"] as const;
+export type VisitorOnlyLocale = (typeof visitorOnlyLocales)[number];
+export const locales = [...adminLocales, ...visitorOnlyLocales] as const;
 export type Locale = (typeof locales)[number];
 
 export const putterStatuses = ["available", "reserved", "sold", "display_only", "private"] as const;
@@ -6,7 +10,7 @@ export type PutterStatus = (typeof putterStatuses)[number];
 export type PublicPutterStatus = Exclude<PutterStatus, "private">;
 export type PriceMode = "hidden" | "amount" | "on_request";
 
-export type LocalizedText = Record<Locale, string>;
+export type LocalizedText = Record<AdminLocale, string>;
 
 export interface CatalogCategory {
   id: string;
@@ -100,7 +104,7 @@ export interface Putter {
   displayOrder: number;
   publishedAt?: string;
   updatedAt: string;
-  translations: Record<Locale, PutterTranslation>;
+  translations: Record<AdminLocale, PutterTranslation> & Partial<Record<VisitorOnlyLocale, PutterTranslation>>;
   images: PutterImage[];
   tags: string[];
 }
@@ -122,7 +126,7 @@ export interface CollectionFilters {
 export interface SiteSettings {
   brandName: string;
   logoText: string;
-  defaultLocale: Locale;
+  defaultLocale: AdminLocale;
   announcementEnabled: boolean;
   announcement: LocalizedText;
   heroTitle: LocalizedText;

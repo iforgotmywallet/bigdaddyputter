@@ -6,18 +6,20 @@ import { CategoryGrid } from "@/components/collection/category-grid";
 import { getCatalogCategories } from "@/db/queries/categories";
 import { getPublishedPutters } from "@/db/queries/putters";
 import { getSiteSettings } from "@/db/queries/settings";
-import { getMessages, requireLocale } from "@/lib/i18n";
+import { siteCopy } from "@/lib/i18n/catalogue";
+import { getMessages, requireLocale, languageAlternates } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const locale = requireLocale((await params).locale);
-  const settings = await getSiteSettings();
-  return { title: settings.heroTitle[locale], description: settings.heroSubtitle[locale], alternates: { canonical: `/${locale}`, languages: { "zh-Hant": "/zh-hant", "zh-Hans": "/zh-hans", en: "/en" } } };
+  const copy = siteCopy(await getSiteSettings(), locale);
+  return { title: copy.heroTitle, description: copy.heroSubtitle, alternates: { canonical: `/${locale}`, languages: languageAlternates() } };
 }
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const locale = requireLocale((await params).locale);
   const m = getMessages(locale);
   const [all, settings, categories] = await Promise.all([getPublishedPutters({ sort: "newest" }), getSiteSettings(), getCatalogCategories()]);
+  const copy = siteCopy(settings, locale);
   const featured = all.filter((putter) => putter.isFeatured).slice(0, 4);
   const latest = all.slice(0, 4);
   const archive = all.filter((putter) => ["sold", "display_only"].includes(putter.status)).slice(0, 4);
@@ -28,7 +30,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section className="hero">
         <Image src={settings.heroImageSrc} alt="" width={2400} height={1500} sizes="100vw" priority />
         <div className="shell hero-content">
-          <div className="hero-copy"><p className="eyebrow">{m.home.eyebrow}</p><h1>{settings.heroTitle[locale]}</h1><p>{settings.heroSubtitle[locale]}</p><div className="hero-actions"><Link className="button button-light" href={`/${locale}/collection`}>{m.common.explore}</Link><Link className="button button-outline" href={`/${locale}/contact`}>{m.common.contactCollector}</Link></div></div>
+          <div className="hero-copy"><p className="eyebrow">{m.home.eyebrow}</p><h1>{copy.heroTitle}</h1><p>{copy.heroSubtitle}</p><div className="hero-actions"><Link className="button button-light" href={`/${locale}/collection`}>{m.common.explore}</Link><Link className="button button-outline" href={`/${locale}/contact`}>{m.common.contactCollector}</Link></div></div>
           <div className="hero-index"><span>{m.ui.catalogueLabel}</span><b>{String(all.length).padStart(2, "0")}</b><span>{m.ui.publishedPutters}</span></div>
         </div>
       </section>

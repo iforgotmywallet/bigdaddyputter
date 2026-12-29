@@ -4,8 +4,9 @@ import { putterImages, putters, putterTranslations } from "@/db/schema";
 import { getCatalogCategories } from "@/db/queries/categories";
 import { DEFAULT_CATALOG_CATEGORIES } from "@/lib/constants";
 import { samplePutters } from "@/lib/data/sample-putters";
+import { productCopy } from "@/lib/i18n/catalogue";
 import { statusOrder } from "@/lib/formatting";
-import type { CollectionFilters, Locale, PriceMode, Putter, PutterStatus } from "@/lib/types";
+import { visitorOnlyLocales, type CollectionFilters, type Locale, type PriceMode, type Putter, type PutterStatus } from "@/lib/types";
 
 function normalizeStatus(value: string): PutterStatus {
   return ["available", "reserved", "sold", "display_only", "private"].includes(value) ? value as PutterStatus : "private";
@@ -30,11 +31,12 @@ async function hydratePublished(): Promise<Putter[]> {
     db.select().from(putterImages).where(inArray(putterImages.putterId, ids)).orderBy(asc(putterImages.sortOrder)),
     getCatalogCategories({ includeInactive: true }),
   ]);
+  const byItemAndLocale = new Map(translations.map((item) => [`${item.putterId}:${item.locale}`, item]));
   const defaultCategory = categories.find((category) => category.isDefault) ?? DEFAULT_CATALOG_CATEGORIES[0];
   return rows.filter((row) => row.status !== "private").map((row) => {
     const fallbackTitle = `${row.brand} ${row.model}`;
     const translationFor = (locale: Locale) => {
-      const item = translations.find((translation) => translation.putterId === row.id && translation.locale === locale);
+      const item = byItemAndLocale.get(`${row.id}:${locale}`);
       return {
         title: item?.title ?? fallbackTitle,
         subtitle: item?.subtitle ?? "",
@@ -62,7 +64,12 @@ async function hydratePublished(): Promise<Putter[]> {
       priceMode: normalizePriceMode(row.priceMode), priceCents: row.priceCents ?? undefined, priceCurrency: row.priceCurrency ?? undefined,
       location: row.location ?? undefined, provenanceSummary: row.provenanceSummary ?? undefined, isFeatured: row.isFeatured,
       isPublished: row.isPublished, displayOrder: row.displayOrder, publishedAt: row.publishedAt?.toISOString(), updatedAt: row.updatedAt.toISOString(),
-      translations: { "zh-hant": translationFor("zh-hant"), "zh-hans": translationFor("zh-hans"), en: translationFor("en") },
+      translations: {
+        "zh-hant": translationFor("zh-hant"), "zh-hans": translationFor("zh-hans"), en: translationFor("en"),
+        ...Object.fromEntries(visitorOnlyLocales
+          .filter((locale) => byItemAndLocale.has(`${row.id}:${locale}`))
+          .map((locale) => [locale, translationFor(locale)])),
+      },
       images: images.filter((image) => image.putterId === row.id).map((image) => ({
         id: image.id, src: image.src,
         alt: { "zh-hant": image.altZhHant ?? fallbackTitle, "zh-hans": image.altZhHans ?? fallbackTitle, en: image.altEn ?? fallbackTitle },
@@ -73,7 +80,7 @@ async function hydratePublished(): Promise<Putter[]> {
   });
 }
 
-export function filterPublishedPutters(items: Putter[], filters?: Partial<CollectionFilters>) {
+export function filterPublishedPutters(items: Putter[], filters?: Partial<CollectionFilters>, locale: Locale = "en") {
   let result = items.filter((putter) => putter.isPublished && putter.status !== "private");
   if (filters?.status) result = result.filter((putter) => putter.status === filters.status);
   if (filters?.brand) result = result.filter((putter) => putter.brand === filters.brand);
@@ -84,7 +91,12 @@ export function filterPublishedPutters(items: Putter[], filters?: Partial<Collec
   if (filters?.category) result = result.filter((putter) => putter.catalogCategory?.slug === filters.category);
   if (filters?.search) {
     const term = filters.search.toLowerCase();
-    result = result.filter((putter) => [putter.brand, putter.model, putter.modelFamily, putter.headMaterial, putter.neckType, ...Object.values(putter.categorySpecifications ?? {}).map(String), ...putter.tags].some((value) => value?.toLowerCase().includes(term)));
+    result = result.filter((putter) => {
+      const { title, subtitle } = productCopy(putter, locale);
+      return [title, subtitle, putter.brand, putter.model, putter.modelFamily, putter.headMaterial, putter.neckType,
+        ...Object.values(putter.categorySpecifications ?? {}).map(String), ...putter.tags]
+        .some((value) => value?.toLowerCase().includes(term));
+    });
   }
   switch (filters?.sort) {
     case "newest": result.sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? "")); break;

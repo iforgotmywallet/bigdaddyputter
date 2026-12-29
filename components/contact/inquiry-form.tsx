@@ -12,7 +12,7 @@ function SubmitButton({ idle, pending }: { idle: string; pending: string }) {
   return <button className="button button-dark form-submit" type="submit" disabled={status.pending}>{status.pending ? pending : idle}<span>↗</span></button>;
 }
 
-interface Labels { attachedProduct: string; regarding: string; name: string; contactMethod: string; contactValue: string; region: string; message: string; consent: string; submit: string; submitting: string; success: string; successAlt: string; error: string; invalidField: string; honeypot: string; }
+interface Labels { contactEmail: string; contactPhone: string; attachedProduct: string; regarding: string; name: string; contactMethod: string; contactValue: string; region: string; message: string; consent: string; submit: string; submitting: string; success: string; successAlt: string; error: string; invalidField: string; honeypot: string; }
 
 export function InquiryForm({ locale, labels, putterId, productTitle }: { locale: Locale; labels: Labels; putterId?: string; productTitle?: string }) {
   const [state, action] = useActionState(submitInquiry, initialState);
@@ -24,7 +24,7 @@ export function InquiryForm({ locale, labels, putterId, productTitle }: { locale
       {state.status === "error" ? <p className="error-summary" role="alert">{labels.error}</p> : null}
       <div className="form-row">
         <label><span>{labels.name}</span><input name="name" autoComplete="name" aria-invalid={Boolean(state.errors.name)} required />{state.errors.name ? <small>{labels.invalidField}</small> : null}</label>
-        <label><span>{labels.contactMethod}</span><select name="contactMethod" defaultValue="email"><option value="email">Email</option><option value="phone">Phone</option><option value="whatsapp">WhatsApp</option><option value="wechat">WeChat</option></select></label>
+        <label><span>{labels.contactMethod}</span><select name="contactMethod" defaultValue="email"><option value="email">{labels.contactEmail}</option><option value="phone">{labels.contactPhone}</option><option value="whatsapp">WhatsApp</option><option value="wechat">WeChat</option></select></label>
       </div>
       <div className="form-row">
         <label><span>{labels.contactValue}</span><input name="contactValue" autoComplete="email" aria-invalid={Boolean(state.errors.contactValue)} required />{state.errors.contactValue ? <small>{labels.invalidField}</small> : null}</label>

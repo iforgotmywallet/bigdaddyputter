@@ -1,4 +1,4 @@
-import type { CategorySpecifications, Locale } from "@/lib/types";
+import type { AdminLocale, CategorySpecifications } from "@/lib/types";
 
 interface CatalogSeedTranslation {
   title: string;
@@ -17,7 +17,7 @@ interface CatalogSeedImage {
   storageKey: string;
   width: number;
   height: number;
-  alt: Record<Locale, string>;
+  alt: Record<AdminLocale, string>;
 }
 
 export interface CatalogSeedItem {
@@ -56,7 +56,7 @@ export interface CatalogSeedItem {
   isPublished: boolean;
   displayOrder: number;
   publishedAt: Date;
-  translations: Record<Locale, CatalogSeedTranslation>;
+  translations: Record<AdminLocale, CatalogSeedTranslation>;
   images: CatalogSeedImage[];
 }
 

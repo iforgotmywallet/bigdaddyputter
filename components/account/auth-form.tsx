@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { customerAuthClient } from "@/lib/customer-auth-client";
+import { feedback } from "@/lib/i18n/feedback";
 import type { Locale } from "@/lib/types";
 
 interface AuthLabels {
@@ -52,7 +53,10 @@ export function CustomerAuthForm({
       ? await customerAuthClient.signUp.email({ name: String(form.get("name") ?? "").trim(), email, password })
       : await customerAuthClient.signIn.email({ email, password });
     if (result.error) {
-      setError(result.error.message ?? labels.genericError);
+      const code = result.error.code;
+      if (code === "INVALID_EMAIL_OR_PASSWORD") setError(feedback[locale].invalidCredentials);
+      else if (code?.startsWith("USER_ALREADY_EXISTS")) setError(feedback[locale].emailTaken);
+      else setError(labels.genericError);
       setPending(false);
       return;
     }

@@ -4,9 +4,7 @@ import { catalogSeedItems } from "@/db/catalog-seed-items";
 import { getDb } from "@/db/client";
 import { catalogCategories, putterImages, putters, putterTranslations, siteSettings } from "@/db/schema";
 import { DEFAULT_CATALOG_CATEGORIES, defaultSettings } from "@/lib/constants";
-import type { Locale } from "@/lib/types";
-
-const locales: Locale[] = ["zh-hant", "zh-hans", "en"];
+import { adminLocales } from "@/lib/types";
 
 async function seedCatalog() {
   loadEnvConfig(process.cwd(), process.env.NODE_ENV !== "production");
@@ -74,7 +72,7 @@ async function seedCatalog() {
       .onConflictDoUpdate({ target: putters.slug, set: itemValues })
       .returning({ id: putters.id });
 
-    const translationMutations = locales.map((locale) => {
+    const translationMutations = adminLocales.map((locale) => {
       const translation = item.translations[locale];
       return db.insert(putterTranslations).values({ putterId: savedItem.id, locale, ...translation })
         .onConflictDoUpdate({

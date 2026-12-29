@@ -2,10 +2,11 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { LOCALE_PREFERENCE_COOKIE, parseLocalePreference } from "@/lib/locale-preference";
+import { isAdminLocale, LOCALE_PREFERENCE_COOKIE } from "@/lib/locale-selection";
 
 export async function setLocalePreferenceAction(formData: FormData) {
-  const locale = parseLocalePreference(String(formData.get("locale") ?? ""), "zh-hant");
+  const requestedLocale = String(formData.get("locale") ?? "");
+  const locale = isAdminLocale(requestedLocale) ? requestedLocale : "zh-hant";
   const requested = String(formData.get("returnTo") ?? "/admin/login");
   const returnTo = requested.startsWith("/admin") && !requested.startsWith("//") ? requested : "/admin/login";
   (await cookies()).set(LOCALE_PREFERENCE_COOKIE, locale, {

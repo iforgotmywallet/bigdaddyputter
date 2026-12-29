@@ -2,10 +2,11 @@ import { unstable_cache } from "next/cache";
 import { getDb, hasDatabase } from "@/db/client";
 import { siteSettings } from "@/db/schema";
 import { defaultSettings } from "@/lib/constants";
-import type { Locale, SiteSettings } from "@/lib/types";
+import { isAdminLocale } from "@/lib/locale-selection";
+import type { AdminLocale, SiteSettings } from "@/lib/types";
 
-function locale(value: string): Locale {
-  return ["zh-hant", "zh-hans", "en"].includes(value) ? value as Locale : defaultSettings.defaultLocale;
+function locale(value: string): AdminLocale {
+  return isAdminLocale(value) ? value : defaultSettings.defaultLocale;
 }
 
 async function loadSiteSettings(): Promise<SiteSettings> {

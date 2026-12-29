@@ -2,7 +2,11 @@
 
 ScottyGoldenBell is a private golf collection with a searchable catalogue, inquiries, customer interest lists and an owner console. It uses Next.js App Router, TypeScript, Tailwind CSS, Neon Postgres and Drizzle ORM.
 
-The public site supports English (`/en`), Traditional Chinese (`/zh-hant`) and Simplified Chinese (`/zh-hans`). The root URL uses a saved language preference, then visitor region. A new local session defaults to English.
+The public site supports English (`/en`), Traditional Chinese (`/zh-hant`), Simplified Chinese (`/zh-hans`), Vietnamese (`/vi`), Thai (`/th`), Malay (`/ms`) and Indonesian (`/id`). Opening a localized URL saves that language in the browser for a year.
+
+At `/`, the saved language wins. For first visits, the Vercel country headers select Vietnamese in Vietnam, Thai in Thailand, Malay in Malaysia, Indonesian in Indonesia, Traditional Chinese in Hong Kong, Taiwan and Singapore, and Simplified Chinese in mainland China. Other visitors in Asia get Simplified Chinese and other regions get English. Without location data, including local development, the site uses the default in Admin → Settings. The admin console and its default-language choices remain English and the two Chinese variants.
+
+The four additional languages include translations for the built-in categories and catalogue descriptions. A stored product translation takes priority. Custom or edited English content is shown in English until a translation is available.
 
 ## Local development
 

@@ -2,20 +2,22 @@ import { notFound } from "next/navigation";
 import { en } from "@/messages/en";
 import { zhHans } from "@/messages/zh-hans";
 import { zhHant } from "@/messages/zh-hant";
+import { vi } from "@/messages/vi";
+import { th } from "@/messages/th";
+import { ms } from "@/messages/ms";
+import { id } from "@/messages/id";
+import { isLocale } from "@/lib/locale-selection";
 import { locales, type Locale } from "@/lib/types";
 
-const dictionaries = { en, "zh-hans": zhHans, "zh-hant": zhHant } as const;
-
-export function isLocale(value: string): value is Locale {
-  return locales.includes(value as Locale);
-}
+export { isLocale };
+const dictionaries = { en, "zh-hans": zhHans, "zh-hant": zhHant, vi, th, ms, id } as const;
 
 export function requireLocale(value: string): Locale {
   if (!isLocale(value)) notFound();
   return value;
 }
 
-export function getMessages(locale: Locale) {
+export function getMessages<L extends Locale>(locale: L): (typeof dictionaries)[L] {
   return dictionaries[locale];
 }
 
@@ -23,8 +25,6 @@ export function localePath(locale: Locale, path = "") {
   return `/${locale}${path.startsWith("/") ? path : `/${path}`}`.replace(/\/$/, "") || `/${locale}`;
 }
 
-export const localeLabels: Record<Locale, string> = {
-  "zh-hant": "繁",
-  "zh-hans": "简",
-  en: "EN",
-};
+export function languageAlternates(path = "") {
+  return Object.fromEntries(locales.map((locale) => [Intl.getCanonicalLocales(locale)[0], localePath(locale, path)]));
+}

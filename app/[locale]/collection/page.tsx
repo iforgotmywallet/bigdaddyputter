@@ -20,7 +20,7 @@ export default async function CollectionPage({ params, searchParams }: { params:
   const filters = parseCollectionFilters(raw);
   const m = getMessages(locale);
   const [allItems, categories] = await Promise.all([getPublishedPutters(), getCatalogCategories()]);
-  const putters = filterPublishedPutters(allItems, filters);
+  const putters = filterPublishedPutters(allItems, filters, locale);
   const facets = await getCollectionFacets(allItems);
   const pages = Math.max(1, Math.ceil(putters.length / PAGE_SIZE));
   const page = Math.min(filters.page, pages);

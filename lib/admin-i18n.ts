@@ -1,4 +1,5 @@
-import type { Locale, PutterStatus } from "@/lib/types";
+import { isAdminLocale } from "@/lib/locale-selection";
+import type { AdminLocale, PutterStatus } from "@/lib/types";
 import { BRAND_NAME, BRAND_SHORT_NAME } from "@/lib/constants";
 
 export interface AdminPutterEditorMessages {
@@ -159,7 +160,7 @@ const messages = {
     login: { privateAccess: "Private access", eyebrow: `${BRAND_NAME} / Owner`, title: "Enter the private catalogue.", intro: "Single-owner access. Sessions expire after twelve hours.", password: "Password", verifying: "Verifying…", enter: "Enter archive", invalid: "Invalid credentials.", notConfigured: "Owner access is not configured." },
     nav: { overview: "Overview", putters: "Items", categories: "Categories", inquiries: "Inquiries", testimonials: "Testimonials", settings: "Settings", signOut: "Sign out" },
     dashboard: { eyebrow: "Owner overview", title: "Catalogue desk", newPutter: "New item", published: "Published records", available: "Available", reserved: "Reserved", sold: "Sold", private: "Draft / private", inquiries: "New inquiries", recent: "Recently edited", viewCatalogue: "View catalogue", empty: "No catalogue activity yet. Add the first item to begin the collection." },
-    settings: { eyebrow: "Global configuration", title: "Settings", legend: "Identity and language", contactLegend: "Contact channels", brand: "Brand name", logo: "Logo text", defaultLocale: "Site and admin language", localeHelp: "This language is used for the homepage redirect and owner console. Visitors can still switch languages.", email: "Contact email", location: "Location", whatsappUrl: "WhatsApp URL", wechatId: "WeChat ID", instagramUrl: "Instagram URL", xiaohongshuUrl: "Xiaohongshu URL", optionalHelp: "Leave optional channels empty to hide them from the contact page.", save: "Save settings", saved: "Settings saved. The site and owner console now use the selected default language.", invalid: "Review the settings. Email must be valid, and channel links must begin with http:// or https://.", databaseRequired: "Connect DATABASE_URL to save global settings. Until then, built-in defaults are read-only." },
+    settings: { eyebrow: "Global configuration", title: "Settings", legend: "Identity and language", contactLegend: "Contact channels", brand: "Brand name", logo: "Logo text", defaultLocale: "Site and admin language", localeHelp: "Sets the owner console language and the visitor default when no saved preference or location is available.", email: "Contact email", location: "Location", whatsappUrl: "WhatsApp URL", wechatId: "WeChat ID", instagramUrl: "Instagram URL", xiaohongshuUrl: "Xiaohongshu URL", optionalHelp: "Leave optional channels empty to hide them from the contact page.", save: "Save settings", saved: "Settings saved. The site and owner console now use the selected default language.", invalid: "Review the settings. Email must be valid, and channel links must begin with http:// or https://.", databaseRequired: "Connect DATABASE_URL to save global settings. Until then, built-in defaults are read-only." },
     statuses: { available: "Available", reserved: "Reserved", sold: "Sold", display_only: "Private collection · Not for sale", private: "Private" },
     putters: { eyebrow: "Catalogue / {count} records", title: "Collection items", newPutter: "New item", empty: "No items have been added yet. Create the first catalogue record to begin." },
     categories: { eyebrow: "Catalogue structure / {count}", title: "Categories", intro: "The four core categories are ready to use. Add more whenever the collection expands, and choose one default for new items.", addTitle: "Add a category", editTitle: "Edit category", slug: "URL name", nameZhHant: "Traditional Chinese name", nameZhHans: "Simplified Chinese name", nameEn: "English name", descriptionZhHant: "Traditional Chinese description", descriptionZhHans: "Simplified Chinese description", descriptionEn: "English description", displayOrder: "Display order", default: "Default category", defaultHelp: "New items start in this category. The default category always remains active.", active: "Show on the public site", saveNew: "Add category", save: "Save category", saved: "Category saved.", invalid: "Review the category fields. The URL name must use lowercase letters, numbers, and hyphens.", databaseRequired: "Connect DATABASE_URL to manage categories." },
@@ -226,7 +227,7 @@ const messages = {
     login: { privateAccess: "管理員登入", eyebrow: `${BRAND_NAME} / 後台管理`, title: "登入管理後台。", intro: "請輸入管理員密碼以繼續。", password: "密碼", verifying: "驗證中…", enter: "登入後台", invalid: "登入資料不正確。", notConfigured: "管理員登入尚未設定。" },
     nav: { overview: "總覽", putters: "藏品管理", categories: "分類管理", inquiries: "客戶查詢", testimonials: "收藏家評語", settings: "設定", signOut: "登出" },
     dashboard: { eyebrow: "收藏總覽", title: "收藏管理台", newPutter: "新增藏品", published: "已發布藏品", available: "可供洽購", reserved: "已預留", sold: "已售出", private: "草稿／未公開", inquiries: "新查詢", recent: "最近編輯", viewCatalogue: "查看目錄", empty: "目前尚無記錄。新增第一件藏品以建立收藏目錄。" },
-    settings: { eyebrow: "全域設定", title: "設定", legend: "品牌與語言", contactLegend: "聯絡渠道", brand: "品牌名稱", logo: "標誌文字", defaultLocale: "網站及管理介面語言", localeHelp: "首頁導向及藏家管理介面會使用此語言，訪客仍可自行切換。", email: "聯絡電郵", location: "所在地", whatsappUrl: "WhatsApp 網址", wechatId: "微信 ID", instagramUrl: "Instagram 網址", xiaohongshuUrl: "小紅書網址", optionalHelp: "選填渠道留空後，聯絡頁面便不會顯示。", save: "儲存設定", saved: "設定已儲存，網站及管理介面已使用所選預設語言。", invalid: "請檢查設定。電郵必須有效，而渠道網址必須以 http:// 或 https:// 開頭。", databaseRequired: "請先設定 DATABASE_URL 才能儲存全域設定；目前只會顯示內建預設值。" },
+    settings: { eyebrow: "全域設定", title: "設定", legend: "品牌與語言", contactLegend: "聯絡渠道", brand: "品牌名稱", logo: "標誌文字", defaultLocale: "網站及管理介面語言", localeHelp: "設定管理介面的語言。訪客未選擇語言且無法判斷所在地時，網站也會使用此語言。", email: "聯絡電郵", location: "所在地", whatsappUrl: "WhatsApp 網址", wechatId: "微信 ID", instagramUrl: "Instagram 網址", xiaohongshuUrl: "小紅書網址", optionalHelp: "選填渠道留空後，聯絡頁面便不會顯示。", save: "儲存設定", saved: "設定已儲存，網站及管理介面已使用所選預設語言。", invalid: "請檢查設定。電郵必須有效，而渠道網址必須以 http:// 或 https:// 開頭。", databaseRequired: "請先設定 DATABASE_URL 才能儲存全域設定；目前只會顯示內建預設值。" },
     statuses: { available: "可供洽購", reserved: "已預留", sold: "已售出", display_only: "私人珍藏・非賣品", private: "未公開" },
     putters: { eyebrow: "收藏目錄 / {count} 筆記錄", title: "藏品管理", newPutter: "新增藏品", empty: "尚未加入藏品。請建立第一筆收藏記錄。" },
     categories: { eyebrow: "目錄分類 / {count}", title: "分類管理", intro: "四個主要分類已預先建立。日後收藏擴充時可新增分類，並指定一個新藏品預設分類。", addTitle: "新增分類", editTitle: "編輯分類", slug: "網址名稱", nameZhHant: "繁體中文名稱", nameZhHans: "簡體中文名稱", nameEn: "英文名稱", descriptionZhHant: "繁體中文說明", descriptionZhHans: "簡體中文說明", descriptionEn: "英文說明", displayOrder: "顯示次序", default: "預設分類", defaultHelp: "新增藏品會先使用此分類；預設分類會保持公開。", active: "在網站顯示", saveNew: "新增分類", save: "儲存分類", saved: "分類已儲存。", invalid: "請檢查分類欄位；網址名稱只可使用小寫英文字母、數字及連字號。", databaseRequired: "請先連接 DATABASE_URL 才能管理分類。" },
@@ -293,7 +294,7 @@ const messages = {
     login: { privateAccess: "管理员登录", eyebrow: `${BRAND_NAME} / 后台管理`, title: "登录管理后台。", intro: "请输入管理员密码以继续。", password: "密码", verifying: "验证中…", enter: "登录后台", invalid: "登录信息不正确。", notConfigured: "管理员登录尚未设置。" },
     nav: { overview: "总览", putters: "藏品管理", categories: "分类管理", inquiries: "客户咨询", testimonials: "收藏家评价", settings: "设置", signOut: "退出登录" },
     dashboard: { eyebrow: "收藏总览", title: "收藏管理台", newPutter: "新增藏品", published: "已发布藏品", available: "可供购买", reserved: "已预留", sold: "已售出", private: "草稿／未公开", inquiries: "新咨询", recent: "最近编辑", viewCatalogue: "查看目录", empty: "目前暂无记录。添加第一件藏品以建立收藏目录。" },
-    settings: { eyebrow: "全局设置", title: "设置", legend: "品牌与语言", contactLegend: "联系渠道", brand: "品牌名称", logo: "标志文字", defaultLocale: "网站及管理界面语言", localeHelp: "首页跳转及藏家管理界面会使用此语言，访客仍可自行切换。", email: "联系邮箱", location: "所在地", whatsappUrl: "WhatsApp 网址", wechatId: "微信 ID", instagramUrl: "Instagram 网址", xiaohongshuUrl: "小红书网址", optionalHelp: "选填渠道留空后，联系页面便不会显示。", save: "保存设置", saved: "设置已保存，网站及管理界面已使用所选默认语言。", invalid: "请检查设置。邮箱必须有效，渠道网址必须以 http:// 或 https:// 开头。", databaseRequired: "请先设置 DATABASE_URL 才能保存全局设置；目前只会显示内置默认值。" },
+    settings: { eyebrow: "全局设置", title: "设置", legend: "品牌与语言", contactLegend: "联系渠道", brand: "品牌名称", logo: "标志文字", defaultLocale: "网站及管理界面语言", localeHelp: "设置管理界面的语言。访客未选择语言且无法判断所在地时，网站也会使用此语言。", email: "联系邮箱", location: "所在地", whatsappUrl: "WhatsApp 网址", wechatId: "微信 ID", instagramUrl: "Instagram 网址", xiaohongshuUrl: "小红书网址", optionalHelp: "选填渠道留空后，联系页面便不会显示。", save: "保存设置", saved: "设置已保存，网站及管理界面已使用所选默认语言。", invalid: "请检查设置。邮箱必须有效，渠道网址必须以 http:// 或 https:// 开头。", databaseRequired: "请先设置 DATABASE_URL 才能保存全局设置；目前只会显示内置默认值。" },
     statuses: { available: "可供购买", reserved: "已预留", sold: "已售出", display_only: "私人收藏・非卖品", private: "未公开" },
     putters: { eyebrow: "收藏目录 / {count} 条记录", title: "藏品管理", newPutter: "新增藏品", empty: "尚未添加藏品。请创建第一条收藏记录。" },
     categories: { eyebrow: "目录分类 / {count}", title: "分类管理", intro: "四个主要分类已预先建立。日后收藏扩充时可新增分类，并指定一个新藏品默认分类。", addTitle: "新增分类", editTitle: "编辑分类", slug: "网址名称", nameZhHant: "繁体中文名称", nameZhHans: "简体中文名称", nameEn: "英文名称", descriptionZhHant: "繁体中文说明", descriptionZhHans: "简体中文说明", descriptionEn: "英文说明", displayOrder: "显示顺序", default: "默认分类", defaultHelp: "新增藏品会先使用此分类；默认分类会保持公开。", active: "在网站显示", saveNew: "新增分类", save: "保存分类", saved: "分类已保存。", invalid: "请检查分类字段；网址名称只能使用小写英文字母、数字和连字符。", databaseRequired: "请先连接 DATABASE_URL 才能管理分类。" },
@@ -353,36 +354,36 @@ const messages = {
   },
 } as const;
 
-export function getAdminMessages(locale: Locale) {
+export function getAdminMessages(locale: AdminLocale) {
   return messages[locale];
 }
 
-export function adminStatusLabel(locale: Locale, status: string) {
+export function adminStatusLabel(locale: AdminLocale, status: string) {
   const normalized = (["available", "reserved", "sold", "display_only", "private"].includes(status) ? status : "private") as PutterStatus;
   return messages[locale].statuses[normalized];
 }
 
-export function adminInquiryStatusLabel(locale: Locale, status: string) {
+export function adminInquiryStatusLabel(locale: AdminLocale, status: string) {
   const normalized = (["new", "contacted", "closed"].includes(status) ? status : "new") as "new" | "contacted" | "closed";
   return messages[locale].inquiries.statuses[normalized];
 }
 
-export function adminContactMethodLabel(locale: Locale, method: string) {
+export function adminContactMethodLabel(locale: AdminLocale, method: string) {
   const normalized = (["email", "phone", "whatsapp", "wechat"].includes(method) ? method : "email") as "email" | "phone" | "whatsapp" | "wechat";
   return messages[locale].inquiries.contactMethods[normalized];
 }
 
-export function adminLocaleLabel(locale: Locale, value: string) {
-  const normalized = (["zh-hant", "zh-hans", "en"].includes(value) ? value : "en") as Locale;
+export function adminLocaleLabel(locale: AdminLocale, value: string) {
+  const normalized = isAdminLocale(value) ? value : "en";
   return messages[locale].common.languages[normalized];
 }
 
-export function adminEnvironmentLabel(locale: Locale, value: string | undefined) {
+export function adminEnvironmentLabel(locale: AdminLocale, value: string | undefined) {
   const normalized = (["production", "development", "test"].includes(value ?? "") ? value : "development") as "production" | "development" | "test";
   return messages[locale].common.environments[normalized];
 }
 
-export function adminDateLocale(locale: Locale) {
+export function adminDateLocale(locale: AdminLocale) {
   return locale === "zh-hans" ? "zh-CN" : locale === "zh-hant" ? "zh-HK" : "en-HK";
 }
 

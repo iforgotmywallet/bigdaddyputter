@@ -1,11 +1,12 @@
-import type { Locale, Putter, PutterStatus, PutterTranslation } from "@/lib/types";
+import { visitorOnlyLocales, type AdminLocale, type Putter, type PutterStatus, type PutterTranslation } from "@/lib/types";
+import { sampleTranslation } from "@/messages/products/samples";
 import { BRAND_NAME } from "@/lib/constants";
 
 const copy = (
   title: string,
   subtitle: string,
   overview: string,
-  locale: Locale,
+  locale: AdminLocale,
 ): PutterTranslation => {
   const localized = locale === "en"
     ? { title, subtitle, overview }
@@ -109,6 +110,7 @@ export const samplePutters: Putter[] = seeds.map((seed, index) => {
       "zh-hant": copy(seed.title, seed.subtitle, seed.reason, "zh-hant"),
       "zh-hans": copy(seed.title, seed.subtitle, seed.reason, "zh-hans"),
       en: copy(seed.title, seed.subtitle, seed.reason, "en"),
+      ...Object.fromEntries(visitorOnlyLocales.map((locale) => [locale, sampleTranslation(seed.slug, seed.title, locale)])),
     },
     images: gallery(seed.slug, seed.title),
     tags: [seed.family, seed.material, seed.headStyle],

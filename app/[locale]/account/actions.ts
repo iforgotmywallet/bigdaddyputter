@@ -3,6 +3,9 @@
 import { and, eq } from "drizzle-orm";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { isLocale, parseLocalePreference } from "@/lib/locale-selection";
+import { feedback } from "@/lib/i18n/feedback";
+import { getMessages } from "@/lib/i18n";
 import { revalidatePath } from "next/cache";
 import { getDb } from "@/db/client";
 import { customerInterests, customerProfiles, customerUser, putters } from "@/db/schema";
@@ -26,8 +29,10 @@ export async function updateCustomerProfileAction(
   _previous: ProfileActionState,
   formData: FormData,
 ): Promise<ProfileActionState> {
+  const pageLocale = parseLocalePreference(String(formData.get("locale")), "en");
+  const messages = feedback[pageLocale];
   const session = await getCustomerSession();
-  if (!session) return { status: "error", message: "Your session has expired. Please sign in again." };
+  if (!session) return { status: "error", message: messages.signIn };
 
   const result = customerProfileSchema.safeParse({
     name: formData.get("name"),
@@ -41,8 +46,8 @@ export async function updateCustomerProfileAction(
     const fields = result.error.flatten().fieldErrors;
     return {
       status: "error",
-      message: "Please review the highlighted fields.",
-      errors: Object.fromEntries(Object.entries(fields).map(([key, value]) => [key, value?.[0] ?? "Invalid value"])),
+      message: messages.checkFields,
+      errors: Object.fromEntries(Object.keys(fields).map((key) => [key, getMessages(pageLocale).contact.invalidField])),
     };
   }
 
@@ -68,29 +73,31 @@ export async function updateCustomerProfileAction(
       updatedAt: new Date(),
     },
   });
-  revalidatePath(`/${data.preferredLocale}/account`);
-  return { status: "success", message: "Profile settings saved." };
+  revalidatePath(`/${pageLocale}/account`);
+  return { status: "success", message: messages.profileSaved };
 }
 
 export async function toggleCustomerInterestAction(
   previous: InterestActionState,
   formData: FormData,
 ): Promise<InterestActionState> {
+  const pageLocale = parseLocalePreference(String(formData.get("locale")), "en");
+  const messages = feedback[pageLocale];
   const session = await getCustomerSession();
-  if (!session) return { status: "error", message: "Please sign in to save interests.", interested: previous.interested };
+  if (!session) return { status: "error", message: messages.signIn, interested: previous.interested };
   const result = customerInterestSchema.safeParse({
     putterId: formData.get("putterId"),
     locale: formData.get("locale"),
     slug: formData.get("slug"),
   });
-  if (!result.success) return { status: "error", message: "This item could not be updated.", interested: previous.interested };
+  if (!result.success) return { status: "error", message: messages.interestError, interested: previous.interested };
 
   const { putterId, locale, slug } = result.data;
   const db = getDb();
   const [published] = await db.select({ id: putters.id }).from(putters)
     .where(and(eq(putters.id, putterId), eq(putters.isPublished, true)))
     .limit(1);
-  if (!published) return { status: "error", message: "This item is no longer available to save.", interested: previous.interested };
+  if (!published) return { status: "error", message: messages.unavailable, interested: previous.interested };
 
   const [existing] = await db.select({ putterId: customerInterests.putterId }).from(customerInterests)
     .where(and(eq(customerInterests.userId, session.user.id), eq(customerInterests.putterId, putterId)))
@@ -103,11 +110,11 @@ export async function toggleCustomerInterestAction(
   }
   revalidatePath(`/${locale}/collection/${slug}`);
   revalidatePath(`/${locale}/account`);
-  return { status: "success", message: interested ? "Added to your interest list." : "Removed from your interest list.", interested };
+  return { status: "success", message: "", interested };
 }
 
 export async function signOutCustomerAction(formData: FormData) {
   const locale = String(formData.get("locale") ?? "en");
   await customerAuth.api.signOut({ headers: await headers() });
-  redirect(`/${["zh-hant", "zh-hans", "en"].includes(locale) ? locale : "en"}`);
+  redirect(`/${isLocale(locale) ? locale : "en"}`);
 }

@@ -1,0 +1,48 @@
+import type { PutterTranslation } from "@/lib/types";
+
+export const thProducts = {
+  "scotty-cameron-tom-kim-gss-timeless-tourtype-circle-t-360g": {
+    title: "Scotty Cameron Tour Only GSS Timeless TourType Circle T 360G สเปกแบบ Tom Kim",
+    subtitle: "พัตเตอร์ต้นแบบ GSS · 34 นิ้ว · 360 กรัม · เส้นเล็งบนสันหัวพัตเตอร์ · ตุ้มน้ำหนักทังสเตน 35 กรัมที่ใต้หัว",
+    overview: "พัตเตอร์ต้นแบบ GSS ที่ผลิตสำหรับใช้ในทัวร์โดยเฉพาะ พัฒนาจากรุ่น Timeless TourType Circle T และจัดสเปกในแบบของ Tom Kim ตัวไม้ยาว 34 นิ้ว หัวหนัก 360 กรัม จึงรับรู้ถึงน้ำหนักหัวได้ชัดขณะพัตต์ เส้นเล็งบนสันหัวช่วยให้จัดแนวได้ง่ายโดยไม่รบกวนสายตา",
+    collectorNotes: "จุดเด่นที่นักสะสมให้ความสำคัญคือรายละเอียดแบบทัวร์ ทั้งหัวพัตเตอร์ที่ทำจากสเตนเลสเยอรมัน (GSS) เส้นเล็งบนสันหัว และตุ้มน้ำหนักทังสเตน Circle T ขนาด 35 กรัมที่ใต้หัวพัตเตอร์",
+    conditionNotes: "ระบุว่าสภาพอยู่ในระดับสำหรับนักสะสม ก่อนตกลงซื้อขาย โปรดตรวจสอบหน้าพัตเตอร์ ใต้หัว งานผิว ก้าน กริป และอุปกรณ์ที่มาพร้อมกันโดยเทียบกับภาพถ่ายล่าสุด",
+    provenanceText: "บันทึกข้อมูลจากประกาศของ Tour Putter Gallery ควรตรวจสอบพัตเตอร์ตัวจริง ใบรับรอง และอุปกรณ์ที่มาพร้อมกันก่อนเผยแพร่",
+    includedItems: "กริป Tiffany For Tour Use Only Circle T ที่ครอบหัวพัตเตอร์ Camo Bulldog Tiffany Circle T และใบรับรองของแท้เลขที่ A-074011",
+    seoTitle: "GSS Circle T 360G สเปกแบบ Tom Kim | ScottyGoldenBell",
+    seoDescription: "พัตเตอร์ Scotty Cameron Tour Only GSS Timeless TourType Circle T สเปกแบบ Tom Kim ความยาว 34 นิ้ว น้ำหนักหัว 360 กรัม",
+  },
+  "scotty-cameron-2026-gentleman-jackpot-open-championship-headcover": {
+    title: "ที่ครอบหัวพัตเตอร์ทรงเบลด Gentleman Jackpot รุ่น Open Championship 2026",
+    subtitle: "รุ่น Open Championship · สำหรับพัตเตอร์ทรงเบลด · ลายปักหลากสี · ปิดด้วยแถบตีนตุ๊กแก",
+    overview: "ที่ครอบหัวพัตเตอร์ลาย Gentleman Jackpot รุ่นพิเศษสำหรับการแข่งขัน Open Championship ปี 2026 ออกแบบให้พอดีกับหัวพัตเตอร์ทรงเบลด แถบตีนตุ๊กแกช่วยยึดให้แน่น เหมาะทั้งสำหรับจัดแสดงและนำไปใช้ในสนาม",
+    collectorNotes: "รุ่นผลิตจำนวนจำกัดนี้โดดเด่นด้วยธีมการแข่งขัน ลายปักตัวการ์ตูนสีสด และปีที่เปิดตัวคือ 2026 ตัวอย่างประกาศขายต่อที่พบมักตั้งราคาไว้ราว 120–150 ดอลลาร์สหรัฐ",
+    conditionNotes: "บันทึกไว้ว่าสภาพใหม่ โปรดตรวจสอบลายปัก ตะเข็บ ซับใน แถบปิด และบรรจุภัณฑ์เดิมหากมี โดยเทียบกับภาพถ่ายล่าสุด",
+    provenanceText: "บันทึกข้อมูลจากประกาศของ The Golf Hub ที่ตั้งราคาไว้ 149.95 ดอลลาร์สหรัฐ ช่วงราคาขายต่อข้างต้นใช้ประกอบการพิจารณาภาพรวมตลาดเท่านั้น",
+    includedItems: "ที่ครอบหัวพัตเตอร์ทรงเบลด Gentleman Jackpot จำนวน 1 ชิ้น",
+    seoTitle: "ที่ครอบหัวพัตเตอร์ Gentleman Jackpot 2026 | ScottyGoldenBell",
+    seoDescription: "ที่ครอบหัวพัตเตอร์ทรงเบลด Scotty Cameron ลาย Gentleman Jackpot รุ่น Open Championship ปี 2026 พร้อมงานปักหลากสี",
+  },
+  "scotty-cameron-2026-scotty-soup-pathfinder-stand-bag": {
+    title: "ถุงกอล์ฟแบบมีขาตั้ง Scotty Soup Pathfinder รุ่น U.S. Open 2026",
+    subtitle: "สี Liberty Blue · ถุงกอล์ฟ Pathfinder แบบมีขาตั้ง · รายละเอียด Circle T · พร้อมผ้าคลุมกันฝนเข้าชุด",
+    overview: "ถุงกอล์ฟ Pathfinder สี Liberty Blue เปิดตัวในโอกาสการแข่งขัน U.S. Open ปี 2026 ลายตัวอักษร Scotty Soup สีสันสนุกสนานช่วยให้ถุงกอล์ฟสะพายเดินรุ่นนี้มีเอกลักษณ์น่าสะสม ทั้งยังมีขาตั้ง ช่องเก็บของ และสายสะพายที่ตอบโจทย์การออกรอบ",
+    collectorNotes: "จุดเด่นอยู่ที่ตราเย็บติดลาย Circle T และ 7 Point Crown หัวรูดซิปสั่งทำพิเศษ และลาย Scotty Soup ที่ออกแบบสำหรับการแข่งขันครั้งนี้โดยเฉพาะ ตัวอย่างประกาศขายต่อที่พบในช่วงที่บันทึกข้อมูลมักตั้งราคาไว้ราว 850–925 ดอลลาร์สหรัฐ",
+    conditionNotes: "บันทึกไว้ว่าสภาพใหม่ โปรดตรวจสอบเนื้อผ้า กลไกขาตั้ง ช่องแบ่งไม้ สายสะพาย ซิป กระเป๋าเก็บของ และผ้าคลุมกันฝนโดยเทียบกับภาพถ่ายล่าสุด",
+    provenanceText: "รายละเอียดสินค้าอ้างอิงจากคลังข้อมูลทางการของ Scotty Cameron ส่วนราคาอ้างอิง 900 ดอลลาร์สหรัฐที่แสดงไว้มาจากประกาศขายต่อบน eBay ที่ใช้ประกอบการบันทึก",
+    includedItems: "ถุงกอล์ฟ Pathfinder แบบมีขาตั้ง พร้อมผ้าคลุมกันฝนเข้าชุด",
+    seoTitle: "ถุงกอล์ฟ Scotty Soup Pathfinder 2026 | ScottyGoldenBell",
+    seoDescription: "ถุงกอล์ฟแบบมีขาตั้ง Scotty Cameron Scotty Soup Pathfinder รุ่น U.S. Open ปี 2026 สี Liberty Blue พร้อมรายละเอียด Circle T",
+  },
+  "scotty-cameron-2026-gallery-circle-t-sss-ball-marker-black-pink": {
+    title: "มาร์กเกอร์ลูกกอล์ฟ Gallery Circle T SSS ปี 2026 สีดำและชมพู",
+    subtitle: "รุ่นพิเศษเฉพาะ Gallery · ผลิตจาก SSS · ตกแต่งผิวสีดำและชมพู · ราคาซื้อขายอ้างอิง 250 ดอลลาร์สหรัฐ",
+    overview: "มาร์กเกอร์ลูกกอล์ฟ Scotty Cameron Gallery Circle T ปี 2026 กัดขึ้นรูปจากสเตนเลส SSS และตกแต่งผิวด้วยสีดำตัดกับสีชมพู ขนาดกะทัดรัดและที่มาจาก Gallery ทำให้ชิ้นนี้น่าสนใจสำหรับผู้สะสมอุปกรณ์เสริมโดยเฉพาะ",
+    collectorNotes: "จุดที่นักสะสมให้ความสำคัญคือสัญลักษณ์ Circle T วัสดุ SSS และการวางจำหน่ายเฉพาะที่ Gallery ตัวอย่างที่ใช้อ้างอิงบน eBay ขายได้ในราคา 250 ดอลลาร์สหรัฐ",
+    conditionNotes: "ประกาศต้นทางระบุว่าสภาพใหม่ โปรดตรวจสอบเหรียญทั้งสองด้าน ขอบ งานผิว ขนาด รวมถึงถุงใส่เหรียญหรือบรรจุภัณฑ์หากมี โดยเทียบกับภาพถ่ายล่าสุด",
+    provenanceText: "อ้างอิงจากรายการที่ขายแล้วบน eBay หมายเลข 157990665391 จำนวน 250 ดอลลาร์สหรัฐเป็นราคาที่ซื้อขายกันในอดีต ใช้เป็นข้อมูลอ้างอิงเท่านั้น",
+    includedItems: "เหรียญมาร์กเกอร์ลูกกอล์ฟ Circle T SSS จำนวน 1 ชิ้น ข้อมูลในประกาศต้นทางยังไม่เพียงพอที่จะยืนยันว่ามีบรรจุภัณฑ์มาด้วย",
+    seoTitle: "มาร์กเกอร์ลูกกอล์ฟ Gallery Circle T SSS 2026 | ScottyGoldenBell",
+    seoDescription: "มาร์กเกอร์ลูกกอล์ฟ Scotty Cameron Gallery Circle T SSS ปี 2026 สีดำและชมพู บันทึกจากตัวอย่างที่ขายได้ในราคา 250 ดอลลาร์สหรัฐ",
+  },
+} satisfies Record<string, PutterTranslation>;

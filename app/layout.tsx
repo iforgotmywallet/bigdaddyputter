@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "@/app/globals.css";
+import { SiteDocument } from "@/components/layout/site-document";
 import { BRAND_NAME, SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -10,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="zh-Hant"><body><a className="skip-link" href="#main">Skip to content</a>{children}</body></html>;
+  return <SiteDocument>{children}</SiteDocument>;
 }

@@ -1,0 +1,48 @@
+import type { PutterTranslation } from "@/lib/types";
+
+export const viProducts = {
+  "scotty-cameron-tom-kim-gss-timeless-tourtype-circle-t-360g": {
+    title: "Scotty Cameron Tour Only GSS Timeless TourType Circle T 360G – Cấu hình theo phong cách Tom Kim",
+    subtitle: "Bản thử nghiệm GSS · 34 inch · Đầu gậy 360 g · Vạch căn hướng ở mép trên · Tạ đế bằng vonfram 35 g",
+    overview: "Đây là mẫu putter GSS thử nghiệm dành riêng cho các đấu thủ chuyên nghiệp, phát triển trên nền tảng Timeless TourType Circle T với cấu hình theo phong cách Tom Kim. Gậy dài 34 inch, đầu gậy nặng 360 g tạo cảm giác đầm chắc khi gạt bóng. Vạch căn hướng gọn gàng ở mép trên đầu gậy giúp người chơi dễ ngắm đường gạt.",
+    collectorNotes: "Những chi tiết đặc trưng của phiên bản Tour làm nên giá trị sưu tầm của cây gậy này gồm đầu gậy bằng thép không gỉ của Đức (GSS), vạch căn hướng ở mép trên và các khối tạ Circle T 35 g bằng vonfram gắn ở đế.",
+    conditionNotes: "Cây gậy được giới thiệu là đạt chuẩn sưu tầm. Trước khi giao dịch, hãy đối chiếu mặt gậy, đế, lớp hoàn thiện, thân gậy, tay cầm và phụ kiện với ảnh chụp mới nhất.",
+    provenanceText: "Thông tin được tổng hợp từ bài đăng trên Tour Putter Gallery. Cần kiểm tra gậy thực tế, giấy chứng nhận và phụ kiện trước khi công bố.",
+    includedItems: "Tay cầm Tiffany For Tour Use Only Circle T, bọc đầu gậy Camo Bulldog Tiffany Circle T và giấy chứng nhận chính hãng số A-074011.",
+    seoTitle: "GSS Circle T 360G phong cách Tom Kim | ScottyGoldenBell",
+    seoDescription: "Gậy putter Scotty Cameron Tour Only GSS Timeless TourType Circle T dài 34 inch, đầu gậy 360 g, cấu hình theo phong cách Tom Kim.",
+  },
+  "scotty-cameron-2026-gentleman-jackpot-open-championship-headcover": {
+    title: "Bọc đầu gậy putter dạng blade Gentleman Jackpot Open Championship 2026",
+    subtitle: "Phiên bản Open Championship · Dành cho putter dạng blade · Thêu nhiều màu · Khóa dán",
+    overview: "Mẫu bọc đầu gậy putter ra mắt nhân giải Open Championship 2026 với hình thêu nhân vật Gentleman Jackpot. Thiết kế ôm vừa đầu gậy dạng blade cùng khóa dán chắc chắn giúp món đồ này vừa thích hợp để trưng bày, vừa tiện dùng trên sân.",
+    collectorNotes: "Chủ đề giải đấu, hình thêu nhân vật nhiều màu sắc và năm phát hành 2026 là những nét riêng của phiên bản giới hạn này. Trên thị trường thứ cấp, các mẫu tương tự thường được rao bán với giá từ 120 đến 150 USD.",
+    conditionNotes: "Tình trạng ghi nhận là mới. Hãy đối chiếu hình thêu, đường may, lớp lót, khóa dán và bao bì gốc nếu có với ảnh chụp mới nhất.",
+    provenanceText: "Thông tin dựa trên bài đăng của The Golf Hub với giá niêm yết 149,95 USD. Khoảng giá trên thị trường thứ cấp chỉ dùng để tham khảo.",
+    includedItems: "Một bọc đầu gậy Gentleman Jackpot dành cho putter dạng blade.",
+    seoTitle: "Bọc đầu gậy Gentleman Jackpot 2026 | ScottyGoldenBell",
+    seoDescription: "Bọc đầu gậy Scotty Cameron Gentleman Jackpot phiên bản Open Championship 2026, thêu nhiều màu, dành cho putter dạng blade.",
+  },
+  "scotty-cameron-2026-scotty-soup-pathfinder-stand-bag": {
+    title: "Túi gậy golf có chân chống Scotty Soup Pathfinder U.S. Open 2026",
+    subtitle: "Màu Liberty Blue · Túi Pathfinder có chân chống · Họa tiết Circle T · Áo mưa trùm đầu túi đồng bộ",
+    overview: "Ra mắt nhân giải U.S. Open 2026, chiếc túi Pathfinder màu Liberty Blue nổi bật với họa tiết chữ cái Scotty Soup vui nhộn. Thiết kế có chân chống, quai đeo và các ngăn đựng tiện dụng giúp chiếc túi vừa có giá trị sưu tầm, vừa phù hợp với người chơi thích đi bộ trên sân.",
+    collectorNotes: "Điểm nhấn của chiếc túi là các miếng đắp hình Circle T và 7 Point Crown, tay kéo khóa thiết kế riêng cùng họa tiết Scotty Soup dành cho giải đấu. Các mẫu tương tự thường được rao bán trên thị trường thứ cấp với giá từ 850 đến 925 USD.",
+    conditionNotes: "Tình trạng ghi nhận là mới. Hãy đối chiếu chất vải, cơ cấu chân chống, ngăn chia gậy, quai đeo, khóa kéo, các ngăn đựng và áo mưa trùm đầu túi với ảnh chụp mới nhất.",
+    provenanceText: "Thông tin sản phẩm dựa trên tư liệu lưu trữ chính thức của Scotty Cameron. Mức giá tham khảo 900 USD lấy từ tin rao bán lại trên eBay.",
+    includedItems: "Túi gậy Pathfinder có chân chống và áo mưa trùm đầu túi đồng bộ.",
+    seoTitle: "Túi gậy có chân chống Scotty Soup Pathfinder 2026 | ScottyGoldenBell",
+    seoDescription: "Túi gậy golf có chân chống Scotty Cameron Scotty Soup Pathfinder phiên bản U.S. Open 2026, màu Liberty Blue, với họa tiết Circle T.",
+  },
+  "scotty-cameron-2026-gallery-circle-t-sss-ball-marker-black-pink": {
+    title: "Đồng xu đánh dấu bóng Gallery Circle T SSS 2026 – Đen và hồng",
+    subtitle: "Độc quyền tại Gallery · Thép không gỉ SSS · Phối màu đen và hồng · Giá giao dịch tham khảo 250 USD",
+    overview: "Đồng xu đánh dấu bóng Scotty Cameron Gallery Circle T 2026 được gia công từ thép không gỉ SSS, với hai màu đen và hồng tương phản nổi bật. Kích thước nhỏ gọn và xuất xứ từ Gallery tạo nên sức hút riêng cho món phụ kiện sưu tầm này.",
+    collectorNotes: "Dấu ấn Circle T, chất liệu SSS và việc phát hành độc quyền tại Gallery là những điểm đáng chú ý với nhà sưu tầm. Mẫu trong bài đăng eBay được cung cấp đã bán với giá 250 USD.",
+    conditionNotes: "Theo bài đăng gốc, món đồ ở tình trạng mới. Hãy đối chiếu cả hai mặt, phần viền, lớp hoàn thiện, kích thước và túi đựng hoặc bao bì nếu có với ảnh chụp mới nhất.",
+    provenanceText: "Hồ sơ dựa trên giao dịch đã hoàn tất trên eBay, mã sản phẩm 157990665391. Mức 250 USD trong hồ sơ chỉ dùng để tham khảo giá giao dịch trước đây. Vui lòng xem riêng giá chào bán hiện tại.",
+    includedItems: "Một đồng xu đánh dấu bóng Circle T SSS. Bài đăng gốc chưa đủ thông tin để xác nhận bao bì đi kèm.",
+    seoTitle: "Đồng xu đánh dấu bóng Gallery Circle T SSS 2026 | ScottyGoldenBell",
+    seoDescription: "Đồng xu đánh dấu bóng Scotty Cameron Gallery Circle T SSS 2026 màu đen và hồng. Hồ sơ dựa trên mẫu đã bán với giá 250 USD.",
+  },
+} satisfies Record<string, PutterTranslation>;

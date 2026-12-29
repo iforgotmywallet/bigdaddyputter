@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
+import { isAdminLocale } from "@/lib/locale-selection";
 import type { Locale, PutterImage } from "@/lib/types";
 
-export function ProductGallery({ images, locale, label, counterWord, controls }: { images: PutterImage[]; locale: Locale; label: string; counterWord: string; controls: { close: string; previous: string; next: string } }) {
+export function ProductGallery({ images, locale, title, label, counterWord, controls }: { images: PutterImage[]; locale: Locale; title: string; label: string; counterWord: string; controls: { close: string; previous: string; next: string } }) {
   const [active, setActive] = useState(0);
   const [lightbox, setLightbox] = useState(false);
   const move = useCallback((step: number) => setActive((current) => (current + step + images.length) % images.length), [images.length]);
@@ -20,7 +21,7 @@ export function ProductGallery({ images, locale, label, counterWord, controls }:
   return (
     <div className="gallery" aria-label={label}>
       <button className="gallery-main" type="button" onClick={() => setLightbox(true)} aria-label={`${label}: ${active + 1} ${counterWord} ${images.length}`}>
-        <Image src={current.src} alt={current.alt[locale]} width={current.width} height={current.height} sizes="(max-width: 900px) 100vw, 62vw" priority />
+        <Image src={current.src} alt={isAdminLocale(locale) ? current.alt[locale] : title} width={current.width} height={current.height} sizes="(max-width: 900px) 100vw, 62vw" priority />
         <span className="gallery-counter">{String(active + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</span>
         <span className="gallery-zoom" aria-hidden="true">＋</span>
       </button>
@@ -28,7 +29,7 @@ export function ProductGallery({ images, locale, label, counterWord, controls }:
         {images.map((image, index) => <button key={image.id} className={active === index ? "active" : ""} type="button" aria-label={`${index + 1} ${counterWord} ${images.length}`} aria-pressed={active === index} onClick={() => setActive(index)}><Image src={image.src} alt="" width={200} height={150} sizes="100px" /></button>)}
       </div>
       <div className="gallery-mobile-controls"><button type="button" onClick={() => move(-1)} aria-label={controls.previous}>←</button><span>{active + 1} / {images.length}</span><button type="button" onClick={() => move(1)} aria-label={controls.next}>→</button></div>
-      {lightbox ? <div className="lightbox" role="dialog" aria-modal="true" aria-label={label}><button className="lightbox-close" type="button" onClick={() => setLightbox(false)} aria-label={controls.close}>×</button><button type="button" onClick={() => move(-1)} aria-label={controls.previous}>←</button><Image src={current.src} alt={current.alt[locale]} width={current.width} height={current.height} sizes="90vw" priority /><button type="button" onClick={() => move(1)} aria-label={controls.next}>→</button><span>{active + 1} / {images.length}</span></div> : null}
+      {lightbox ? <div className="lightbox" role="dialog" aria-modal="true" aria-label={label}><button className="lightbox-close" type="button" onClick={() => setLightbox(false)} aria-label={controls.close}>×</button><button type="button" onClick={() => move(-1)} aria-label={controls.previous}>←</button><Image src={current.src} alt={isAdminLocale(locale) ? current.alt[locale] : title} width={current.width} height={current.height} sizes="90vw" priority /><button type="button" onClick={() => move(1)} aria-label={controls.next}>→</button><span>{active + 1} / {images.length}</span></div> : null}
     </div>
   );
 }

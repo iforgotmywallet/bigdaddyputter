@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseCollectionFilters, slugSchema } from "@/lib/validation/collection";
+import { visitorOnlyLocales } from "@/lib/types";
 import { inquirySchema } from "@/lib/validation/inquiry";
 import { customerInterestSchema, customerProfileSchema } from "@/lib/validation/customer";
 import { catalogCategoryAdminSchema, cloudinaryCleanupSchema, putterAdminSchema, siteSettingsAdminSchema } from "@/lib/validation/admin";
@@ -19,11 +20,19 @@ describe("collection filter parsing", () => {
 describe("inquiry validation", () => {
   const valid = { name: "Ada Collector", contactMethod: "email", contactValue: "ada@example.com", countryRegion: "HK", message: "I would like to learn more about this putter.", locale: "en", consent: "on", company: "" };
   it("accepts and normalizes a valid inquiry", () => expect(inquirySchema.safeParse({ ...valid, name: " Ada   Collector " }).data?.name).toBe("Ada Collector"));
+  it.each(visitorOnlyLocales)("accepts an inquiry in %s", (locale) => {
+    expect(inquirySchema.parse({ ...valid, locale }).locale).toBe(locale);
+  });
   it("rejects short messages", () => expect(inquirySchema.safeParse({ ...valid, message: "Hello" }).success).toBe(false));
   it("rejects a filled honeypot", () => expect(inquirySchema.safeParse({ ...valid, company: "Bots Ltd" }).success).toBe(false));
 });
 
 describe("customer account validation", () => {
+  it.each(visitorOnlyLocales)("accepts %s for customer preferences and saved items", (locale) => {
+    const profile = { name: "Ethan Collector", preferredLocale: locale, countryRegion: "", phone: "", contactPreference: "email", marketingOptIn: false };
+    expect(customerProfileSchema.parse(profile).preferredLocale).toBe(locale);
+    expect(customerInterestSchema.parse({ putterId: "58d7ce9a-823d-435d-b7e6-177b9344433b", locale, slug: "demo-item" }).locale).toBe(locale);
+  });
   it("accepts bounded profile settings", () => expect(customerProfileSchema.safeParse({ name: "Ethan Collector", preferredLocale: "en", countryRegion: "Hong Kong", phone: "+852 5555 5555", contactPreference: "whatsapp", marketingOptIn: false }).success).toBe(true));
   it("rejects forged interest identifiers", () => expect(customerInterestSchema.safeParse({ putterId: "not-a-uuid", locale: "en", slug: "../private" }).success).toBe(false));
 });
@@ -39,6 +48,9 @@ describe("admin site settings validation", () => {
     xiaohongshuUrl: "",
   };
 
+  it.each(visitorOnlyLocales)("keeps %s out of admin language choices", (defaultLocale) => {
+    expect(siteSettingsAdminSchema.safeParse({ ...valid, defaultLocale }).success).toBe(false);
+  });
   it("accepts empty optional contact channels", () => expect(siteSettingsAdminSchema.safeParse(valid).success).toBe(true));
   it("keeps the canonical brand identity outside editable site settings", () => {
     expect(BRAND_NAME).toBe("ScottyGoldenBell");

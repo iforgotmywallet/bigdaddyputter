@@ -1,6 +1,7 @@
 import { and, desc, eq } from "drizzle-orm";
 import { getDb } from "@/db/client";
 import { customerInterests, customerProfiles } from "@/db/schema";
+import { isLocale } from "@/lib/locale-selection";
 import type { Locale } from "@/lib/types";
 
 export interface CustomerProfile {
@@ -13,8 +14,8 @@ export interface CustomerProfile {
 
 export async function getCustomerProfile(userId: string, fallbackLocale: Locale): Promise<CustomerProfile> {
   const [profile] = await getDb().select().from(customerProfiles).where(eq(customerProfiles.userId, userId)).limit(1);
-  const preferredLocale = ["zh-hant", "zh-hans", "en"].includes(profile?.preferredLocale ?? "")
-    ? profile!.preferredLocale as Locale
+  const preferredLocale = isLocale(profile?.preferredLocale)
+    ? profile.preferredLocale
     : fallbackLocale;
   const preference = profile?.contactPreference;
   const contactPreference = ["email", "phone", "whatsapp", "wechat"].includes(preference ?? "")

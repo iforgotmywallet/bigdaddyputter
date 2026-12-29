@@ -1,0 +1,48 @@
+import type { PutterTranslation } from "@/lib/types";
+
+export const idProducts = {
+  "scotty-cameron-tom-kim-gss-timeless-tourtype-circle-t-360g": {
+    title: "Scotty Cameron Tour Only GSS Timeless TourType Circle T 360G – Konfigurasi ala Tom Kim",
+    subtitle: "Prototipe GSS · 34 inci · Kepala 360 g · Garis bidik di tepi atas · Pemberat tungsten 35 g di bagian bawah kepala",
+    overview: "Prototipe GSS khusus pemain Tour ini menggunakan desain Timeless TourType Circle T dengan konfigurasi ala Tom Kim. Panjang stik 34 inci dan bobot kepala 360 gram membuat ayunannya terasa mantap. Garis bidik di tepi atas kepala putter memberi acuan arah yang jelas.",
+    collectorNotes: "Kepala putter terbuat dari German Stainless Steel (GSS), dengan garis bidik di tepi atas dan pemberat tungsten Circle T 35 g yang terpasang di bagian bawah. Detail khas versi Tour inilah yang menjadi daya tarik utamanya bagi kolektor.",
+    conditionNotes: "Putter ini ditawarkan dalam kondisi layak koleksi. Sebelum bertransaksi, cocokkan permukaan pukul, bagian bawah kepala, lapisan akhir, batang, pegangan, dan aksesori dengan foto terbaru.",
+    provenanceText: "Catatan ini mengacu pada penawaran di Tour Putter Gallery. Periksa langsung putter, sertifikat, dan aksesorinya sebelum publikasi.",
+    includedItems: "Pegangan Tiffany For Tour Use Only Circle T, penutup kepala stik Camo Bulldog Tiffany Circle T, dan sertifikat keaslian A-074011.",
+    seoTitle: "GSS Circle T 360G ala Tom Kim | ScottyGoldenBell",
+    seoDescription: "Putter Scotty Cameron Tour Only GSS Timeless TourType Circle T dengan konfigurasi ala Tom Kim, panjang 34 inci dan bobot kepala 360 gram.",
+  },
+  "scotty-cameron-2026-gentleman-jackpot-open-championship-headcover": {
+    title: "Penutup Putter Blade Gentleman Jackpot Open Championship 2026",
+    subtitle: "Edisi Open Championship · Untuk putter tipe blade · Bordir aneka warna · Perekat kait dan bulu",
+    overview: "Penutup kepala putter edisi Open Championship 2026 ini menampilkan ilustrasi Gentleman Jackpot. Bentuknya pas untuk putter tipe blade. Perekat kait dan bulu menjaga penutup tetap terpasang, sehingga cocok untuk dipamerkan maupun dipakai di lapangan.",
+    collectorNotes: "Tema turnamen, bordir karakter berwarna-warni, dan tahun rilis 2026 menjadi ciri khas edisi terbatas ini. Di pasar sekunder, barang serupa umumnya ditawarkan dalam kisaran US$120–US$150.",
+    conditionNotes: "Kondisi tercatat baru. Cocokkan bordir, jahitan, lapisan dalam, perekat, serta kemasan asli jika ada dengan foto terbaru.",
+    provenanceText: "Catatan ini mengacu pada penawaran The Golf Hub seharga US$149,95. Kisaran harga jual kembali hanya digunakan sebagai gambaran kondisi pasar.",
+    includedItems: "Satu penutup kepala putter Gentleman Jackpot untuk tipe blade.",
+    seoTitle: "Penutup Putter Gentleman Jackpot 2026 | ScottyGoldenBell",
+    seoDescription: "Penutup kepala putter tipe blade Scotty Cameron Gentleman Jackpot edisi Open Championship 2026 dengan bordir aneka warna.",
+  },
+  "scotty-cameron-2026-scotty-soup-pathfinder-stand-bag": {
+    title: "Tas Golf Scotty Soup Pathfinder Stand Bag U.S. Open 2026",
+    subtitle: "Liberty Blue · Tas Pathfinder berkaki penyangga · Aksen Circle T · Tudung hujan senada",
+    overview: "Tas golf Pathfinder warna Liberty Blue ini dirilis untuk U.S. Open 2026. Motif huruf Scotty Soup yang ceria menghiasi tas berkaki penyangga yang praktis untuk pegolf yang berjalan kaki di lapangan. Desain khasnya memikat kolektor, sementara ruang penyimpanan dan tali bahunya memudahkan pemain membawa perlengkapan.",
+    collectorNotes: "Ciri utamanya meliputi aplikasi kain bermotif Circle T dan 7 Point Crown, kepala ritsleting rancangan khusus, serta desain Scotty Soup yang dibuat untuk turnamen ini. Di pasar sekunder, tas serupa umumnya ditawarkan dalam kisaran US$850–US$925.",
+    conditionNotes: "Kondisi tercatat baru. Cocokkan bahan tas, mekanisme kaki penyangga, sekat stik, tali bahu, ritsleting, saku, dan tudung hujan dengan foto terbaru.",
+    provenanceText: "Detail produk mengacu pada arsip resmi Scotty Cameron. Nilai acuan US$900 yang ditampilkan berasal dari penawaran jual kembali di eBay.",
+    includedItems: "Tas golf Pathfinder berkaki penyangga beserta tudung hujan senada.",
+    seoTitle: "Tas Golf Scotty Soup Pathfinder 2026 | ScottyGoldenBell",
+    seoDescription: "Tas golf Scotty Cameron Scotty Soup Pathfinder Stand Bag edisi U.S. Open 2026 dalam warna Liberty Blue dengan aksen Circle T.",
+  },
+  "scotty-cameron-2026-gallery-circle-t-sss-ball-marker-black-pink": {
+    title: "Penanda Bola Gallery Circle T SSS 2026 – Hitam dan Merah Muda",
+    subtitle: "Eksklusif di Gallery · Bahan SSS · Perpaduan hitam dan merah muda · Acuan harga terjual US$250",
+    overview: "Penanda bola Scotty Cameron Gallery Circle T keluaran 2026 ini dibentuk dengan mesin dari baja tahan karat SSS. Lapisan akhirnya memadukan warna hitam dan merah muda yang kontras. Ukurannya yang ringkas dan asalnya dari Gallery membuat aksesori ini menarik untuk dikoleksi.",
+    collectorNotes: "Logo Circle T, bahan SSS, dan peluncuran eksklusif di Gallery menjadi daya tarik utama bagi kolektor. Penanda bola yang menjadi acuan dalam catatan ini terjual di eBay seharga US$250.",
+    conditionNotes: "Kondisi tercatat baru pada penawaran asli. Cocokkan kedua sisi, tepi, lapisan akhir, ukuran, serta kantong atau kemasan jika ada dengan foto terbaru.",
+    provenanceText: "Catatan ini mengacu pada transaksi eBay untuk barang nomor 157990665391. Nilai US$250 merujuk pada harga transaksi terdahulu dan hanya digunakan sebagai referensi riwayat penjualan.",
+    includedItems: "Satu penanda bola berbentuk koin Circle T SSS. Informasi pada penawaran asli belum cukup untuk memastikan kelengkapan kemasan.",
+    seoTitle: "Penanda Bola Gallery Circle T SSS 2026 | ScottyGoldenBell",
+    seoDescription: "Penanda bola Scotty Cameron Gallery Circle T SSS 2026 berwarna hitam dan merah muda. Catatan mengacu pada barang yang terjual seharga US$250.",
+  },
+} satisfies Record<string, PutterTranslation>;

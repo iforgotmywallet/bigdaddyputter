@@ -14,16 +14,17 @@ import { adminLoginSchema, catalogCategoryAdminSchema, putterAdminSchema, siteSe
 import { getAdminMessages } from "@/lib/admin-i18n";
 import { deleteUnreferencedCloudinaryImages } from "@/lib/images/cloudinary-cleanup";
 import { isApprovedImageSource, isManagedCloudinaryKey } from "@/lib/images/paths";
-import type { Locale } from "@/lib/types";
+import { locales, type AdminLocale } from "@/lib/types";
+import { isAdminLocale, isLocale } from "@/lib/locale-selection";
 import { LOCALE_PREFERENCE_COOKIE } from "@/lib/locale-preference";
 import { BRAND_NAME, BRAND_SHORT_NAME } from "@/lib/constants";
 import { buildCategorySpecifications } from "@/lib/category-specifications";
 
 export interface AdminActionState { status: "idle" | "error" | "success"; message: string; errors?: Record<string, string>; }
 
-function adminLocaleFrom(formData: FormData): Locale {
+function adminLocaleFrom(formData: FormData): AdminLocale {
   const value = String(formData.get("adminLocale"));
-  return ["zh-hant", "zh-hans", "en"].includes(value) ? value as Locale : "en";
+  return isAdminLocale(value) ? value : "en";
 }
 
 export async function loginAction(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
@@ -40,8 +41,8 @@ export async function loginAction(_previous: AdminActionState, formData: FormDat
 export async function logoutAction() { await clearAdminSession(); redirect("/admin/login"); }
 
 export async function logoutAdminFromPublicAction(formData: FormData) {
-  const locale = adminLocaleFrom(formData);
-  const destination = publicAdminLogoutDestination(locale, String(formData.get("destination") ?? ""));
+  const locale = String(formData.get("adminLocale"));
+  const destination = publicAdminLogoutDestination(isLocale(locale) ? locale : "en", String(formData.get("destination") ?? ""));
   await clearAdminSession();
   redirect(destination);
 }
@@ -53,9 +54,7 @@ function refreshCollectionItem(slug: string) {
   // public subtree instead of allowing one statically generated tab to stay stale.
   revalidatePath("/[locale]", "layout");
   revalidatePath("/sitemap.xml");
-  revalidatePath(`/zh-hant/collection/${slug}`);
-  revalidatePath(`/zh-hans/collection/${slug}`);
-  revalidatePath(`/en/collection/${slug}`);
+  for (const locale of locales) revalidatePath(`/${locale}/collection/${slug}`);
 }
 function emptyToNull<T>(value: T | "") { return value === "" ? null : value; }
 

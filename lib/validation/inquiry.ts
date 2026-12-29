@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { locales } from "@/lib/types";
 
 const normalized = (min: number, max: number) => z.string().transform((value) => value.replace(/\s+/g, " ").trim()).pipe(z.string().min(min).max(max));
 
@@ -9,7 +10,7 @@ export const inquirySchema = z.object({
   countryRegion: z.string().transform((value) => value.replace(/\s+/g, " ").trim()).pipe(z.string().max(100)).optional(),
   message: normalized(10, 2000),
   putterId: z.string().uuid().optional().or(z.literal("")),
-  locale: z.enum(["zh-hant", "zh-hans", "en"]),
+  locale: z.enum(locales),
   sourceUrl: z.string().url().max(500).optional().or(z.literal("")),
   consent: z.literal("on"),
   company: z.string().max(0, "Spam detected").optional(),

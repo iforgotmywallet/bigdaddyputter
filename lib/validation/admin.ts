@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { adminLocales } from "@/lib/types";
 import { slugSchema } from "@/lib/validation/collection";
 import { isManagedCloudinaryKey } from "@/lib/images/paths";
 
@@ -14,7 +15,7 @@ const optionalHttpUrlSchema = z.string().trim().max(500).refine((value) => {
 });
 
 export const siteSettingsAdminSchema = z.object({
-  defaultLocale: z.enum(["zh-hant", "zh-hans", "en"]),
+  defaultLocale: z.enum(adminLocales),
   contactEmail: z.string().trim().email().max(180),
   location: z.string().trim().max(120),
   whatsappUrl: optionalHttpUrlSchema,
