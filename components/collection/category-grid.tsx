@@ -1,4 +1,5 @@
 import { categoryCopy, productCopy } from "@/lib/i18n/catalogue";
+import { stillSource } from "@/lib/images/paths";
 import { isAdminLocale } from "@/lib/locale-selection";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,7 +13,7 @@ export function CategoryGrid({ categories, items, locale, countLabel, browseLabe
       const cover = categoryItems[0]?.images.find((image) => image.isPrimary) ?? categoryItems[0]?.images[0];
       return <article className="category-card" key={category.id}>
         <Link className="category-card-image" href={`/${locale}/collection/category/${category.slug}`} aria-label={`${browseLabel}: ${copy.name}`}>
-          {cover ? <Image src={cover.src} alt={isAdminLocale(locale) ? cover.alt[locale] : productCopy(categoryItems[0], locale).title} width={cover.width} height={cover.height} sizes="(max-width: 700px) 50vw, 25vw" priority={index < 2} /> : <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>}
+          {cover ? <Image src={stillSource(cover.src)} alt={isAdminLocale(locale) ? cover.alt[locale] : productCopy(categoryItems[0], locale).title} width={cover.width} height={cover.height} sizes="(max-width: 700px) 50vw, 25vw" priority={index < 2} /> : <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>}
         </Link>
         <div className="category-card-copy">
           <p>{String(categoryItems.length).padStart(2, "0")} {countLabel}</p>

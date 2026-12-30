@@ -4,12 +4,21 @@ import { putterImages, putters, putterTranslations } from "@/db/schema";
 import { getCatalogCategories } from "@/db/queries/categories";
 import { DEFAULT_CATALOG_CATEGORIES } from "@/lib/constants";
 import { samplePutters } from "@/lib/data/sample-putters";
-import { productCopy } from "@/lib/i18n/catalogue";
+import { localizedSpecifications, productCopy } from "@/lib/i18n/catalogue";
+import { clipText, fingerprint, isCategorySpecification, ORIGINAL_LOCALE, type CopyField, type SpecificationText, type SpecificationTextField } from "@/lib/listing-content";
 import { statusOrder } from "@/lib/formatting";
-import { visitorOnlyLocales, type CollectionFilters, type Locale, type PriceMode, type Putter, type PutterStatus } from "@/lib/types";
+import { locales, visitorOnlyLocales, type CollectionFilters, type Locale, type PriceMode, type Putter, type PutterStatus } from "@/lib/types";
 
 function normalizeStatus(value: string): PutterStatus {
   return ["available", "reserved", "sold", "display_only", "private"].includes(value) ? value as PutterStatus : "private";
+}
+
+// A specification that changed after it was translated is shown as entered, never with the old value.
+function currentSpecifications(item: typeof putters.$inferSelect, row?: typeof putterTranslations.$inferSelect): SpecificationText {
+  return Object.fromEntries((Object.entries(row?.specifications ?? {}) as [SpecificationTextField, string][]).filter(([field]) => {
+    const value = (isCategorySpecification(field) ? item.categorySpecifications : item as Record<string, unknown>)?.[field as never];
+    return typeof value === "string" && row?.sourceFingerprints[field] === fingerprint(value);
+  }));
 }
 
 function normalizePriceMode(value: string): PriceMode {
@@ -35,18 +44,27 @@ async function hydratePublished(): Promise<Putter[]> {
   const defaultCategory = categories.find((category) => category.isDefault) ?? DEFAULT_CATALOG_CATEGORIES[0];
   return rows.filter((row) => row.status !== "private").map((row) => {
     const fallbackTitle = `${row.brand} ${row.model}`;
+    const original = byItemAndLocale.get(`${row.id}:${ORIGINAL_LOCALE}`);
+    // Text that is not translated yet, or was changed since, appears in the owner's own words.
     const translationFor = (locale: Locale) => {
-      const item = byItemAndLocale.get(`${row.id}:${locale}`);
+      const saved = byItemAndLocale.get(`${row.id}:${locale}`);
+      const translated = (field: CopyField) => {
+        const basis = saved?.sourceFingerprints[field];
+        return original && basis && basis !== fingerprint(original[field] ?? "") ? "" : saved?.[field] || "";
+      };
+      const text = (field: CopyField) => translated(field) || original?.[field] || "";
+      const title = text("title") || fallbackTitle;
+      const overview = text("overview");
       return {
-        title: item?.title ?? fallbackTitle,
-        subtitle: item?.subtitle ?? "",
-        overview: item?.overview ?? "",
-        collectorNotes: item?.collectorNotes ?? "",
-        conditionNotes: item?.conditionNotes ?? "",
-        provenanceText: item?.provenanceText ?? "",
-        includedItems: item?.includedItems ?? "",
-        seoTitle: item?.seoTitle ?? fallbackTitle,
-        seoDescription: item?.seoDescription ?? item?.overview ?? "",
+        title,
+        subtitle: text("subtitle"),
+        overview,
+        collectorNotes: text("collectorNotes"),
+        conditionNotes: text("conditionNotes"),
+        provenanceText: text("provenanceText"),
+        includedItems: text("includedItems"),
+        seoTitle: translated("seoTitle") || translated("title") || original?.seoTitle || title,
+        seoDescription: translated("seoDescription") || clipText(translated("overview") || original?.seoDescription || overview, 320),
       };
     };
     return {
@@ -67,9 +85,10 @@ async function hydratePublished(): Promise<Putter[]> {
       translations: {
         "zh-hant": translationFor("zh-hant"), "zh-hans": translationFor("zh-hans"), en: translationFor("en"),
         ...Object.fromEntries(visitorOnlyLocales
-          .filter((locale) => byItemAndLocale.has(`${row.id}:${locale}`))
+          .filter((locale) => original || byItemAndLocale.has(`${row.id}:${locale}`))
           .map((locale) => [locale, translationFor(locale)])),
       },
+      specificationTranslations: Object.fromEntries(locales.map((locale) => [locale, currentSpecifications(row, byItemAndLocale.get(`${row.id}:${locale}`))])),
       images: images.filter((image) => image.putterId === row.id).map((image) => ({
         id: image.id, src: image.src,
         alt: { "zh-hant": image.altZhHant ?? fallbackTitle, "zh-hans": image.altZhHans ?? fallbackTitle, en: image.altEn ?? fallbackTitle },
@@ -93,8 +112,10 @@ export function filterPublishedPutters(items: Putter[], filters?: Partial<Collec
     const term = filters.search.toLowerCase();
     result = result.filter((putter) => {
       const { title, subtitle } = productCopy(putter, locale);
+      const localized = localizedSpecifications(putter, locale);
       return [title, subtitle, putter.brand, putter.model, putter.modelFamily, putter.headMaterial, putter.neckType,
-        ...Object.values(putter.categorySpecifications ?? {}).map(String), ...putter.tags]
+        ...Object.values(putter.categorySpecifications ?? {}).map(String), ...putter.tags,
+        localized.model, localized.modelFamily, localized.headMaterial, localized.neckType, ...Object.values(localized.categorySpecifications ?? {}).map(String)]
         .some((value) => value?.toLowerCase().includes(term));
     });
   }

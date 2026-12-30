@@ -65,7 +65,6 @@ describe("admin site settings validation", () => {
 
 describe("admin putter validation", () => {
   const required = {
-    slug: "scotty-cameron-gss-circle-t",
     catalogCategoryId: "10000000-0000-4000-8000-000000000001",
     brand: "Scotty Cameron",
     model: "GSS Timeless TourType Circle T",
@@ -78,10 +77,10 @@ describe("admin putter validation", () => {
     imagesJson: "[]",
   };
 
-  it("needs only the category, maker, model and slug for a private draft", () => {
+  it("needs only the category, maker and model for a private draft", () => {
     const title = `${required.brand} ${required.model}`;
     expect(putterAdminSchema.parse(required)).toMatchObject({
-      titleZhHant: title, titleZhHans: title, titleEn: title,
+      title,
       status: "private", priceMode: "hidden", priceCurrency: "HKD",
       isFeatured: false, isPublished: false,
     });
@@ -94,14 +93,26 @@ describe("admin putter validation", () => {
     }
   });
 
-  it("preserves custom titles and fills blank ones on published listings", () => {
+  it("keeps the original title and every translation", () => {
+    const translations = { vi: { text: { title: " Gậy ", overview: "Cũ" }, fingerprints: { title: "abc", overview: "def" } } };
+    const item = putterAdminSchema.parse({ ...required, title: "  收藏版  ", overview: "一\r\n二", translationsJson: JSON.stringify(translations) });
+    expect(item.title).toBe("收藏版");
+    expect(item.overview).toBe("一\n二");
+    expect(item.translations?.vi?.text).toEqual({ title: "Gậy", overview: "Cũ" });
+    const cleared = putterAdminSchema.parse({ ...required, title: "收藏版", overview: "", translationsJson: JSON.stringify(translations) });
+    expect(cleared.translations?.vi?.text).toEqual({ title: "Gậy" });
+  });
+
+  it.each(["{", '{"fr":{"text":{},"fingerprints":{}}}', JSON.stringify({ en: { text: { title: "A".repeat(181) }, fingerprints: {} } })])("rejects invalid translations", (translationsJson) => {
+    expect(putterAdminSchema.safeParse({ ...required, translationsJson }).success).toBe(false);
+  });
+
+  it("fills blank titles on published listings", () => {
     const item = putterAdminSchema.parse({
-      ...required, titleZhHant: "  收藏版  ", titleEn: "   ", priceCurrency: "",
+      ...required, title: "   ", priceCurrency: "",
       isPublished: true, status: "available", headWeightGrams: "", conditionScore: " ",
     });
-    expect(item.titleZhHant).toBe("收藏版");
-    expect(item.titleEn).toBe(`${required.brand} ${required.model}`);
-    expect(item.titleZhHans).toBe(item.titleEn);
+    expect(item.title).toBe(`${required.brand} ${required.model}`);
     expect(item.priceCurrency).toBe("HKD");
     expect(item.headWeightGrams).toBe("");
     expect(item.conditionScore).toBe("");
@@ -109,7 +120,7 @@ describe("admin putter validation", () => {
 
   it("fits generated titles into the translation column", () => {
     const item = putterAdminSchema.parse({ ...required, brand: "A".repeat(100), model: "B".repeat(120) });
-    expect(item.titleEn).toHaveLength(180);
+    expect(item.title).toHaveLength(180);
   });
 
   it("accepts a normal display amount instead of requiring cents", () => expect(putterAdminSchema.safeParse(valid).success).toBe(true));

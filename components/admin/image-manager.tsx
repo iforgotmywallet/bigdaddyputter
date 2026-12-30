@@ -4,20 +4,23 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ChangeEvent, DragEvent } from "react";
 import type { AdminPutterEditorMessages } from "@/lib/admin-i18n";
-import type { AdminImageInput } from "@/lib/images/paths";
+import { ProductVideo } from "@/components/product/product-video";
+import { isVideoSource, type AdminImageInput, type MediaKind } from "@/lib/images/paths";
 
 const MAX_IMAGES = 12;
-const MAX_FILE_BYTES = 12 * 1024 * 1024;
-const ACCEPTED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+const MAX_FILE_BYTES: Record<MediaKind, number> = { image: 12 * 1024 * 1024, video: 100 * 1024 * 1024 };
+const ACCEPTED_TYPES: Record<string, MediaKind> = {
+  "image/jpeg": "image", "image/png": "image", "image/webp": "image",
+  "video/mp4": "video", "video/quicktime": "video", "video/webm": "video",
+};
 const PENDING_UPLOADS_STORAGE_KEY = "admin_pending_cloudinary_uploads";
 const STALE_UPLOAD_AGE_MS = 24 * 60 * 60 * 1000;
 
 interface SignatureResponse {
   cloudName: string;
-  apiKey: string;
-  timestamp: number;
+  kind: MediaKind;
   storageKey: string;
-  signature: string;
+  parameters: Record<string, string>;
 }
 
 interface SignatureBatchResponse {
@@ -39,6 +42,22 @@ interface CleanupResponse {
 interface PendingUploadRecord {
   storageKey: string;
   createdAt: number;
+}
+
+// fetch cannot report upload progress, which matters for large videos.
+function sendFile(file: File, signature: SignatureResponse, onProgress: (fraction: number) => void) {
+  return new Promise<UploadResponse>((resolve, reject) => {
+    const payload = new FormData();
+    Object.entries(signature.parameters).forEach(([name, value]) => payload.set(name, value));
+    payload.set("file", file);
+    const request = new XMLHttpRequest();
+    request.open("POST", `https://api.cloudinary.com/v1_1/${encodeURIComponent(signature.cloudName)}/${signature.kind}/upload`);
+    request.responseType = "json";
+    request.upload.onprogress = (event) => { if (event.lengthComputable) onProgress(event.loaded / event.total); };
+    request.onload = () => request.status >= 200 && request.status < 300 && request.response ? resolve(request.response as UploadResponse) : reject(new Error());
+    request.onerror = () => reject(new Error());
+    request.send(payload);
+  });
 }
 
 function readPendingUploads(): PendingUploadRecord[] {
@@ -93,6 +112,8 @@ export function AdminImageManager({ initialImages = [], labels, saveResult }: Ad
   const [uploading, setUploading] = useState(false);
   const [completed, setCompleted] = useState(0);
   const [queued, setQueued] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const cover = images.findIndex((image) => !isVideoSource(image.src));
   const [dragActive, setDragActive] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -152,7 +173,7 @@ export function AdminImageManager({ initialImages = [], labels, saveResult }: Ad
     const remaining = MAX_IMAGES - images.length;
     if (remaining <= 0) return setMessage(formatMessage(labels.limitError, { max: MAX_IMAGES }));
     const accepted = files.slice(0, remaining);
-    const invalid = accepted.find((file) => !ACCEPTED_TYPES.has(file.type) || file.size > MAX_FILE_BYTES);
+    const invalid = accepted.find((file) => !ACCEPTED_TYPES[file.type] || file.size > MAX_FILE_BYTES[ACCEPTED_TYPES[file.type]]);
     if (invalid) return setMessage(formatMessage(labels.fileError, { name: invalid.name }));
     if (!accepted.length) return;
 
@@ -165,7 +186,7 @@ export function AdminImageManager({ initialImages = [], labels, saveResult }: Ad
       const signatureResponse = await fetch("/api/admin/cloudinary/signature", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ count: accepted.length }),
+        body: JSON.stringify({ kinds: accepted.map((file) => ACCEPTED_TYPES[file.type]) }),
       });
       const signatureBatch = await signatureResponse.json() as SignatureBatchResponse;
       if (!signatureResponse.ok || signatureBatch.uploads?.length !== accepted.length) throw new Error(labels.prepareError);
@@ -178,15 +199,9 @@ export function AdminImageManager({ initialImages = [], labels, saveResult }: Ad
 
       for (const [index, file] of accepted.entries()) {
         const signature = signatures[index];
-        const payload = new FormData();
-        payload.set("file", file);
-        payload.set("api_key", signature.apiKey);
-        payload.set("timestamp", String(signature.timestamp));
-        payload.set("public_id", signature.storageKey);
-        payload.set("signature", signature.signature);
-        const response = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(signature.cloudName)}/image/upload`, { method: "POST", body: payload });
-        const result = await response.json() as UploadResponse;
-        if (!response.ok || !result.secure_url || result.public_id !== signature.storageKey) throw new Error(formatMessage(labels.fileUploadError, { name: file.name }));
+        setProgress(0);
+        const result = await sendFile(file, signature, setProgress).catch(() => null);
+        if (!result?.secure_url || result.public_id !== signature.storageKey) throw new Error(formatMessage(labels.fileUploadError, { name: file.name }));
         uploaded.push({ src: result.secure_url, storageKey: result.public_id, width: result.width, height: result.height });
         setCompleted((value) => value + 1);
       }
@@ -235,11 +250,7 @@ export function AdminImageManager({ initialImages = [], labels, saveResult }: Ad
       <legend>{labels.legend}</legend>
       <input type="hidden" name="imagesJson" value={JSON.stringify(images)} />
       <div className="admin-image-heading">
-        <div>
-          <p className="admin-image-kicker">{labels.kicker}</p>
-          <h2>{labels.title}</h2>
-          <p>{formatMessage(labels.intro, { max: MAX_IMAGES })}</p>
-        </div>
+        <p>{formatMessage(labels.intro, { max: MAX_IMAGES })}</p>
         <span className="admin-image-count"><strong>{String(images.length).padStart(2, "0")}</strong> / {MAX_IMAGES}</span>
       </div>
 
@@ -250,9 +261,10 @@ export function AdminImageManager({ initialImages = [], labels, saveResult }: Ad
         onDragLeave={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setDragActive(false); }}
         onDrop={dropFiles}
       >
-        <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp" multiple hidden onChange={selectFiles} />
+        <input ref={inputRef} type="file" accept={Object.keys(ACCEPTED_TYPES).join(",")} multiple hidden onChange={selectFiles} />
         <span className="admin-upload-mark" aria-hidden="true">↥</span>
         <div><strong>{uploading ? formatMessage(labels.uploadingProgress, { current: completed + 1, total: queued }) : labels.drop}</strong><small>{labels.formats}</small></div>
+        {uploading ? <progress value={progress} max={1} aria-label={labels.uploading} /> : null}
         <button type="button" onClick={() => inputRef.current?.click()} disabled={uploading || images.length >= MAX_IMAGES}>{uploading ? labels.uploading : labels.chooseFiles}</button>
       </div>
 
@@ -263,14 +275,14 @@ export function AdminImageManager({ initialImages = [], labels, saveResult }: Ad
           {images.map((image, index) => (
             <article className="admin-image-card" key={keyFor(image)}>
               <div className="admin-image-preview">
-                <Image src={image.src} alt="" fill sizes="(max-width: 700px) 44vw, 220px" />
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                {index === 0 ? <strong>{labels.primary}</strong> : null}
+                {isVideoSource(image.src) ? <ProductVideo src={image.src} label={labels.video} /> : <Image src={image.src} alt="" fill sizes="(max-width: 700px) 44vw, 220px" />}
+                {isVideoSource(image.src) ? null : <span>{String(index + 1).padStart(2, "0")}</span>}
+                {index === cover ? <strong>{labels.primary}</strong> : null}
               </div>
               <div className="admin-image-meta">
-                <p>{image.width && image.height ? `${image.width} × ${image.height}` : labels.storedImage}</p>
+                <p>{isVideoSource(image.src) ? `${labels.video} · ` : ""}{image.width && image.height ? `${image.width} × ${image.height}` : labels.storedImage}</p>
                 <div className="admin-image-actions">
-                  {index > 0 ? <button type="button" onClick={() => makePrimary(index)}>{labels.makePrimary}</button> : null}
+                  {index !== cover && !isVideoSource(image.src) ? <button type="button" onClick={() => makePrimary(index)}>{labels.makePrimary}</button> : null}
                   <button type="button" aria-label={labels.moveLeft} onClick={() => move(index, -1)} disabled={index === 0}>←</button>
                   <button type="button" aria-label={labels.moveRight} onClick={() => move(index, 1)} disabled={index === images.length - 1}>→</button>
                   <button className="remove" type="button" onClick={() => remove(index)}>{labels.remove}</button>

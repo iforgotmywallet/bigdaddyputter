@@ -59,18 +59,21 @@ test.describe("authenticated admin flow", () => {
 
     await page.goto("/admin/putters/new");
     const form = page.locator("form.admin-form");
-    const slug = `e2e-putter-${Date.now()}`;
+
     await expect(form.locator('select[name="catalogCategoryId"]:required')).toHaveValue(/\S+/);
     await form.locator('input[name="brand"]:required').fill("E2E Workshop");
     await form.locator('input[name="model"]:required').fill("Test One");
-    await form.locator('input[name="slug"]:required').fill(slug);
+    await expect(form.locator('[name="slug"]')).toHaveCount(0);
     await expect(form.locator('input[name^="title"]:required')).toHaveCount(0);
     await form.locator('select[name="status"]').selectOption("available");
     await form.locator('input[name="isPublished"]').check();
     await form.locator('button[type="submit"]').click();
     await expect(page).toHaveURL(/\/admin\/putters\/[\da-f-]+\?saved=1$/i, { timeout: 15_000 });
 
-    await page.goto(`/en/collection/${slug}`);
+    await page.locator(".admin-editor-menu summary").click();
+    const address = await page.locator('.admin-editor-menu a[target="_blank"]').getAttribute("href");
+    expect(address).toMatch(/\/collection\/e2e-workshop-test-one-[\da-f]{8}$/);
+    await page.goto(address!.replace(/^\/[^/]+/, "/en"));
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("E2E Workshop Test One");
   });
 });

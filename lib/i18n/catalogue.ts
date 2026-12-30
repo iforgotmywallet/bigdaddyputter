@@ -2,6 +2,7 @@ import { catalogSeedItems } from "@/db/catalog-seed-items";
 import { DEFAULT_CATALOG_CATEGORIES, defaultSettings } from "@/lib/constants";
 import { getMessages } from "@/lib/i18n";
 import { isAdminLocale } from "@/lib/locale-selection";
+import { isCategorySpecification, type SpecificationTextField } from "@/lib/listing-content";
 import type { CatalogCategory, Locale, Putter, PutterTranslation, SiteSettings, VisitorOnlyLocale } from "@/lib/types";
 import { viProducts } from "@/messages/products/vi";
 import { thProducts } from "@/messages/products/th";
@@ -39,6 +40,27 @@ export function categoryCopy(category: CatalogCategory, locale: Locale) {
   };
 }
 
+/** Bundled translations of the original curated listings, for fields whose English is unchanged. */
+export function bundledProductCopy(slug: string, english: Partial<Record<keyof PutterTranslation, string | null>>, locale: VisitorOnlyLocale): Partial<PutterTranslation> {
+  const original = originals.get(slug);
+  const translated = curated[locale][slug];
+  if (!original || !translated) return {};
+  return Object.fromEntries((Object.keys(translated) as (keyof PutterTranslation)[])
+    .filter((key) => english[key] === original[key]).map((key) => [key, translated[key]]));
+}
+
+/** The item with its specifications in the visitor's language wherever a translation is saved. */
+export function localizedSpecifications(putter: Putter, locale: Locale): Putter {
+  const translated = putter.specificationTranslations?.[locale];
+  if (!translated) return putter;
+  const entries = Object.entries(translated) as [SpecificationTextField, string][];
+  return {
+    ...putter,
+    ...Object.fromEntries(entries.filter(([field]) => !isCategorySpecification(field))),
+    categorySpecifications: { ...putter.categorySpecifications, ...Object.fromEntries(entries.filter(([field]) => isCategorySpecification(field))) },
+  };
+}
+
 const newRelease = { vi: "Vừa ra mắt", th: "เพิ่งเปิดตัว", ms: "Baru dilancarkan", id: "Baru dirilis" };
 
 export function productCopy(putter: Putter, locale: Locale): PutterTranslation {
@@ -46,15 +68,8 @@ export function productCopy(putter: Putter, locale: Locale): PutterTranslation {
   const localized = putter.translations[locale];
   if (localized) return localized;
   const { en, "zh-hans": simplified } = putter.translations;
-  const original = originals.get(putter.slug);
-  const translated = curated[locale][putter.slug];
-  const copy = { ...en };
   // Only translate unchanged source fields. Never replace newer owner edits with old catalogue text.
-  if (original && translated) {
-    for (const key of Object.keys(copy) as (keyof PutterTranslation)[]) {
-      if (en[key] === original[key]) copy[key] = translated[key];
-    }
-  }
+  const copy = { ...en, ...bundledProductCopy(putter.slug, en, locale) };
   if (!copy.overview && simplified.overview === "新发布") copy.overview = newRelease[locale];
   if (!copy.subtitle && /^[\d.]+$/.test(simplified.subtitle)) copy.subtitle = simplified.subtitle;
   return copy;

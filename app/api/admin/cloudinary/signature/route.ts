@@ -1,6 +1,7 @@
 import { createCloudinaryUploadSignature } from "@/lib/images/cloudinary";
 import { getAdminSession } from "@/lib/auth/session";
 import { hasDatabase } from "@/db/client";
+import { uploadRequestSchema } from "@/lib/validation/admin";
 
 export const runtime = "nodejs";
 
@@ -11,13 +12,12 @@ export async function POST(request: Request) {
   if (!hasDatabase()) {
     return Response.json({ error: "Database configuration required." }, { status: 503 });
   }
-  const body = await request.json().catch(() => null) as { count?: unknown } | null;
-  const count = body?.count;
-  if (!Number.isInteger(count) || Number(count) < 1 || Number(count) > 12) {
-    return Response.json({ error: "Upload count must be between 1 and 12." }, { status: 400 });
+  const result = uploadRequestSchema.safeParse(await request.json().catch(() => null));
+  if (!result.success) {
+    return Response.json({ error: "Choose between 1 and 12 images or videos." }, { status: 400 });
   }
   try {
-    return Response.json({ uploads: Array.from({ length: Number(count) }, createCloudinaryUploadSignature) }, {
+    return Response.json({ uploads: result.data.kinds.map(createCloudinaryUploadSignature) }, {
       headers: { "Cache-Control": "no-store" },
     });
   } catch (error) {

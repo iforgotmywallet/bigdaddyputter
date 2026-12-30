@@ -19,6 +19,7 @@
     "admin:hash": "tsx scripts/create-admin-hash.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@neondatabase/serverless": "1.1.0",
     "@next/env": "^16.5.3",
     "bcryptjs": "3.0.3",

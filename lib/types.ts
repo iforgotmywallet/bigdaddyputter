@@ -1,3 +1,5 @@
+import type { SpecificationText } from "@/lib/listing-content";
+
 export const adminLocales = ["zh-hant", "zh-hans", "en"] as const;
 export type AdminLocale = (typeof adminLocales)[number];
 export const visitorOnlyLocales = ["vi", "th", "ms", "id"] as const;
@@ -105,6 +107,8 @@ export interface Putter {
   publishedAt?: string;
   updatedAt: string;
   translations: Record<AdminLocale, PutterTranslation> & Partial<Record<VisitorOnlyLocale, PutterTranslation>>;
+  /** Saved specification translations that still match the item's current values. */
+  specificationTranslations?: Partial<Record<Locale, SpecificationText>>;
   images: PutterImage[];
   tags: string[];
 }

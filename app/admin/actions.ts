@@ -3,6 +3,7 @@
 import { compare } from "bcryptjs";
 import { randomUUID } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
+import type { BatchItem } from "drizzle-orm/batch";
 import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
@@ -13,7 +14,9 @@ import { publicAdminLogoutDestination } from "@/lib/auth/admin-access";
 import { adminLoginSchema, catalogCategoryAdminSchema, putterAdminSchema, siteSettingsAdminSchema } from "@/lib/validation/admin";
 import { getAdminMessages } from "@/lib/admin-i18n";
 import { deleteUnreferencedCloudinaryImages } from "@/lib/images/cloudinary-cleanup";
-import { isApprovedImageSource, isManagedCloudinaryKey } from "@/lib/images/paths";
+import { isApprovedImageSource, isManagedCloudinaryKey, isVideoSource } from "@/lib/images/paths";
+import { getAdminPutterEditor } from "@/db/queries/admin";
+import { copyFields, fieldState, listingSlug, ORIGINAL_LOCALE, specificationTextFields, textFieldsForCategory, type ListingContent, type ListingText, type ListingTranslation } from "@/lib/listing-content";
 import { locales, type AdminLocale } from "@/lib/types";
 import { isAdminLocale, isLocale } from "@/lib/locale-selection";
 import { LOCALE_PREFERENCE_COOKIE } from "@/lib/locale-preference";
@@ -58,12 +61,18 @@ function refreshCollectionItem(slug: string) {
 }
 function emptyToNull<T>(value: T | "") { return value === "" ? null : value; }
 
+function translationRow(putterId: string, locale: string, text: ListingText, fingerprints: ListingTranslation["fingerprints"], specifications: ListingText) {
+  const copy = Object.fromEntries(copyFields.map((field) => [field, text[field] || null])) as Record<(typeof copyFields)[number], string | null>;
+  return { putterId, locale, ...copy, title: text.title ?? "", specifications, sourceFingerprints: fingerprints };
+}
+
 export async function savePutterAction(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
   await requireAdmin();
   const editorMessages = getAdminMessages(adminLocaleFrom(formData)).putterEditor;
   const result = putterAdminSchema.safeParse(toObject(formData));
   if (!result.success) {
     const fields = result.error.flatten().fieldErrors;
+    if ("translationsJson" in fields) return { status: "error", message: editorMessages.errors.invalidTranslations };
     if (fields.imagesJson) return { status: "error", message: editorMessages.errors.invalidImages };
     return { status: "error", message: editorMessages.errors.reviewFields, errors: Object.fromEntries(Object.keys(fields).map((key) => [key, editorMessages.errors.invalidField])) };
   }
@@ -76,7 +85,6 @@ export async function savePutterAction(_previous: AdminActionState, formData: Fo
   const invalidImage = data.imagesJson?.find((image) => !isApprovedImageSource(image.src, cloudName) || (image.storageKey && !isManagedCloudinaryKey(image.storageKey)));
   if (invalidImage) return { status: "error", message: editorMessages.errors.invalidImages };
   const values = {
-    slug: data.slug,
     catalogCategoryId: data.catalogCategoryId,
     brand: data.brand,
     model: data.model,
@@ -111,35 +119,53 @@ export async function savePutterAction(_previous: AdminActionState, formData: Fo
     updatedAt: new Date(),
   };
   const id = data.id ?? randomUUID();
+  // The address is set once, so links people have shared keep working after a rename.
+  let slug = listingSlug(data.brand, data.model, selectedCategory.slug, id);
   let previousImages: Array<{ storageKey: string | null }> = [];
   try {
+    if (data.id) {
+      const [existing] = await db.select({ slug: putters.slug }).from(putters).where(eq(putters.id, data.id)).limit(1);
+      if (!existing) return { status: "error", message: editorMessages.errors.saveFailed };
+      slug = existing.slug;
+    }
     previousImages = data.id && data.imagesJson ? await db.select({ storageKey: putterImages.storageKey }).from(putterImages).where(eq(putterImages.putterId, data.id)) : [];
     const putterMutation = data.id
       ? db.update(putters).set({ ...values, publishedAt: data.isPublished ? sql`coalesce(${putters.publishedAt}, now())` : null }).where(eq(putters.id, data.id))
-      : db.insert(putters).values({ id, ...values, publishedAt: data.isPublished ? new Date() : null });
-    const zhHantValues = { title: data.titleZhHant, subtitle: emptyToNull(data.subtitleZhHant), overview: emptyToNull(data.overviewZhHant), collectorNotes: emptyToNull(data.collectorNotesZhHant), conditionNotes: emptyToNull(data.conditionNotesZhHant), provenanceText: emptyToNull(data.provenanceTextZhHant), includedItems: emptyToNull(data.includedItemsZhHant), seoTitle: emptyToNull(data.seoTitleZhHant), seoDescription: emptyToNull(data.seoDescriptionZhHant) };
-    const zhHansValues = { title: data.titleZhHans, subtitle: emptyToNull(data.subtitleZhHans), overview: emptyToNull(data.overviewZhHans), collectorNotes: emptyToNull(data.collectorNotesZhHans), conditionNotes: emptyToNull(data.conditionNotesZhHans), provenanceText: emptyToNull(data.provenanceTextZhHans), includedItems: emptyToNull(data.includedItemsZhHans), seoTitle: emptyToNull(data.seoTitleZhHans), seoDescription: emptyToNull(data.seoDescriptionZhHans) };
-    const enValues = { title: data.titleEn, subtitle: emptyToNull(data.subtitleEn), overview: emptyToNull(data.overviewEn), collectorNotes: emptyToNull(data.collectorNotesEn), conditionNotes: emptyToNull(data.conditionNotesEn), provenanceText: emptyToNull(data.provenanceTextEn), includedItems: emptyToNull(data.includedItemsEn), seoTitle: emptyToNull(data.seoTitleEn), seoDescription: emptyToNull(data.seoDescriptionEn) };
-    const translationZhHant = db.insert(putterTranslations).values({ putterId: id, locale: "zh-hant", ...zhHantValues }).onConflictDoUpdate({ target: [putterTranslations.putterId, putterTranslations.locale], set: zhHantValues });
-    const translationZhHans = db.insert(putterTranslations).values({ putterId: id, locale: "zh-hans", ...zhHansValues }).onConflictDoUpdate({ target: [putterTranslations.putterId, putterTranslations.locale], set: zhHansValues });
-    const translationEn = db.insert(putterTranslations).values({ putterId: id, locale: "en", ...enValues }).onConflictDoUpdate({ target: [putterTranslations.putterId, putterTranslations.locale], set: enValues });
-    const resetImages = db.delete(putterImages).where(eq(putterImages.putterId, id));
-
+      : db.insert(putters).values({ id, slug, ...values, publishedAt: data.isPublished ? new Date() : null });
     // drizzle/neon-http batches execute as one non-interactive Neon transaction.
-    // Only an explicit image list replaces photos. An omitted list leaves them intact.
-    if (!data.imagesJson) {
-      await db.batch([putterMutation, translationZhHant, translationZhHans, translationEn]);
-    } else if (data.imagesJson.length) {
-      const insertImages = db.insert(putterImages).values(data.imagesJson.map((image, index) => ({
+    const mutations: BatchItem<"pg">[] = [putterMutation];
+
+    // Specifications in the original language live in the item's own columns.
+    const original = translationRow(id, ORIGINAL_LOCALE, data, {}, {});
+    if (data.translations) {
+      const allowed = new Set<string>(textFieldsForCategory(selectedCategory.slug));
+      const pick = <T,>(values: Record<string, T>, names: Iterable<string>) => Object.fromEntries([...names].filter((name) => allowed.has(name) && values[name]).map((name) => [name, values[name]]));
+      const translated = locales.flatMap((locale) => {
+        const translation = data.translations?.[locale];
+        const text = pick(translation?.text ?? {}, allowed) as ListingText;
+        return translation && Object.keys(text).length ? [translationRow(id, locale, text, pick(translation.fingerprints, Object.keys(text)), pick(text, specificationTextFields))] : [];
+      });
+      mutations.push(db.delete(putterTranslations).where(eq(putterTranslations.putterId, id)), db.insert(putterTranslations).values([original, ...translated]));
+    } else {
+      mutations.push(db.insert(putterTranslations).values(original).onConflictDoUpdate({ target: [putterTranslations.putterId, putterTranslations.locale], set: original }));
+    }
+
+    // Only an explicit media list replaces photos and videos. An omitted list leaves them intact.
+    if (data.imagesJson) {
+      const alt = (locale: (typeof locales)[number]) => {
+        const translation = data.translations?.[locale];
+        return fieldState(data.title, translation, "title") === "current" ? translation!.text.title! : data.title;
+      };
+      const cover = data.imagesJson.findIndex((image) => !isVideoSource(image.src));
+      mutations.push(db.delete(putterImages).where(eq(putterImages.putterId, id)));
+      if (data.imagesJson.length) mutations.push(db.insert(putterImages).values(data.imagesJson.map((image, index) => ({
         putterId: id, src: image.src, storageKey: image.storageKey || null,
         width: image.width || null, height: image.height || null,
-        sortOrder: index, isPrimary: index === 0,
-        altZhHant: data.titleZhHant, altZhHans: data.titleZhHans, altEn: data.titleEn,
-      })));
-      await db.batch([putterMutation, translationZhHant, translationZhHans, translationEn, resetImages, insertImages]);
-    } else {
-      await db.batch([putterMutation, translationZhHant, translationZhHans, translationEn, resetImages]);
+        sortOrder: index, isPrimary: index === cover,
+        altZhHant: alt("zh-hant"), altZhHans: alt("zh-hans"), altEn: alt("en"),
+      }))));
     }
+    await db.batch(mutations as [BatchItem<"pg">, ...BatchItem<"pg">[]]);
   } catch (error) {
     console.error("Could not save putter atomically", error);
     return { status: "error", message: editorMessages.errors.saveFailed };
@@ -152,41 +178,19 @@ export async function savePutterAction(_previous: AdminActionState, formData: Fo
   } catch (error) {
     console.error("Could not clean up removed Cloudinary assets", error);
   }
-  refreshCollectionItem(data.slug); redirect(`/admin/putters/${id}?saved=1`);
+  refreshCollectionItem(slug); redirect(`/admin/putters/${id}?saved=1`);
 }
 
-export async function duplicatePutterAction(formData: FormData) {
-  await requireAdmin(); if (!hasDatabase()) return;
-  const id = String(formData.get("id"));
-  const db = getDb();
-  const [source] = await db.select().from(putters).where(eq(putters.id, id)).limit(1);
-  if (!source) return;
-  const [translations, images] = await Promise.all([
-    db.select().from(putterTranslations).where(eq(putterTranslations.putterId, id)),
-    db.select().from(putterImages).where(eq(putterImages.putterId, id)),
-  ]);
-  const newId = randomUUID();
-  const newSlug = `${source.slug}-copy-${newId.slice(0, 8)}`;
-  const { id: _id, createdAt: _created, updatedAt: _updated, ...copy } = source;
-  void _id; void _created; void _updated;
-  const insertPutter = db.insert(putters).values({ ...copy, id: newId, slug: newSlug, status: "private", isFeatured: false, isPublished: false, publishedAt: null, createdAt: new Date(), updatedAt: new Date() });
-  const translationRows = translations.map((translation) => ({
-    putterId: newId, locale: translation.locale, title: translation.title, subtitle: translation.subtitle,
-    overview: translation.overview, collectorNotes: translation.collectorNotes, conditionNotes: translation.conditionNotes,
-    provenanceText: translation.provenanceText, includedItems: translation.includedItems,
-    seoTitle: translation.seoTitle, seoDescription: translation.seoDescription,
-  }));
-  const imageRows = images.map((image) => ({
-    putterId: newId, src: image.src, storageKey: image.storageKey, altZhHant: image.altZhHant,
-    altZhHans: image.altZhHans, altEn: image.altEn, width: image.width, height: image.height,
-    sortOrder: image.sortOrder, isPrimary: image.isPrimary, createdAt: new Date(),
-  }));
-  if (translationRows.length && imageRows.length) await db.batch([insertPutter, db.insert(putterTranslations).values(translationRows), db.insert(putterImages).values(imageRows)]);
-  else if (translationRows.length) await db.batch([insertPutter, db.insert(putterTranslations).values(translationRows)]);
-  else if (imageRows.length) await db.batch([insertPutter, db.insert(putterImages).values(imageRows)]);
-  else await db.batch([insertPutter]);
-  revalidatePath("/admin/putters");
-  redirect(`/admin/putters/${newId}?duplicated=1`);
+export interface ImportedListing { brand: string; catalogCategoryId: string | null; content: ListingContent }
+
+/** Text only. Photos, price, measurements and certificate details belong to the physical item. */
+export async function importListingTextAction(id: string): Promise<ImportedListing | null> {
+  await requireAdmin();
+  const source = await getAdminPutterEditor(String(id));
+  if (!source) return null;
+  const { original, translations } = source.content;
+  for (const text of [original, ...Object.values(translations).map((translation) => translation.text)]) delete text.coaStatus;
+  return { brand: source.brand, catalogCategoryId: source.catalogCategoryId ?? null, content: { original, translations } };
 }
 
 export async function deletePutterAction(formData: FormData) {

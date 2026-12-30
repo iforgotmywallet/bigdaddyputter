@@ -1,31 +1,30 @@
-import { and, asc, desc, eq, sql } from "drizzle-orm";
+import { asc, desc, eq, sql } from "drizzle-orm";
 import { getDb, hasDatabase } from "@/db/client";
 import { inquiries, putterImages, putters, putterTranslations, testimonials } from "@/db/schema";
 import { samplePutters } from "@/lib/data/sample-putters";
-import type { AdminLocale } from "@/lib/types";
+import { bundledProductCopy } from "@/lib/i18n/catalogue";
+import { listingContent, listingTitle, ORIGINAL_LOCALE } from "@/lib/listing-content";
+import { visitorOnlyLocales, type AdminLocale } from "@/lib/types";
 
 export async function getAdminPutters(locale: AdminLocale) {
   if (!hasDatabase()) return samplePutters.map((putter) => ({ id: putter.id, slug: putter.slug, brand: putter.brand, model: putter.model, title: putter.translations[locale].title, catalogCategoryId: putter.catalogCategoryId ?? null, status: putter.status, isFeatured: putter.isFeatured, isPublished: putter.isPublished, displayOrder: putter.displayOrder, updatedAt: new Date(putter.updatedAt) }));
-  const rows = await getDb().select({ id: putters.id, slug: putters.slug, brand: putters.brand, model: putters.model, title: putterTranslations.title, catalogCategoryId: putters.catalogCategoryId, status: putters.status, isFeatured: putters.isFeatured, isPublished: putters.isPublished, displayOrder: putters.displayOrder, updatedAt: putters.updatedAt })
-    .from(putters)
-    .leftJoin(putterTranslations, and(eq(putterTranslations.putterId, putters.id), eq(putterTranslations.locale, locale)))
-    .orderBy(desc(putters.updatedAt));
-  return rows.map((row) => ({ ...row, title: row.title ?? row.model }));
+  const db = getDb();
+  const [rows, translations] = await Promise.all([
+    db.select({ id: putters.id, slug: putters.slug, brand: putters.brand, model: putters.model, catalogCategoryId: putters.catalogCategoryId, status: putters.status, isFeatured: putters.isFeatured, isPublished: putters.isPublished, displayOrder: putters.displayOrder, updatedAt: putters.updatedAt })
+      .from(putters).orderBy(desc(putters.updatedAt)),
+    db.select().from(putterTranslations),
+  ]);
+  // Same title as the editor shows, so the list always matches what was typed.
+  return rows.map((row) => ({ ...row, title: listingTitle(row, listingContent(row, translations.filter((item) => item.putterId === row.id), locale)) }));
 }
 
-export async function getAdminPutter(id: string) {
-  if (!hasDatabase()) return samplePutters.find((putter) => putter.id === id) ?? null;
-  const [row] = await getDb().select().from(putters).where(eq(putters.id, id)).limit(1);
-  return row ?? null;
-}
-
-export async function getAdminPutterEditor(id: string) {
+export async function getAdminPutterEditor(id: string, locale: AdminLocale = "en") {
   if (!hasDatabase()) {
     const sample = samplePutters.find((putter) => putter.id === id);
     if (!sample) return null;
     return {
       ...sample,
-      translations: sample.translations,
+      content: listingContent(sample, Object.entries(sample.translations).map(([key, copy]) => ({ locale: key, ...copy })), locale),
       images: sample.images.map((image) => ({ src: image.src, width: image.width, height: image.height, storageKey: null })),
     };
   }
@@ -36,27 +35,16 @@ export async function getAdminPutterEditor(id: string) {
     db.select().from(putterTranslations).where(eq(putterTranslations.putterId, id)),
     db.select().from(putterImages).where(eq(putterImages.putterId, id)).orderBy(asc(putterImages.sortOrder)),
   ]);
-  const translationFor = (locale: string) => {
-    const translation = translations.find((item) => item.locale === locale);
-    return {
-      title: translation?.title ?? `${record.brand} ${record.model}`,
-      subtitle: translation?.subtitle ?? "",
-      overview: translation?.overview ?? "",
-      collectorNotes: translation?.collectorNotes ?? "",
-      conditionNotes: translation?.conditionNotes ?? "",
-      provenanceText: translation?.provenanceText ?? "",
-      includedItems: translation?.includedItems ?? "",
-      seoTitle: translation?.seoTitle ?? "",
-      seoDescription: translation?.seoDescription ?? "",
-    };
-  };
+  // Older curated listings show translations that ship with the site. Bring them
+  // into the editor so the owner reviews exactly what visitors see.
+  const english = translations.find((row) => row.locale === "en");
+  const bundled = english && !translations.some((row) => row.locale === ORIGINAL_LOCALE)
+    ? visitorOnlyLocales.filter((key) => !translations.some((row) => row.locale === key))
+      .map((key) => ({ locale: key, ...bundledProductCopy(record.slug, english, key) }))
+    : [];
   return {
     ...record,
-    translations: {
-      "zh-hant": translationFor("zh-hant"),
-      "zh-hans": translationFor("zh-hans"),
-      en: translationFor("en"),
-    },
+    content: listingContent(record, [...translations, ...bundled], locale),
     images: images.map((image) => ({ src: image.src, storageKey: image.storageKey, width: image.width, height: image.height })),
   };
 }

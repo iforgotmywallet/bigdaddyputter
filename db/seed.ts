@@ -72,14 +72,8 @@ async function seedCatalog() {
       .onConflictDoUpdate({ target: putters.slug, set: itemValues })
       .returning({ id: putters.id });
 
-    const translationMutations = adminLocales.map((locale) => {
-      const translation = item.translations[locale];
-      return db.insert(putterTranslations).values({ putterId: savedItem.id, locale, ...translation })
-        .onConflictDoUpdate({
-          target: [putterTranslations.putterId, putterTranslations.locale],
-          set: translation,
-        });
-    });
+    const resetTranslations = db.delete(putterTranslations).where(eq(putterTranslations.putterId, savedItem.id));
+    const insertTranslations = db.insert(putterTranslations).values(adminLocales.map((locale) => ({ putterId: savedItem.id, locale, ...item.translations[locale] })));
     const resetImages = db.delete(putterImages).where(eq(putterImages.putterId, savedItem.id));
 
     if (item.images.length) {
@@ -95,9 +89,9 @@ async function seedCatalog() {
         altZhHans: image.alt["zh-hans"],
         altEn: image.alt.en,
       })));
-      await db.batch([translationMutations[0], translationMutations[1], translationMutations[2], resetImages, insertImages]);
+      await db.batch([resetTranslations, insertTranslations, resetImages, insertImages]);
     } else {
-      await db.batch([translationMutations[0], translationMutations[1], translationMutations[2], resetImages]);
+      await db.batch([resetTranslations, insertTranslations, resetImages]);
     }
   }
 

@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm";
 import { boolean, char, index, integer, jsonb, numeric, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid, varchar } from "drizzle-orm/pg-core";
+import type { SpecificationText, TextField } from "@/lib/listing-content";
 import type { CategorySpecifications } from "@/lib/types";
 
 export const catalogCategories = pgTable("catalog_categories", {
@@ -66,6 +67,8 @@ export const putters = pgTable("putters", {
   index("putters_catalog_category_idx").on(table.catalogCategoryId),
 ]);
 
+// One row per language, plus an "original" row holding the text as the owner typed it.
+// Supporting another language needs no schema change.
 export const putterTranslations = pgTable("putter_translations", {
   id: uuid("id").primaryKey().defaultRandom(),
   putterId: uuid("putter_id").notNull().references(() => putters.id, { onDelete: "cascade" }),
@@ -79,6 +82,8 @@ export const putterTranslations = pgTable("putter_translations", {
   includedItems: text("included_items"),
   seoTitle: varchar("seo_title", { length: 180 }),
   seoDescription: varchar("seo_description", { length: 320 }),
+  specifications: jsonb("specifications").$type<SpecificationText>().notNull().default({}),
+  sourceFingerprints: jsonb("source_fingerprints").$type<Partial<Record<TextField, string>>>().notNull().default({}),
 }, (table) => [uniqueIndex("putter_translations_putter_locale_idx").on(table.putterId, table.locale)]);
 
 export const putterImages = pgTable("putter_images", {

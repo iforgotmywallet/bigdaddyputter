@@ -2,7 +2,7 @@ import "server-only";
 
 import { randomUUID } from "node:crypto";
 import { v2 as cloudinary } from "cloudinary";
-import { CLOUDINARY_PRODUCT_FOLDER, isManagedCloudinaryKey } from "@/lib/images/paths";
+import { isManagedCloudinaryKey, mediaKindForKey, productMediaKey, VIDEO_EAGER_VERSIONS, type MediaKind } from "@/lib/images/paths";
 
 function getCredentials() {
   const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
@@ -15,16 +15,21 @@ function getCredentials() {
   return { cloudName, apiKey, apiSecret };
 }
 
-export function createCloudinaryUploadSignature() {
+export function createCloudinaryUploadSignature(kind: MediaKind) {
   const { cloudName, apiKey, apiSecret } = getCredentials();
-  const timestamp = Math.floor(Date.now() / 1000);
-  const storageKey = `${CLOUDINARY_PRODUCT_FOLDER}/${randomUUID()}`;
-  const signature = cloudinary.utils.api_sign_request({ public_id: storageKey, timestamp }, apiSecret);
-  return { cloudName, apiKey, timestamp, storageKey, signature };
+  const storageKey = productMediaKey(kind, randomUUID());
+  // Every signed parameter must be posted with the file exactly as it is here.
+  const parameters: Record<string, string> = {
+    public_id: storageKey,
+    timestamp: String(Math.floor(Date.now() / 1000)),
+    ...(kind === "video" ? { eager: VIDEO_EAGER_VERSIONS, eager_async: "true" } : {}),
+  };
+  const signature = cloudinary.utils.api_sign_request(parameters, apiSecret);
+  return { cloudName, kind, storageKey, parameters: { ...parameters, api_key: apiKey, signature } };
 }
 
 export async function deleteCloudinaryImage(storageKey: string) {
   if (!isManagedCloudinaryKey(storageKey)) throw new Error("Invalid Cloudinary product image key");
   getCredentials();
-  return cloudinary.uploader.destroy(storageKey, { invalidate: true, resource_type: "image" });
+  return cloudinary.uploader.destroy(storageKey, { invalidate: true, resource_type: mediaKindForKey(storageKey) });
 }

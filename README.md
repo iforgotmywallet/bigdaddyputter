@@ -30,7 +30,17 @@ Run `npm run admin:hash`, enter your password twice, then restart the server and
 3. Run `npm run db:migrate`. To populate a fresh development branch, optionally run `npm run db:seed`. The seed replaces matching catalogue records, translations and image lists. Keep it away from production data.
 4. Restart the server. Try [customer signup](http://localhost:3000/en/account/signup) or open **Admin → Settings** to manage the console language and public contact channels.
 
-### Product images
+### Listing languages and translation
+
+The owner writes each listing once, in Chinese or English. **Translate to all languages** in the editor fills in the seven visitor languages using the Claude API, and nothing is stored until the owner saves. `putter_translations` holds one row per language plus an `original` row, so another language needs no schema change. Fields without a translation show the original text. Editing the original marks its translations as needing an update.
+
+Set `ANTHROPIC_API_KEY` on the server to enable translation. On a development machine, run `ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart`. Listing text is sent to Anthropic. Serial numbers, prices and private source records are not.
+
+The host must allow the `/api/admin/translate` request to run for up to two minutes. When upgrading an existing database, run `npm run db:migrate` before deploying the new code.
+
+### Product photos and videos
+
+Videos can be MP4, MOV or WebM up to 100 MB. Cloudinary prepares an MP4 and a poster image for each one. The first photo stays the catalogue cover.
 
 To test uploads, set `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET` for a development Cloudinary account. The admin editor uploads JPEG, PNG and WebP files with a short-lived signed request. Postgres stores image metadata. Removing an image and saving a product can delete the corresponding Cloudinary asset.
 

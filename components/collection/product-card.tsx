@@ -1,4 +1,5 @@
-import { categoryCopy, productCopy } from "@/lib/i18n/catalogue";
+import { categoryCopy, localizedSpecifications, productCopy } from "@/lib/i18n/catalogue";
+import { isVideoSource, stillSource } from "@/lib/images/paths";
 import { specificationCopy } from "@/messages/products/specifications";
 import { isAdminLocale } from "@/lib/locale-selection";
 import Image from "next/image";
@@ -7,10 +8,11 @@ import { formatPrice } from "@/lib/formatting";
 import type { Locale, Putter } from "@/lib/types";
 import { StatusBadge } from "@/components/ui/status-badge";
 
-export function ProductCard({ putter, locale, statusLabel, priceOnRequest, priority = false, compact = false }: { putter: Putter; locale: Locale; statusLabel: string; priceOnRequest: string; priority?: boolean; compact?: boolean }) {
-  const translation = productCopy(putter, locale);
+export function ProductCard({ putter: item, locale, statusLabel, priceOnRequest, priority = false, compact = false }: { putter: Putter; locale: Locale; statusLabel: string; priceOnRequest: string; priority?: boolean; compact?: boolean }) {
+  const putter = localizedSpecifications(item, locale);
+  const translation = productCopy(item, locale);
   const primary = putter.images.find((image) => image.isPrimary) ?? putter.images[0];
-  const alternate = putter.images[1];
+  const alternate = putter.images.filter((image) => image !== primary && !isVideoSource(image.src))[0];
   const price = formatPrice(putter.priceMode, putter.priceCents, putter.priceCurrency, locale);
   const categoryDetail = putter.catalogCategory?.slug === "golf-bags" ? putter.categorySpecifications?.bagType
     : putter.catalogCategory?.slug === "headcovers" ? putter.categorySpecifications?.headcoverFit
@@ -20,7 +22,7 @@ export function ProductCard({ putter, locale, statusLabel, priceOnRequest, prior
   return (
     <article className={`product-card${compact ? " product-card-compact" : ""}`}>
       <Link className="product-image-wrap" href={`/${locale}/collection/${putter.slug}`} aria-label={translation.title}>
-        {primary ? <Image className="product-image primary" src={primary.src} alt={isAdminLocale(locale) ? primary.alt[locale] : translation.title} width={primary.width} height={primary.height} sizes={compact ? "(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 17vw" : "(max-width: 520px) 100vw, (max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw"} priority={priority} /> : <div className="image-placeholder" />}
+        {primary ? <Image className="product-image primary" src={stillSource(primary.src)} alt={isAdminLocale(locale) ? primary.alt[locale] : translation.title} width={primary.width} height={primary.height} sizes={compact ? "(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 17vw" : "(max-width: 520px) 100vw, (max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw"} priority={priority} /> : <div className="image-placeholder" />}
         {!compact && alternate ? <Image className="product-image alternate" src={alternate.src} alt="" width={alternate.width} height={alternate.height} sizes="(max-width: 1100px) 33vw, 25vw" /> : null}
         <StatusBadge status={putter.status} label={statusLabel} />
         <span className="card-index" aria-hidden="true">{String(putter.displayOrder + 1).padStart(2, "0")}</span>

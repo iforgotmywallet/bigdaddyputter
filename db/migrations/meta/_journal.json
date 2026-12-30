@@ -43,6 +43,13 @@
       "when": 1788184281622,
       "tag": "0005_previous_senator_kelly",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798660028047,
+      "tag": "0006_listing_languages",
+      "breakpoints": true
     }
   ]
 }

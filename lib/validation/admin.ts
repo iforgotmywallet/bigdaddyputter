@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { adminLocales } from "@/lib/types";
-import { slugSchema } from "@/lib/validation/collection";
+import { adminLocales, locales, type Locale } from "@/lib/types";
+import { copyFieldLimits, dropOrphanedText, generatedTitle, normalizeText, textFields, translatedLimit, type ListingText, type ListingTranslation, type ListingTranslations, type TextField } from "@/lib/listing-content";
 import { isManagedCloudinaryKey } from "@/lib/images/paths";
 
 export const adminLoginSchema = z.object({ password: z.string().min(8).max(200) });
@@ -42,6 +42,8 @@ export const cloudinaryCleanupSchema = z.object({
   storageKeys: z.array(z.string().max(600).refine(isManagedCloudinaryKey)).max(12),
 });
 
+export const uploadRequestSchema = z.object({ kinds: z.array(z.enum(["image", "video"])).min(1).max(12) });
+
 const adminImageSchema = z.object({
   src: z.string().trim().min(1).max(600),
   storageKey: z.string().trim().max(600).nullable().optional(),
@@ -64,6 +66,29 @@ const adminImagesSchema = z.string().trim().max(50_000).transform((value, contex
 // A blank field explicitly clears a value. Omit unusable optional details from
 // the update instead of rejecting the entire listing or writing invalid data.
 const optionalShortText = (max: number) => z.string().trim().max(max).optional().catch(undefined);
+// Browsers submit CRLF line breaks. Store LF so saved text matches the editor.
+const optionalCopy = (max: number) => z.string().transform(normalizeText).pipe(z.string().max(max)).optional();
+
+const textFieldSchema = z.enum(textFields as [TextField, ...TextField[]]);
+const translationSchema = z.object({
+  text: z.partialRecord(textFieldSchema, z.string().transform(normalizeText)),
+  fingerprints: z.partialRecord(textFieldSchema, z.string().max(20)),
+}).superRefine((translation, context) => {
+  for (const [field, value] of Object.entries(translation.text)) {
+    if (Array.from(value ?? "").length > translatedLimit(field as TextField)) context.addIssue({ code: "custom", path: ["text", field], message: "The translation is too long." });
+  }
+});
+
+const translationsSchema = z.string().max(900_000).transform((value, context): ListingTranslations | undefined => {
+  if (!value) return undefined;
+  try {
+    const parsed = z.partialRecord(z.enum(locales), translationSchema).safeParse(JSON.parse(value));
+    if (parsed.success) return parsed.data;
+  } catch { /* reported below */ }
+  context.addIssue({ code: "custom", message: "The translations are invalid." });
+  return z.NEVER;
+});
+
 const optionalMeasurement = (schema: z.ZodNumber) => z.preprocess(
   (value) => typeof value === "string" ? value.trim() && Number(value) : value,
   z.literal("").or(schema).optional().catch(undefined),
@@ -77,7 +102,6 @@ const priceAmountSchema = z.string().trim().regex(/^\d{1,8}(?:\.\d{1,2})?$/)
 
 export const putterAdminSchema = z.object({
   id: z.string().uuid().optional(),
-  slug: slugSchema,
   catalogCategoryId: z.string().uuid(),
   brand: z.string().trim().min(1).max(100),
   model: z.string().trim().min(1).max(120),
@@ -121,33 +145,16 @@ export const putterAdminSchema = z.object({
   conditionScore: optionalNumber(0, 10),
   location: optionalShortText(120),
   provenanceSummary: optionalShortText(5000),
-  titleZhHant: optionalShortText(180),
-  subtitleZhHant: optionalShortText(240),
-  overviewZhHant: optionalShortText(6000),
-  collectorNotesZhHant: optionalShortText(6000),
-  conditionNotesZhHant: optionalShortText(6000),
-  provenanceTextZhHant: optionalShortText(6000),
-  includedItemsZhHant: optionalShortText(6000),
-  seoTitleZhHant: optionalShortText(180),
-  seoDescriptionZhHant: optionalShortText(320),
-  titleZhHans: optionalShortText(180),
-  subtitleZhHans: optionalShortText(240),
-  overviewZhHans: optionalShortText(6000),
-  collectorNotesZhHans: optionalShortText(6000),
-  conditionNotesZhHans: optionalShortText(6000),
-  provenanceTextZhHans: optionalShortText(6000),
-  includedItemsZhHans: optionalShortText(6000),
-  seoTitleZhHans: optionalShortText(180),
-  seoDescriptionZhHans: optionalShortText(320),
-  titleEn: optionalShortText(180),
-  subtitleEn: optionalShortText(240),
-  overviewEn: optionalShortText(6000),
-  collectorNotesEn: optionalShortText(6000),
-  conditionNotesEn: optionalShortText(6000),
-  provenanceTextEn: optionalShortText(6000),
-  includedItemsEn: optionalShortText(6000),
-  seoTitleEn: optionalShortText(180),
-  seoDescriptionEn: optionalShortText(320),
+  title: optionalCopy(copyFieldLimits.title),
+  subtitle: optionalCopy(copyFieldLimits.subtitle),
+  overview: optionalCopy(copyFieldLimits.overview),
+  collectorNotes: optionalCopy(copyFieldLimits.collectorNotes),
+  conditionNotes: optionalCopy(copyFieldLimits.conditionNotes),
+  provenanceText: optionalCopy(copyFieldLimits.provenanceText),
+  includedItems: optionalCopy(copyFieldLimits.includedItems),
+  seoTitle: optionalCopy(copyFieldLimits.seoTitle),
+  seoDescription: optionalCopy(copyFieldLimits.seoDescription),
+  translationsJson: translationsSchema.optional(),
   status: z.enum(["available", "reserved", "sold", "display_only", "private"]).catch("private"),
   priceMode: z.enum(["hidden", "amount", "on_request"]).catch("hidden"),
   priceAmount: priceAmountSchema,
@@ -159,12 +166,18 @@ export const putterAdminSchema = z.object({
   if (data.priceMode === "amount" && data.priceAmount === "") {
     context.addIssue({ code: "custom", path: ["priceAmount"], message: "Enter an amount when the price is shown." });
   }
-}).transform((data) => {
-  const fallbackTitle = Array.from(`${data.brand} ${data.model}`).slice(0, 180).join("");
-  return {
-    ...data,
-    titleZhHant: data.titleZhHant || fallbackTitle,
-    titleZhHans: data.titleZhHans || fallbackTitle,
-    titleEn: data.titleEn || fallbackTitle,
-  };
+}).transform(({ translationsJson, ...data }) => {
+  const title = data.title || generatedTitle(data.brand, data.model);
+  const source = { ...data, title } as ListingText;
+  const translations: ListingTranslations | undefined = translationsJson && Object.fromEntries(
+    (Object.entries(translationsJson) as [Locale, ListingTranslation][]).map(([locale, translation]) => [locale, dropOrphanedText(source, translation)]),
+  );
+  return { ...data, title, translations };
+});
+
+export const translateRequestSchema = z.object({
+  locale: z.enum(locales),
+  context: z.object({ brand: z.string().max(100), model: z.string().max(120), category: z.string().max(80) }),
+  fields: z.partialRecord(textFieldSchema, z.string().trim().min(1).max(6000))
+    .refine((fields) => Object.keys(fields).length > 0),
 });

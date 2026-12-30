@@ -1,0 +1,2 @@
+ALTER TABLE "putter_translations" ADD COLUMN "specifications" jsonb DEFAULT '{}'::jsonb NOT NULL;--> statement-breakpoint
+ALTER TABLE "putter_translations" ADD COLUMN "source_fingerprints" jsonb DEFAULT '{}'::jsonb NOT NULL;

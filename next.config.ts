@@ -10,6 +10,7 @@ const securityHeaders = [
     value: [
       "default-src 'self'",
       "img-src 'self' data: blob: https://picsum.photos https://fastly.picsum.photos https://res.cloudinary.com",
+      "media-src 'self' blob: https://res.cloudinary.com",
       "style-src 'self' 'unsafe-inline'",
       "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
       "font-src 'self' data:",
@@ -29,6 +30,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "picsum.photos" },
       { protocol: "https", hostname: "fastly.picsum.photos" },
       { protocol: "https", hostname: "res.cloudinary.com", pathname: "/**/image/upload/**" },
+      { protocol: "https", hostname: "res.cloudinary.com", pathname: "/**/video/upload/**" },
     ],
     formats: ["image/avif", "image/webp"],
   },

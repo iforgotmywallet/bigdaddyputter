@@ -3,11 +3,8 @@ import type { AdminLocale, PutterStatus } from "@/lib/types";
 import { BRAND_NAME, BRAND_SHORT_NAME } from "@/lib/constants";
 
 export interface AdminPutterEditorMessages {
-  newEyebrow: string;
   newTitle: string;
-  editEyebrow: string;
   preview: string;
-  previewUnavailable: string;
   identity: string;
   identityIntro: string;
   optionalDetails: string;
@@ -40,11 +37,8 @@ export interface AdminPutterEditorMessages {
   collectorDetailsIntro: string;
   localizedContent: string;
   localizedContentIntro: string;
-  localeEditorHint: string;
   catalogueState: string;
   catalogueStateIntro: string;
-  slug: string;
-  slugHelp: string;
   brand: string;
   model: string;
   modelFamily: string;
@@ -52,9 +46,6 @@ export interface AdminPutterEditorMessages {
   catalogCategory: string;
   category: string;
   releaseYear: string;
-  traditionalChinese: string;
-  simplifiedChinese: string;
-  english: string;
   title: string;
   subtitle: string;
   overview: string;
@@ -95,7 +86,47 @@ export interface AdminPutterEditorMessages {
   publishedHelp: string;
   saving: string;
   save: string;
-  saveHint: string;
+  titleHelp: string;
+  importText: {
+    label: string;
+    placeholder: string;
+    import: string;
+    importing: string;
+    help: string;
+    done: string;
+    undo: string;
+    failed: string;
+  };
+  toolbar: Record<"more" | "unsaved" | "saved" | "copyTitle" | "copyNotice" | "leaveTitle" | "leaveIntro" | "stay" | "leave", string>;
+  languages: {
+    tabs: string;
+    original: string;
+    translate: string;
+    translated: string;
+    stop: string;
+    waiting: string;
+    translating: string;
+    start: string;
+    unfinished: string;
+    ready: string;
+    outdated: string;
+    removed: string;
+    keep: string;
+    states: {
+      empty: string;
+      missing: string;
+      outdated: string;
+      running: string;
+      ready: string;
+      failed: string;
+    };
+    problems: {
+      not_configured: string;
+      busy: string;
+      unauthorized: string;
+      failed: string;
+    };
+  };
   priceModes: Record<"hidden" | "amount" | "on_request", string>;
   examples: {
     headStyle: string;
@@ -105,9 +136,8 @@ export interface AdminPutterEditorMessages {
     alignmentAid: string;
   };
   photography: {
+    video: string;
     legend: string;
-    kicker: string;
-    title: string;
     intro: string;
     uploadingProgress: string;
     uploading: string;
@@ -129,19 +159,14 @@ export interface AdminPutterEditorMessages {
     fileUploadError: string;
   };
   actions: {
-    title: string;
-    intro: string;
-    duplicateTitle: string;
-    duplicateIntro: string;
-    duplicate: string;
+    duplicateShort: string;
     deleteTitle: string;
     deleteIntro: string;
-    revealDelete: string;
     confirmationLabel: string;
-    confirmation: string;
     delete: string;
   };
   errors: {
+    invalidTranslations: string;
     databaseRequired: string;
     reviewFields: string;
     invalidField: string;
@@ -177,9 +202,9 @@ const messages = {
       publishImmediately: "Publish immediately", addStatement: "Add statement", empty: "No testimonials have been added yet.",
     },
     putterEditor: {
-      newEyebrow: "Catalogue / New", newTitle: "New collection item", editEyebrow: "Catalogue / Edit", preview: "View public page", previewUnavailable: "Public page unavailable while private",
+      newTitle: "New collection item", preview: "View public page",
       identity: "Item identity", identityIntro: "Required fields. You can save the item with just these details.",
-      optionalDetails: "Specifications, collector notes and translations (optional)",
+      optionalDetails: "Specifications and collector details (optional)",
       playingSpecifications: "Head and playing specifications", playingSpecificationsIntro: "Record the measurements and build details a player or serious collector will look for first.",
       categoryFields: {
         sections: {
@@ -194,28 +219,49 @@ const messages = {
         examples: { releaseEvent: "2026 U.S. Open / Open Championship", edition: "Limited Release / Gallery Exclusive", colorway: "Liberty Blue / Black–Pink", material: "SSS / leather / technical fabric", bagType: "Pathfinder stand bag", headcoverFit: "Blade / Mid-Round / Mallet", accessoryType: "Ball marker / pivot tool", galleryOrigin: "Gallery Encinitas / Club Cameron" },
       },
       collectorDetails: "Collector details", collectorDetailsIntro: "Document the accompanying pieces, authentication, condition, and internal source record.",
-      localizedContent: "Visitor-facing copy", localizedContentIntro: "Leave a title blank to use the maker and model in that language.", localeEditorHint: "Title, notes, included items, and search copy",
+      localizedContent: "Visitor-facing copy", localizedContentIntro: "Write once, in Chinese or English. The Translate button above fills in every other language.",
       catalogueState: "Availability, price, and visibility", catalogueStateIntro: "Status describes the item. Publishing controls whether the record appears on the public site.",
-      slug: "Public page address", slugHelp: "The final part of the page URL. Use lowercase words separated by hyphens; change only when necessary.", brand: "Maker", model: "Item name / model", modelFamily: "Series / product family", modelFamilyHelp: "Group related designs, such as Timeless, Pathfinder, Gentleman Jackpot, or Gallery markers.", catalogCategory: "Main category", category: "Optional subcategory", releaseYear: "Release year",
-      traditionalChinese: "Traditional Chinese", simplifiedChinese: "Simplified Chinese", english: "English",
+      brand: "Maker", model: "Item name / model", modelFamily: "Series / product family", modelFamilyHelp: "Group related designs, such as Timeless, Pathfinder, Gentleman Jackpot, or Gallery markers.", catalogCategory: "Main category", category: "Optional subcategory", releaseYear: "Release year",
+
       title: "Listing title", subtitle: "One-line specification summary", overview: "Overview", collectorNotes: "Collector notes", conditionNotes: "Condition notes", provenanceText: "Provenance shown to visitors", includedItems: "Included items", seoTitle: "Search title", seoDescription: "Search description",
       status: "Availability", headMaterial: "Head material", headStyle: "Head shape", finish: "Finish", neckType: "Neck / hosel", alignmentAid: "Alignment aid", lengthInches: "Length (inches)", loftDegrees: "Loft (degrees)", lieDegrees: "Lie (degrees)", headWeightGrams: "Head weight (grams)", shaft: "Shaft", grip: "Grip", headcover: "Headcover", paintFill: "Paint fill", coaStatus: "Certificate of authenticity", coaHelp: "State whether a COA is included and add its number, for example: Included — A-074011.", serialNumber: "Serial / registry number", conditionScore: "Condition score (0–10)", location: "Current location", provenanceSummary: "Internal source / provenance note",
       priceMode: "Price display", priceAmount: "Price amount", priceAmountHelp: "Enter the normal amount, for example 35000—not cents.", currency: "Currency code", currencyHelp: "Three-letter code such as USD, HKD, CAD, or GBP.",
-      featured: "Feature in the catalogue", featuredHelp: "Raises this item in curated collection views after it is published.", published: "Publish to the website", publishedHelp: "Makes the record visible to visitors unless its availability is Private.", saving: "Saving…", save: "Save item", saveHint: "Save specifications, visitor copy, visibility, and image order together.",
+      featured: "Feature in the catalogue", featuredHelp: "Raises this item in curated collection views after it is published.", published: "Publish to the website", publishedHelp: "Makes the record visible to visitors unless its availability is Private.", saving: "Saving…", save: "Save item",
+      titleHelp: "Leave blank to use the maker and model.",
+      importText: { label: "Import text from an existing listing", placeholder: "Choose a listing", import: "Import text", importing: "Importing…", help: "Fills in the text, specifications and translations. Photos, price, serial number and certificate are not copied.", done: "Imported text from “{name}”. Check the condition and provenance for this item.", undo: "Undo", failed: "The text could not be imported. Please try again." },
+      toolbar: { more: "More actions", unsaved: "Not saved yet", saved: "Saved", copyTitle: "Duplicate item", copyNotice: "This is a copy of “{name}”. It is created only when you save. Check the serial number, certificate and photos.", leaveTitle: "Leave without saving?", leaveIntro: "Your changes on this page have not been saved.", stay: "Keep editing", leave: "Leave without saving" },
+      languages: {
+        tabs: "Language to view and edit",
+        original: "Original",
+        translate: "Translate to all languages",
+        translated: "All translated",
+        stop: "Stop",
+        waiting: "Translating…",
+        translating: "Translating: {names}",
+        start: "Enter the maker and model, then translate everything at once.",
+        unfinished: "Languages to finish: {count}. Until then visitors see the original text there.",
+        ready: "All languages are ready. Review them above, then save.",
+        outdated: "The original has changed since this was translated.",
+        removed: "The original text was removed, so this will be removed when you save.",
+        keep: "Keep this translation",
+        states: { empty: "nothing to translate", missing: "not translated", outdated: "needs updating", running: "translating", ready: "ready", failed: "failed" },
+        problems: { not_configured: "Translation is not set up yet. Add ANTHROPIC_API_KEY to the website’s settings.", busy: "The translation service is busy. Wait a minute and press Translate again.", unauthorized: "You have been signed out. Sign in from another tab, then press Translate again.", failed: "Some languages could not be translated. Press Translate again to retry them." },
+      },
       priceModes: { hidden: "Hidden", amount: "Show amount", on_request: "On request" },
       examples: { headStyle: "Blade / Newport 2", headMaterial: "GSS / SSS / carbon steel", finish: "Tour satin / black oxide", neckType: "Plumber neck / flow neck", alignmentAid: "Top line / sight dot / naked" },
       photography: {
-        legend: "Photography", kicker: "Cloudinary product library", title: "Build the visual record.",
-        intro: "Upload up to {max} high-resolution product images. The first image becomes the catalogue cover.",
-        uploadingProgress: "Uploading {current} of {total}…", uploading: "Uploading…", drop: "Drop product photographs here",
-        formats: "JPEG, PNG or WebP · 12 MB maximum each", chooseFiles: "Choose files", primary: "Primary", storedImage: "Stored image",
+        video: "Video",
+        legend: "Photography",
+        intro: "Upload up to {max} photos and videos. The first photo becomes the catalogue cover.",
+        uploadingProgress: "Uploading {current} of {total}…", uploading: "Uploading…", drop: "Drop photos and videos here",
+        formats: "JPEG, PNG or WebP up to 12 MB · MP4, MOV or WebM up to 100 MB", chooseFiles: "Choose files", primary: "Primary", storedImage: "Stored image",
         makePrimary: "Make primary", moveLeft: "Move image left", moveRight: "Move image right", remove: "Remove", orderLabel: "Product image order",
-        empty: "No photographs yet. This record will use the storefront’s empty-image treatment until you upload one.",
-        limitError: "A product can have up to {max} images.", fileError: "{name} must be a JPEG, PNG, or WebP image under 12 MB.",
-        prepareError: "Could not prepare the upload.", uploadError: "Image upload failed. Please try again.", fileUploadError: "Could not upload {name}.",
+        empty: "No photos or videos yet. The website shows a blank image for this item until you add one.",
+        limitError: "A listing can have up to {max} photos and videos.", fileError: "{name} must be a JPEG, PNG or WebP photo under 12 MB, or an MP4, MOV or WebM video under 100 MB.",
+        prepareError: "Could not prepare the upload.", uploadError: "The upload failed. Please try again.", fileUploadError: "Could not upload {name}.",
       },
-      actions: { title: "Record tools", intro: "Create a complete private copy, or permanently remove this record.", duplicateTitle: "Create a working copy", duplicateIntro: "Copies specifications, translations, and image references into a new private draft. The current record is unchanged.", duplicate: "Duplicate as private draft", deleteTitle: "Permanently delete this item", deleteIntro: "Deletes the catalogue record and its translations. Images are removed from storage only when no other record uses them.", revealDelete: "Show delete controls", confirmationLabel: "Type the page address to confirm", confirmation: "Type {slug}", delete: "Delete item permanently" },
-      errors: { databaseRequired: "Configure DATABASE_URL before editing catalogue records.", reviewFields: "Review the highlighted fields.", invalidField: "Enter a valid value.", invalidImages: "The image list contains an unapproved path or storage key.", saveFailed: "The record could not be saved. No catalogue changes were applied." },
+      actions: { duplicateShort: "Duplicate", deleteTitle: "Permanently delete this item", deleteIntro: "Deletes the catalogue record and its translations. Images are removed from storage only when no other record uses them.", confirmationLabel: "I understand this published item will disappear from the website and cannot be restored.", delete: "Delete item permanently" },
+      errors: { invalidTranslations: "The translations could not be read. Check them and save again.", databaseRequired: "Configure DATABASE_URL before editing catalogue records.", reviewFields: "Review the highlighted fields.", invalidField: "Enter a valid value.", invalidImages: "The image list contains an unapproved path or storage key.", saveFailed: "The record could not be saved. No catalogue changes were applied." },
     } satisfies AdminPutterEditorMessages,
   },
   "zh-hant": {
@@ -244,9 +290,9 @@ const messages = {
       publishImmediately: "立即發布", addStatement: "新增評語", empty: "尚未加入藏家評語。",
     },
     putterEditor: {
-      newEyebrow: "收藏目錄 / 新增", newTitle: "新增藏品", editEyebrow: "收藏目錄 / 編輯", preview: "查看公開頁面", previewUnavailable: "未公開的草稿尚無公開頁面",
+      newTitle: "新增藏品", preview: "查看公開頁面",
       identity: "藏品識別資料", identityIntro: "為必填欄位。填妥以下資料即可儲存藏品。",
-      optionalDetails: "規格、收藏資料及多語文案（選填）",
+      optionalDetails: "規格及收藏資料（選填）",
       playingSpecifications: "桿頭與實打規格", playingSpecificationsIntro: "優先記錄球手與資深藏家最關心的尺寸、重量及組裝配置。",
       categoryFields: {
         sections: {
@@ -261,28 +307,49 @@ const messages = {
         examples: { releaseEvent: "2026 美國公開賽 / 英國公開賽", edition: "限量發售 / Gallery 限定", colorway: "Liberty Blue / 黑粉配色", material: "SSS / 皮革 / 機能布料", bagType: "Pathfinder 企袋", headcoverFit: "Blade / Mid-Round / Mallet", accessoryType: "球標 / Pivot Tool", galleryOrigin: "Gallery Encinitas / Club Cameron" },
       },
       collectorDetails: "收藏資料", collectorDetailsIntro: "記錄隨附配件、認證、品相，以及僅供內部查核的來源。",
-      localizedContent: "訪客頁面文案", localizedContentIntro: "如未填寫某種語言的標題，系統會使用品牌及型號作為標題。", localeEditorHint: "標題、說明、隨附配件與搜尋摘要",
+      localizedContent: "訪客頁面文案", localizedContentIntro: "只需填寫一次，中文或英文均可。按上方的「翻譯成所有語言」，系統會填好其他語言。",
       catalogueState: "供應狀態、價格與公開設定", catalogueStateIntro: "供應狀態描述藏品本身；公開設定則決定訪客能否在網站看到此記錄。",
-      slug: "公開頁面網址", slugHelp: "頁面網址最後一段。請使用小寫英文與連字號；非必要請勿更改。", brand: "品牌／製作者", model: "藏品名稱／型號", modelFamily: "系列／產品家族", modelFamilyHelp: "用於歸類相近設計，例如 Timeless、Pathfinder、Gentleman Jackpot 或 Gallery 球標。", catalogCategory: "主要分類", category: "選填次分類", releaseYear: "發售年份",
-      traditionalChinese: "繁體中文", simplifiedChinese: "簡體中文", english: "英文",
+      brand: "品牌／製作者", model: "藏品名稱／型號", modelFamily: "系列／產品家族", modelFamilyHelp: "用於歸類相近設計，例如 Timeless、Pathfinder、Gentleman Jackpot 或 Gallery 球標。", catalogCategory: "主要分類", category: "選填次分類", releaseYear: "發售年份",
+
       title: "藏品標題", subtitle: "一行規格摘要", overview: "藏品介紹", collectorNotes: "收藏筆記", conditionNotes: "品相說明", provenanceText: "向訪客顯示的來源紀錄", includedItems: "隨附配件", seoTitle: "搜尋結果標題", seoDescription: "搜尋結果摘要",
       status: "供應狀態", headMaterial: "桿頭材質", headStyle: "桿頭造型", finish: "表面處理", neckType: "桿頸形式", alignmentAid: "瞄準標記", lengthInches: "桿長（吋）", loftDegrees: "傾角（度）", lieDegrees: "Lie 角（度）", headWeightGrams: "桿頭重量（克）", shaft: "桿身", grip: "握把", headcover: "桿頭套", paintFill: "填漆", coaStatus: "原廠認證書（COA）", coaHelp: "請註明是否隨附認證書及編號，例如：隨附 — A-074011。", serialNumber: "序號／登記編號", conditionScore: "品相評分（0–10）", location: "目前所在地", provenanceSummary: "內部來源／查核備註",
       priceMode: "價格顯示方式", priceAmount: "價格金額", priceAmountHelp: "直接輸入正常金額，例如 35000；毋須換算成分。", currency: "貨幣代碼", currencyHelp: "使用三位英文字母，例如 USD、HKD、CAD 或 GBP。",
-      featured: "列為精選藏品", featuredHelp: "公開後會在精選與收藏目錄排序中優先顯示。", published: "發布至網站", publishedHelp: "發布後訪客可看到此記錄；供應狀態若為「未公開」則仍不顯示。", saving: "儲存中…", save: "儲存藏品", saveHint: "規格、三語文案、公開設定與圖片次序會一併儲存。",
+      featured: "列為精選藏品", featuredHelp: "公開後會在精選與收藏目錄排序中優先顯示。", published: "發布至網站", publishedHelp: "發布後訪客可看到此記錄；供應狀態若為「未公開」則仍不顯示。", saving: "儲存中…", save: "儲存藏品",
+      titleHelp: "留空時會使用品牌及型號。",
+      importText: { label: "從現有藏品匯入文字", placeholder: "選擇藏品", import: "匯入文字", importing: "匯入中…", help: "會填入文案、規格及翻譯；不會複製照片、價格、序號及證書資料。", done: "已匯入「{name}」的文字。請核對這件藏品的品相及來源。", undo: "復原", failed: "無法匯入文字，請再試一次。" },
+      toolbar: { more: "更多操作", unsaved: "尚未儲存", saved: "已儲存", copyTitle: "複製藏品", copyNotice: "這是「{name}」的副本，按儲存後才會建立。請核對序號、證書及照片。", leaveTitle: "要離開而不儲存嗎？", leaveIntro: "此頁的修改尚未儲存。", stay: "繼續編輯", leave: "不儲存並離開" },
+      languages: {
+        tabs: "選擇要查看及編輯的語言",
+        original: "原文",
+        translate: "翻譯成所有語言",
+        translated: "已全部翻譯",
+        stop: "停止",
+        waiting: "翻譯中…",
+        translating: "正在翻譯：{names}",
+        start: "填寫品牌及型號後，即可一次翻譯成所有語言。",
+        unfinished: "還有 {count} 種語言未完成；完成前，訪客會看到原文。",
+        ready: "所有語言已準備好。核對後請儲存。",
+        outdated: "翻譯後原文已有修改。",
+        removed: "原文已刪除，儲存時會一併移除此翻譯。",
+        keep: "保留此翻譯",
+        states: { empty: "沒有可翻譯的內容", missing: "未翻譯", outdated: "需要更新", running: "翻譯中", ready: "已完成", failed: "翻譯失敗" },
+        problems: { not_configured: "翻譯功能尚未設定。請在網站設定中加入 ANTHROPIC_API_KEY。", busy: "翻譯服務繁忙，請稍等一分鐘後再按翻譯。", unauthorized: "你已登出。請在另一個分頁登入，然後再按翻譯。", failed: "部分語言未能翻譯，請再按翻譯重試。" },
+      },
       priceModes: { hidden: "隱藏價格", amount: "顯示金額", on_request: "歡迎詢價" },
       examples: { headStyle: "Blade / Newport 2", headMaterial: "GSS / SSS / 碳鋼", finish: "Tour Satin / Black Oxide", neckType: "Plumber Neck / Flow Neck", alignmentAid: "頂線 / 瞄準點 / 無標記" },
       photography: {
-        legend: "藏品攝影", kicker: "Cloudinary 藏品圖庫", title: "建立完整影像紀錄。",
-        intro: "最多可上傳 {max} 張高解析度藏品照片；第一張會作為目錄封面。",
-        uploadingProgress: "正在上傳第 {current} 張，共 {total} 張…", uploading: "上傳中…", drop: "將藏品照片拖放到此處",
-        formats: "JPEG、PNG 或 WebP · 每張最大 12 MB", chooseFiles: "選擇檔案", primary: "主圖", storedImage: "已儲存圖片",
+        video: "影片",
+        legend: "藏品攝影",
+        intro: "最多可上傳 {max} 個照片及影片；第一張照片會作為目錄封面。",
+        uploadingProgress: "正在上傳第 {current} 張，共 {total} 張…", uploading: "上傳中…", drop: "將照片及影片拖放到此處",
+        formats: "JPEG、PNG 或 WebP，每張最大 12 MB · MP4、MOV 或 WebM，每段最大 100 MB", chooseFiles: "選擇檔案", primary: "主圖", storedImage: "已儲存圖片",
         makePrimary: "設為主圖", moveLeft: "將圖片向左移", moveRight: "將圖片向右移", remove: "移除", orderLabel: "藏品圖片排序",
-        empty: "尚未加入照片；上傳前，網站會以預設空白圖片顯示此藏品。",
-        limitError: "每件藏品最多可上傳 {max} 張圖片。", fileError: "{name} 必須是小於 12 MB 的 JPEG、PNG 或 WebP 圖片。",
-        prepareError: "目前無法準備上傳。", uploadError: "圖片上傳失敗，請再試一次。", fileUploadError: "無法上傳 {name}。",
+        empty: "尚未加入照片或影片；上傳前，網站會以預設空白圖片顯示此藏品。",
+        limitError: "每件藏品最多可上傳 {max} 個照片及影片。", fileError: "{name} 必須是小於 12 MB 的 JPEG、PNG 或 WebP 照片，或小於 100 MB 的 MP4、MOV 或 WebM 影片。",
+        prepareError: "目前無法準備上傳。", uploadError: "上傳失敗，請再試一次。", fileUploadError: "無法上傳 {name}。",
       },
-      actions: { title: "記錄工具", intro: "建立完整的私人副本，或永久刪除此筆記錄。", duplicateTitle: "建立工作副本", duplicateIntro: "把規格、三語文案與圖片引用複製成新的私人草稿；目前記錄不會改動。", duplicate: "複製為私人草稿", deleteTitle: "永久刪除此件藏品", deleteIntro: "刪除藏品記錄及三語文案。只有在沒有其他記錄使用圖片時，系統才會從圖庫移除檔案。", revealDelete: "顯示刪除選項", confirmationLabel: "輸入公開頁面網址以確認", confirmation: "輸入 {slug}", delete: "永久刪除藏品" },
-      errors: { databaseRequired: "請先設定 DATABASE_URL 才能編輯收藏記錄。", reviewFields: "請檢查標示的欄位。", invalidField: "請輸入有效資料。", invalidImages: "圖片清單包含未核准的路徑或儲存識別碼。", saveFailed: "無法儲存記錄，收藏資料未有任何變更。" },
+      actions: { duplicateShort: "複製", deleteTitle: "永久刪除此件藏品", deleteIntro: "刪除藏品記錄及所有語言的文案。只有在沒有其他記錄使用圖片時，系統才會從圖庫移除檔案。", confirmationLabel: "我明白這件已發布的藏品會從網站移除，而且無法復原。", delete: "永久刪除藏品" },
+      errors: { invalidTranslations: "無法讀取翻譯內容，請檢查後再儲存。", databaseRequired: "請先設定 DATABASE_URL 才能編輯收藏記錄。", reviewFields: "請檢查標示的欄位。", invalidField: "請輸入有效資料。", invalidImages: "圖片清單包含未核准的路徑或儲存識別碼。", saveFailed: "無法儲存記錄，收藏資料未有任何變更。" },
     } satisfies AdminPutterEditorMessages,
   },
   "zh-hans": {
@@ -311,9 +378,9 @@ const messages = {
       publishImmediately: "立即发布", addStatement: "新增评价", empty: "尚未添加藏家评价。",
     },
     putterEditor: {
-      newEyebrow: "收藏目录 / 新增", newTitle: "新增藏品", editEyebrow: "收藏目录 / 编辑", preview: "查看公开页面", previewUnavailable: "未公开的草稿暂无公开页面",
+      newTitle: "新增藏品", preview: "查看公开页面",
       identity: "藏品识别资料", identityIntro: "为必填项。填写以下信息即可保存藏品。",
-      optionalDetails: "规格、收藏资料和多语言文案（选填）",
+      optionalDetails: "规格和收藏资料（选填）",
       playingSpecifications: "杆头与实打规格", playingSpecificationsIntro: "优先记录球手与资深藏家最关心的尺寸、重量及组装配置。",
       categoryFields: {
         sections: {
@@ -328,28 +395,49 @@ const messages = {
         examples: { releaseEvent: "2026 美国公开赛 / 英国公开赛", edition: "限量发售 / Gallery 限定", colorway: "Liberty Blue / 黑粉配色", material: "SSS / 皮革 / 功能布料", bagType: "Pathfinder 支架包", headcoverFit: "Blade / Mid-Round / Mallet", accessoryType: "球标 / Pivot Tool", galleryOrigin: "Gallery Encinitas / Club Cameron" },
       },
       collectorDetails: "收藏资料", collectorDetailsIntro: "记录随附配件、认证、品相，以及仅供内部核对的来源。",
-      localizedContent: "访客页面文案", localizedContentIntro: "如果某种语言的标题留空，系统会使用品牌和型号作为标题。", localeEditorHint: "标题、说明、随附配件与搜索摘要",
+      localizedContent: "访客页面文案", localizedContentIntro: "只需填写一次，中文或英文均可。点击上方的“翻译成所有语言”，系统会填好其他语言。",
       catalogueState: "供应状态、价格与公开设置", catalogueStateIntro: "供应状态描述藏品本身；公开设置决定访客能否在网站看到这条记录。",
-      slug: "公开页面网址", slugHelp: "页面网址的最后一段。请使用小写英文和连字符；非必要请勿更改。", brand: "品牌／制作者", model: "藏品名称／型号", modelFamily: "系列／产品家族", modelFamilyHelp: "用于归类相近设计，例如 Timeless、Pathfinder、Gentleman Jackpot 或 Gallery 球标。", catalogCategory: "主要分类", category: "选填次分类", releaseYear: "发售年份",
-      traditionalChinese: "繁体中文", simplifiedChinese: "简体中文", english: "英文",
+      brand: "品牌／制作者", model: "藏品名称／型号", modelFamily: "系列／产品家族", modelFamilyHelp: "用于归类相近设计，例如 Timeless、Pathfinder、Gentleman Jackpot 或 Gallery 球标。", catalogCategory: "主要分类", category: "选填次分类", releaseYear: "发售年份",
+
       title: "藏品标题", subtitle: "一行规格摘要", overview: "藏品介绍", collectorNotes: "收藏笔记", conditionNotes: "品相说明", provenanceText: "向访客显示的来源记录", includedItems: "随附配件", seoTitle: "搜索结果标题", seoDescription: "搜索结果摘要",
       status: "供应状态", headMaterial: "杆头材质", headStyle: "杆头造型", finish: "表面处理", neckType: "杆颈形式", alignmentAid: "瞄准标记", lengthInches: "杆长（英寸）", loftDegrees: "倾角（度）", lieDegrees: "Lie 角（度）", headWeightGrams: "杆头重量（克）", shaft: "杆身", grip: "握把", headcover: "杆头套", paintFill: "填漆", coaStatus: "原厂认证书（COA）", coaHelp: "请注明是否随附认证书及编号，例如：随附 — A-074011。", serialNumber: "序号／登记编号", conditionScore: "品相评分（0–10）", location: "目前所在地", provenanceSummary: "内部来源／核对备注",
       priceMode: "价格显示方式", priceAmount: "价格金额", priceAmountHelp: "直接输入正常金额，例如 35000；无需换算成分。", currency: "货币代码", currencyHelp: "使用三位英文字母，例如 USD、HKD、CAD 或 GBP。",
-      featured: "列为精选藏品", featuredHelp: "公开后会在精选与收藏目录排序中优先显示。", published: "发布到网站", publishedHelp: "发布后访客可以看到这条记录；供应状态若为“未公开”则仍不显示。", saving: "保存中…", save: "保存藏品", saveHint: "规格、三语文案、公开设置与图片顺序会一并保存。",
+      featured: "列为精选藏品", featuredHelp: "公开后会在精选与收藏目录排序中优先显示。", published: "发布到网站", publishedHelp: "发布后访客可以看到这条记录；供应状态若为“未公开”则仍不显示。", saving: "保存中…", save: "保存藏品",
+      titleHelp: "留空时会使用品牌和型号。",
+      importText: { label: "从现有藏品导入文字", placeholder: "选择藏品", import: "导入文字", importing: "导入中…", help: "会填入文案、规格和翻译；不会复制照片、价格、序列号和证书资料。", done: "已导入“{name}”的文字。请核对这件藏品的品相和来源。", undo: "撤销", failed: "无法导入文字，请重试。" },
+      toolbar: { more: "更多操作", unsaved: "尚未保存", saved: "已保存", copyTitle: "复制藏品", copyNotice: "这是“{name}”的副本，点击保存后才会创建。请核对序列号、证书和照片。", leaveTitle: "要离开而不保存吗？", leaveIntro: "此页面的修改尚未保存。", stay: "继续编辑", leave: "不保存并离开" },
+      languages: {
+        tabs: "选择要查看和编辑的语言",
+        original: "原文",
+        translate: "翻译成所有语言",
+        translated: "已全部翻译",
+        stop: "停止",
+        waiting: "翻译中…",
+        translating: "正在翻译：{names}",
+        start: "填写品牌和型号后，即可一次翻译成所有语言。",
+        unfinished: "还有 {count} 种语言未完成；完成前，访客会看到原文。",
+        ready: "所有语言已准备好。核对后请保存。",
+        outdated: "翻译后原文已有修改。",
+        removed: "原文已删除，保存时会一并移除此翻译。",
+        keep: "保留此翻译",
+        states: { empty: "没有可翻译的内容", missing: "未翻译", outdated: "需要更新", running: "翻译中", ready: "已完成", failed: "翻译失败" },
+        problems: { not_configured: "翻译功能尚未设置。请在网站设置中加入 ANTHROPIC_API_KEY。", busy: "翻译服务繁忙，请稍等一分钟后再点击翻译。", unauthorized: "你已退出登录。请在另一个标签页登录，然后再点击翻译。", failed: "部分语言未能翻译，请再点击翻译重试。" },
+      },
       priceModes: { hidden: "隐藏价格", amount: "显示金额", on_request: "欢迎询价" },
       examples: { headStyle: "Blade / Newport 2", headMaterial: "GSS / SSS / 碳钢", finish: "Tour Satin / Black Oxide", neckType: "Plumber Neck / Flow Neck", alignmentAid: "顶线 / 瞄准点 / 无标记" },
       photography: {
-        legend: "藏品摄影", kicker: "Cloudinary 藏品图库", title: "建立完整影像记录。",
-        intro: "最多可上传 {max} 张高分辨率藏品照片；第一张会作为目录封面。",
-        uploadingProgress: "正在上传第 {current} 张，共 {total} 张…", uploading: "上传中…", drop: "将藏品照片拖放到此处",
-        formats: "JPEG、PNG 或 WebP · 每张最大 12 MB", chooseFiles: "选择文件", primary: "主图", storedImage: "已保存图片",
+        video: "视频",
+        legend: "藏品摄影",
+        intro: "最多可上传 {max} 个照片和视频；第一张照片会作为目录封面。",
+        uploadingProgress: "正在上传第 {current} 张，共 {total} 张…", uploading: "上传中…", drop: "将照片和视频拖放到此处",
+        formats: "JPEG、PNG 或 WebP，每张最大 12 MB · MP4、MOV 或 WebM，每段最大 100 MB", chooseFiles: "选择文件", primary: "主图", storedImage: "已保存图片",
         makePrimary: "设为主图", moveLeft: "将图片向左移动", moveRight: "将图片向右移动", remove: "移除", orderLabel: "藏品图片排序",
-        empty: "尚未添加照片；上传前，网站会以默认空白图片显示此藏品。",
-        limitError: "每件藏品最多可上传 {max} 张图片。", fileError: "{name} 必须是小于 12 MB 的 JPEG、PNG 或 WebP 图片。",
-        prepareError: "目前无法准备上传。", uploadError: "图片上传失败，请重试。", fileUploadError: "无法上传 {name}。",
+        empty: "尚未添加照片或视频；上传前，网站会以默认空白图片显示此藏品。",
+        limitError: "每件藏品最多可上传 {max} 个照片和视频。", fileError: "{name} 必须是小于 12 MB 的 JPEG、PNG 或 WebP 照片，或小于 100 MB 的 MP4、MOV 或 WebM 视频。",
+        prepareError: "目前无法准备上传。", uploadError: "上传失败，请重试。", fileUploadError: "无法上传 {name}。",
       },
-      actions: { title: "记录工具", intro: "建立完整的私人副本，或永久删除这条记录。", duplicateTitle: "建立工作副本", duplicateIntro: "将规格、三语文案与图片引用复制成新的私人草稿；当前记录不会改动。", duplicate: "复制为私人草稿", deleteTitle: "永久删除这件藏品", deleteIntro: "删除藏品记录及三语文案。只有在没有其他记录使用图片时，系统才会从图库移除文件。", revealDelete: "显示删除选项", confirmationLabel: "输入公开页面网址以确认", confirmation: "输入 {slug}", delete: "永久删除藏品" },
-      errors: { databaseRequired: "请先设置 DATABASE_URL 才能编辑收藏记录。", reviewFields: "请检查标记的字段。", invalidField: "请输入有效内容。", invalidImages: "图片列表包含未获准的路径或存储标识。", saveFailed: "无法保存记录，收藏数据未发生任何更改。" },
+      actions: { duplicateShort: "复制", deleteTitle: "永久删除这件藏品", deleteIntro: "删除藏品记录及所有语言的文案。只有在没有其他记录使用图片时，系统才会从图库移除文件。", confirmationLabel: "我明白这件已发布的藏品会从网站移除，而且无法恢复。", delete: "永久删除藏品" },
+      errors: { invalidTranslations: "无法读取翻译内容，请检查后再保存。", databaseRequired: "请先设置 DATABASE_URL 才能编辑收藏记录。", reviewFields: "请检查标记的字段。", invalidField: "请输入有效内容。", invalidImages: "图片列表包含未获准的路径或存储标识。", saveFailed: "无法保存记录，收藏数据未发生任何更改。" },
     } satisfies AdminPutterEditorMessages,
   },
 } as const;
