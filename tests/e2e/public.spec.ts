@@ -5,34 +5,47 @@ for (const locale of ["zh-hant", "zh-hans", "en", "vi", "th", "ms", "id"]) {
     await page.goto(`/${locale}`);
     await expect(page.locator("html")).toHaveAttribute("lang", Intl.getCanonicalLocales(locale)[0]);
     await expect(page.locator("h1")).toBeVisible();
-    await expect(page.locator('.locale-switcher [aria-current="page"]')).toHaveAttribute("lang", locale);
+    await expect(page.locator(".language-selector [aria-current]")).toHaveAttribute("lang", locale);
   });
 }
 
 test("a visitor can override geolocation without losing collection filters", async ({ page }) => {
-  await page.setExtraHTTPHeaders({ "x-vercel-ip-country": "VN", "x-vercel-ip-continent": "AS" });
+  await page.setExtraHTTPHeaders({ "x-vercel-ip-country": "VN" });
   await page.goto("/");
   await expect(page).toHaveURL("/vi");
   await page.goto("/vi/collection?status=available");
-  await page.waitForFunction(() => document.cookie.includes("site_locale=vi"));
-  await page.locator('.locale-switcher a[lang="ms"]').click();
+  await page.locator(".language-selector summary").click();
+  await page.locator('.language-selector a[lang="ms"]').click();
   await expect(page).toHaveURL("/ms/collection?status=available");
   await expect(page.locator("html")).toHaveAttribute("lang", "ms");
-  await page.waitForFunction(() => document.cookie.includes("site_locale=ms"));
+  await expect(page.locator(".language-selector")).not.toHaveAttribute("open");
   await page.goto("/");
   await expect(page).toHaveURL("/ms");
 });
 
-test("mobile language selector lists all seven languages and keeps the current page", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+test("mobile header shows the language and lists all seven without opening the menu", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/th/contact");
-  await page.waitForFunction(() => document.cookie.includes("site_locale=th"));
-  await page.locator(".menu-toggle").click();
-  const languages = page.locator(".mobile-locale-switcher a");
-  await expect(languages).toHaveCount(7);
-  await languages.filter({ hasText: "Bahasa Indonesia" }).click();
+  await expect(page.locator(".language-selector summary")).toHaveText("ไทย");
+  await page.locator(".language-selector summary").click();
+  await expect(page.locator(".language-selector a")).toHaveCount(7);
+  await page.locator(".language-selector").getByText("Bahasa Indonesia").click();
   await expect(page).toHaveURL("/id/contact");
   await expect(page.locator('input[name="locale"]')).toHaveValue("id");
+});
+
+test("a shared link offers the visitor their own language until they choose", async ({ page }) => {
+  await page.setExtraHTTPHeaders({ "x-vercel-ip-country": "TH" });
+  await page.goto("/en/collection/atelier-01-gss-blade");
+  await page.locator(".language-suggestion a").click();
+  await expect(page).toHaveURL("/th/collection/atelier-01-gss-blade");
+  await expect(page.locator(".language-suggestion")).toHaveCount(0);
+  await page.context().clearCookies();
+  await page.goto("/en");
+  await page.locator(".language-suggestion button").click();
+  await expect(page.locator(".language-suggestion")).toHaveCount(0);
+  await page.goto("/");
+  await expect(page).toHaveURL("/en");
 });
 
 test("a missing listing offers a localized way back to the collection", async ({ page }) => {
@@ -41,7 +54,7 @@ test("a missing listing offers a localized way back to the collection", async ({
   await expect(page.locator("main a")).toHaveAttribute("href", "/vi/collection");
 });
 
-test("language selector preserves product path", async ({ page }) => { await page.goto("/zh-hant/collection/atelier-01-gss-blade"); await page.getByRole("link", { name: "EN", exact: true }).click(); await expect(page).toHaveURL(/\/en\/collection\/atelier-01-gss-blade/); });
+test("language selector preserves product path", async ({ page }) => { await page.goto("/zh-hant/collection/atelier-01-gss-blade"); await page.locator(".language-selector summary").click(); await page.getByRole("link", { name: "English", exact: true }).click(); await expect(page).toHaveURL(/\/en\/collection\/atelier-01-gss-blade/); });
 test("collection filters update the URL", async ({ page }) => { await page.goto("/en/collection"); await page.locator('select[name="status"]').selectOption("available"); await page.getByRole("button", { name: "Apply" }).click(); await expect(page).toHaveURL(/status=available/); });
 test("published putter loads and private putter does not", async ({ page }) => { await page.goto("/en/collection/atelier-01-gss-blade"); await expect(page.getByRole("heading", { level: 1 })).toContainText("Atelier"); const response = await page.goto("/en/collection/private-development-object"); expect(response?.status()).toBe(404); });
 test("valid inquiry can be submitted and invalid inquiry is rejected", async ({ page }) => { await page.goto("/en/contact"); await page.locator('input[name="name"]').fill("Ada Collector"); await page.locator('input[name="contactValue"]').fill("ada@example.com"); await page.locator('textarea[name="message"]').fill("I would like to learn more about the private collection."); await page.locator('input[name="consent"]').check(); await page.getByRole("button", { name: "Record inquiry" }).click(); await expect(page.getByText("Thank you. Your inquiry has been recorded.")).toBeVisible(); });

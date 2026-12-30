@@ -1,6 +1,5 @@
 import { redirect } from "next/navigation";
 import { getSiteSettings } from "@/db/queries/settings";
-import { getPreferredLocale } from "@/lib/locale-preference";
 
 export const dynamic = "force-dynamic";
 
@@ -11,5 +10,5 @@ export default async function RootPage({ searchParams }: { searchParams: Promise
     if (Array.isArray(value)) value.forEach((entry) => query.append(name, entry));
     else if (value !== undefined) query.set(name, value);
   }
-  redirect(`/${await getPreferredLocale(settings.defaultLocale)}${query.size ? "?" + query : ""}`);
+  redirect(`/${settings.defaultLocale}${query.size ? "?" + query : ""}`);
 }

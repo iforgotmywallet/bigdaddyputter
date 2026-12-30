@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, type ReactNode } from "react";
 import type { LanguageSummary, LanguageTab, TranslationProblem } from "@/components/admin/use-listing-translation";
+import { useDismissableDetails } from "@/components/ui/use-dismissable-details";
 import { formatAdminMessage, type AdminPutterEditorMessages } from "@/lib/admin-i18n";
 import { languageNames } from "@/lib/locale-selection";
 import { locales, type Locale } from "@/lib/types";
@@ -32,6 +33,7 @@ interface EditorToolbarProps {
 export function EditorToolbar({ title, state, backLabel, saved, record, tab, languages, problem, isTranslating, hasText, labels: editor, onSelect, onTranslate, onStop, onDelete, children }: EditorToolbarProps) {
   const labels = editor.languages;
   const menu = useRef<HTMLDetailsElement>(null);
+  useDismissableDetails(menu);
   const closeMenu = () => { if (menu.current) menu.current.open = false; };
   const stateOf = (locale: Locale) => {
     const language = languages[locale];
@@ -55,11 +57,7 @@ export function EditorToolbar({ title, state, backLabel, saved, record, tab, lan
       <h1>{title}</h1>
       <span className="admin-editor-state" role="status">{saved ? editor.toolbar.saved : state}</span>
       {children}
-      {record ? <details
-        className="admin-editor-menu" ref={menu}
-        onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) closeMenu(); }}
-        onKeyDown={(event) => { if (event.key === "Escape") { closeMenu(); event.currentTarget.querySelector("summary")?.focus(); } }}
-      >
+      {record ? <details className="admin-editor-menu" ref={menu}>
         <summary aria-label={editor.toolbar.more} title={editor.toolbar.more}>⋯</summary>
         <div>
           {record.publicHref ? <Link href={record.publicHref} target="_blank" onClick={closeMenu}>{editor.preview} ↗</Link> : null}

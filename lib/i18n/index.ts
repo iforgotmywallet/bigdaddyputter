@@ -26,5 +26,9 @@ export function localePath(locale: Locale, path = "") {
 }
 
 export function languageAlternates(path = "") {
-  return Object.fromEntries(locales.map((locale) => [Intl.getCanonicalLocales(locale)[0], localePath(locale, path)]));
+  return {
+    ...Object.fromEntries(locales.map((locale) => [Intl.getCanonicalLocales(locale)[0], localePath(locale, path)])),
+    // Only the bare home page picks a language for the visitor.
+    "x-default": path ? localePath("en", path) : "/",
+  };
 }

@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { languageNames, LOCALE_PREFERENCE_COOKIE } from "@/lib/locale-selection";
-import { locales, type Locale } from "@/lib/types";
+import { LOCALE_PREFERENCE_COOKIE } from "@/lib/locale-selection";
+import type { Locale } from "@/lib/types";
 import { AccountNavigation } from "@/components/layout/account-navigation";
+import { LanguageSelector } from "@/components/layout/language-selector";
 import { logoutAdminFromPublicAction } from "@/app/admin/actions";
 import { shouldStartWithSolidHeader } from "@/lib/navigation/header-state";
 
@@ -21,7 +22,6 @@ interface HeaderProps {
 
 export function Header({ locale, logoText, announcement, labels, utilityLabels, adminSessionLabels, customerAuthEnabled }: HeaderProps) {
   const pathname = usePathname();
-  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
   const [adminSessionActive, setAdminSessionActive] = useState(false);
@@ -57,25 +57,6 @@ export function Header({ locale, logoText, announcement, labels, utilityLabels, 
     ["/archive", labels.archive], ["/about", labels.about], ["/contact", labels.contact],
   ];
   const startsSolid = shouldStartWithSolidHeader(pathname, locale);
-  function languageLink(target: Locale, compact = false) {
-    const href = `/${target}${pathname.slice(locale.length + 1)}`;
-    const code = target === "zh-hant" ? "繁" : target === "zh-hans" ? "简" : target.toUpperCase();
-    return <Link key={target} href={href} prefetch={false} lang={target} hrefLang={target}
-      title={languageNames[target]} aria-current={locale === target ? "page" : undefined}
-      onNavigate={(event) => {
-        setOpen(false);
-        const { search, hash } = window.location;
-        if (search || hash) {
-          event.preventDefault();
-          const query = new URLSearchParams(search);
-          const next = query.get("next");
-          if (next?.startsWith(`/${locale}/`)) query.set("next", `/${target}${next.slice(locale.length + 1)}`);
-          router.push(href + (query.size ? "?" + query : "") + hash);
-        }
-      }}>
-      {compact ? code : languageNames[target]}
-    </Link>;
-  }
 
   return (
     <header className={`site-header ${startsSolid || solid || open ? "is-solid" : ""} ${adminSessionActive ? "has-admin-session" : ""}`}>
@@ -99,9 +80,7 @@ export function Header({ locale, logoText, announcement, labels, utilityLabels, 
         </nav>
         <div className="header-actions">
           {adminSessionActive ? <Link className="account-link admin-account-link" href="/admin"><span className="account-dot" aria-hidden="true" />{adminSessionLabels.openAdmin}</Link> : customerAuthEnabled ? <AccountNavigation locale={locale} profileLabel={labels.profile} signInLabel={labels.signIn} /> : <Link className="account-link" href={`/${locale}/account/login`}><span className="account-dot" aria-hidden="true" />{labels.signIn}</Link>}
-          <div className="locale-switcher" aria-label={utilityLabels.languageSelector}>
-            {locales.map((item, index) => <span key={item}>{index ? <span aria-hidden="true"> / </span> : null}{languageLink(item, true)}</span>)}
-          </div>
+          <LanguageSelector locale={locale} label={utilityLabels.languageSelector} closeLabel={labels.close} />
           <button className="menu-toggle" type="button" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((value) => !value)}>
             <span>{open ? labels.close : labels.menu}</span><span className="menu-mark" aria-hidden="true">{open ? "×" : "＋"}</span>
           </button>
@@ -113,9 +92,6 @@ export function Header({ locale, logoText, announcement, labels, utilityLabels, 
           <Link href={adminSessionActive ? "/admin" : `/${locale}/account`} onClick={() => setOpen(false)}><span>07</span>{adminSessionActive ? adminSessionLabels.openAdmin : labels.profile}</Link>
         </nav>
         <div className="mobile-menu-footer">
-          <div className="mobile-locale-switcher" aria-label={utilityLabels.languageSelector}>
-            {locales.map((item) => languageLink(item))}
-          </div>
           <Link className="button button-light" href={`/${locale}/contact`} onClick={() => setOpen(false)}>{labels.contact}</Link>
         </div>
       </div>
