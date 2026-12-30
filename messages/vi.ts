@@ -122,7 +122,7 @@ export const vi = {
     homeLabel: `Trang chủ ${BRAND_NAME}`, primaryNavigation: "Điều hướng chính", mobileNavigation: "Điều hướng trên thiết bị di động",
     languageSelector: "Chọn ngôn ngữ", catalogueLabel: "Danh mục / 2026", publishedPutters: "Món đã đăng",
     ownerSignature: "Nhà sưu tầm tư nhân · Hồng Kông", ownerImageAlt: "Không gian trưng bày bộ sưu tập tư nhân",
-    newArrivalsEyebrow: "Bổ sung trong 30 ngày qua", availableEyebrow: "Liên hệ để tìm hiểu thêm", archiveEyebrow: "Hồ sơ sưu tầm",
+    newArrival: "Mới về", availableEyebrow: "Liên hệ để tìm hiểu thêm", archiveEyebrow: "Hồ sơ sưu tầm",
     pagination: "Phân trang", legalEyebrow: "Pháp lý / 01", close: "Đóng", previousImage: "Ảnh trước", nextImage: "Ảnh sau",
     passwordHint: "Dùng ít nhất 10 ký tự.", genericError: "Không thể tiếp tục. Vui lòng thử lại.", privacy: "Quyền riêng tư",
   },

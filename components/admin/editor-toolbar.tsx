@@ -77,10 +77,10 @@ export function EditorToolbar({ title, state, backLabel, saved, record, tab, lan
           </button>;
         })}
       </div>
-      <p role="status" className={problem && !isTranslating ? "is-error" : undefined}>{message}</p>
+      <p role="status" className={isTranslating ? "is-busy" : problem ? "is-error" : undefined}>{message}</p>
       {isTranslating
         ? <button className="admin-secondary" type="button" onClick={onStop}>{labels.stop}</button>
-        : <button className="admin-secondary" type="button" onClick={onTranslate} disabled={!unfinished.length}>{unfinished.length || !hasText ? labels.translate : labels.translated}</button>}
+        : <button className="admin-secondary" type="button" onClick={onTranslate} disabled={!unfinished.length}><span className="is-long">{unfinished.length || !hasText ? labels.translate : labels.translated}</span><span className="is-short">{labels.translateShort}</span></button>}
     </div>
   </div>;
 }

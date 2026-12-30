@@ -122,7 +122,7 @@ export const id = {
     homeLabel: `Beranda ${BRAND_NAME}`, primaryNavigation: "Navigasi utama", mobileNavigation: "Navigasi seluler",
     languageSelector: "Pilih bahasa", catalogueLabel: "Katalog / 2026", publishedPutters: "Barang yang ditampilkan",
     ownerSignature: "Kolektor pribadi · Hong Kong", ownerImageAlt: "Ruang pamer koleksi pribadi",
-    newArrivalsEyebrow: "Tambahan dalam 30 hari terakhir", availableEyebrow: "Hubungi kolektor untuk informasi lebih lanjut", archiveEyebrow: "Riwayat koleksi",
+    newArrival: "Baru tiba", availableEyebrow: "Hubungi kolektor untuk informasi lebih lanjut", archiveEyebrow: "Riwayat koleksi",
     pagination: "Navigasi halaman", legalEyebrow: "Informasi hukum / 01", close: "Tutup", previousImage: "Foto sebelumnya", nextImage: "Foto berikutnya",
     passwordHint: "Gunakan setidaknya 10 karakter.", genericError: "Tidak dapat melanjutkan. Silakan coba lagi.", privacy: "Privasi",
   },

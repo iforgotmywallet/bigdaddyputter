@@ -19,7 +19,7 @@ const translations: Record<VisitorOnlyLocale, Record<string, PutterTranslation>>
 function listing(seed = catalogSeedItems[0]): Putter {
   const timestamp = seed.publishedAt.toISOString();
   return {
-    ...seed, publishedAt: timestamp, updatedAt: timestamp, images: [], tags: [],
+    ...seed, isNewArrival: false, publishedAt: timestamp, updatedAt: timestamp, images: [], tags: [],
     translations: structuredClone(seed.translations),
   };
 }

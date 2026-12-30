@@ -81,19 +81,16 @@ export function Header({ locale, logoText, announcement, labels, utilityLabels, 
         <div className="header-actions">
           {adminSessionActive ? <Link className="account-link admin-account-link" href="/admin"><span className="account-dot" aria-hidden="true" />{adminSessionLabels.openAdmin}</Link> : customerAuthEnabled ? <AccountNavigation locale={locale} profileLabel={labels.profile} signInLabel={labels.signIn} /> : <Link className="account-link" href={`/${locale}/account/login`}><span className="account-dot" aria-hidden="true" />{labels.signIn}</Link>}
           <LanguageSelector locale={locale} label={utilityLabels.languageSelector} closeLabel={labels.close} />
-          <button className="menu-toggle" type="button" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((value) => !value)}>
-            <span>{open ? labels.close : labels.menu}</span><span className="menu-mark" aria-hidden="true">{open ? "×" : "＋"}</span>
+          <button className="menu-toggle" type="button" aria-label={open ? labels.close : labels.menu} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((value) => !value)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={open ? "M5 5l14 14M19 5L5 19" : "M3 8h18M3 16h18"} /></svg>
           </button>
         </div>
       </div>
       <div id="mobile-menu" className={`mobile-menu ${open ? "is-open" : ""}`} aria-hidden={!open}>
         <nav aria-label={utilityLabels.mobileNavigation}>
-          {nav.map(([href, label], index) => <Link key={href} href={`/${locale}${href}`} onClick={() => setOpen(false)}><span>0{index + 1}</span>{label}</Link>)}
-          <Link href={adminSessionActive ? "/admin" : `/${locale}/account`} onClick={() => setOpen(false)}><span>07</span>{adminSessionActive ? adminSessionLabels.openAdmin : labels.profile}</Link>
+          {nav.map(([href, label]) => <Link key={href} className={pathname === `/${locale}${href}` ? "active" : ""} href={`/${locale}${href}`} onClick={() => setOpen(false)}>{label}</Link>)}
         </nav>
-        <div className="mobile-menu-footer">
-          <Link className="button button-light" href={`/${locale}/contact`} onClick={() => setOpen(false)}>{labels.contact}</Link>
-        </div>
+        <Link className="button button-outline" href={adminSessionActive ? "/admin" : `/${locale}/account`} onClick={() => setOpen(false)}>{adminSessionActive ? adminSessionLabels.openAdmin : labels.profile}</Link>
       </div>
     </header>
   );

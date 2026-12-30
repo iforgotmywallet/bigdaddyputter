@@ -51,7 +51,7 @@ export async function logoutAdminFromPublicAction(formData: FormData) {
   redirect(destination);
 }
 
-function toObject(formData: FormData) { return { ...Object.fromEntries(formData.entries()), isFeatured: formData.get("isFeatured") === "on", isPublished: formData.get("isPublished") === "on" }; }
+function toObject(formData: FormData) { return { ...Object.fromEntries(formData.entries()), isFeatured: formData.get("isFeatured") === "on", isNewArrival: formData.get("isNewArrival") === "on", isPublished: formData.get("isPublished") === "on" }; }
 function refreshCollectionItem(slug: string) {
   // The catalogue appears across the homepage, archive, availability, new-arrivals,
   // category, and detail routes. Invalidating the locale layout covers the whole
@@ -115,6 +115,7 @@ export async function savePutterAction(_previous: AdminActionState, formData: Fo
     priceCents: data.priceAmount === "" ? null : Math.round(Number(data.priceAmount) * 100),
     priceCurrency: data.priceCurrency.toUpperCase(),
     isFeatured: data.isFeatured,
+    isNewArrival: data.isNewArrival,
     isPublished: data.isPublished,
     updatedAt: new Date(),
   };

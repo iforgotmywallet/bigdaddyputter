@@ -53,6 +53,7 @@ interface PutterFormData {
   priceCents?: number | null;
   priceCurrency?: string | null;
   isFeatured?: boolean;
+  isNewArrival?: boolean;
   isPublished?: boolean;
   content?: ListingContent;
   images?: AdminImageInput[];
@@ -371,6 +372,7 @@ export function PutterForm({ data = {}, labels, locale, statusLabels, categories
         })}
       </div>
       <div className="admin-checks">
+        <label className="admin-check-card"><input type="checkbox" name="isNewArrival" defaultChecked={data.isNewArrival} /><span><strong>{labels.newArrival}</strong><small>{labels.newArrivalHelp}</small></span></label>
         <label className="admin-check-card"><input type="checkbox" name="isFeatured" defaultChecked={data.isFeatured} /><span><strong>{labels.featured}</strong><small>{labels.featuredHelp}</small></span></label>
         <label className="admin-check-card"><input type="checkbox" name="isPublished" defaultChecked={data.isPublished} /><span><strong>{labels.published}</strong><small>{labels.publishedHelp}</small></span></label>
       </div>

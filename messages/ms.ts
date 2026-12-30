@@ -128,7 +128,7 @@ export const ms = {
     homeLabel: `Laman utama ${BRAND_NAME}`, primaryNavigation: "Navigasi utama", mobileNavigation: "Navigasi mudah alih",
     languageSelector: "Pilih bahasa", catalogueLabel: "Katalog / 2026", publishedPutters: "Item dipaparkan",
     ownerSignature: "Pengumpul persendirian · Hong Kong", ownerImageAlt: "Pameran koleksi peribadi",
-    newArrivalsEyebrow: "30 hari terakhir", availableEyebrow: "Terbuka untuk pertanyaan", archiveEyebrow: "Rekod koleksi",
+    newArrival: "Ketibaan baharu", availableEyebrow: "Terbuka untuk pertanyaan", archiveEyebrow: "Rekod koleksi",
     pagination: "Navigasi halaman", legalEyebrow: "Undang-undang / 01", close: "Tutup",
     previousImage: "Foto sebelumnya", nextImage: "Foto seterusnya", passwordHint: "Gunakan sekurang-kurangnya 10 aksara.",
     genericError: "Tidak dapat diteruskan. Sila cuba lagi.", privacy: "Privasi",

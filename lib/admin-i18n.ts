@@ -80,6 +80,8 @@ export interface AdminPutterEditorMessages {
   priceAmountHelp: string;
   currency: string;
   currencyHelp: string;
+  newArrival: string;
+  newArrivalHelp: string;
   featured: string;
   featuredHelp: string;
   published: string;
@@ -102,6 +104,7 @@ export interface AdminPutterEditorMessages {
     tabs: string;
     original: string;
     translate: string;
+    translateShort: string;
     translated: string;
     stop: string;
     waiting: string;
@@ -227,6 +230,7 @@ const messages = {
       title: "Listing title", subtitle: "One-line specification summary", overview: "Overview", collectorNotes: "Collector notes", conditionNotes: "Condition notes", provenanceText: "Provenance shown to visitors", includedItems: "Included items", seoTitle: "Search title", seoDescription: "Search description",
       status: "Availability", headMaterial: "Head material", headStyle: "Head shape", finish: "Finish", neckType: "Neck / hosel", alignmentAid: "Alignment aid", lengthInches: "Length (inches)", loftDegrees: "Loft (degrees)", lieDegrees: "Lie (degrees)", headWeightGrams: "Head weight (grams)", shaft: "Shaft", grip: "Grip", headcover: "Headcover", paintFill: "Paint fill", coaStatus: "Certificate of authenticity", coaHelp: "State whether a COA is included and add its number, for example: Included — A-074011.", serialNumber: "Serial / registry number", conditionScore: "Condition score (0–10)", location: "Current location", provenanceSummary: "Internal source / provenance note",
       priceMode: "Price display", priceAmount: "Price amount", priceAmountHelp: "Enter the normal amount, for example 35000—not cents.", currency: "Currency code", currencyHelp: "Three-letter code such as USD, HKD, CAD, or GBP.",
+      newArrival: "New arrival", newArrivalHelp: "Shows a New arrival tag on the item and lists it on the New Arrivals page.",
       featured: "Feature in the catalogue", featuredHelp: "Raises this item in curated collection views after it is published.", published: "Publish to the website", publishedHelp: "Makes the record visible to visitors unless its availability is Private.", saving: "Saving…", save: "Save item",
       titleHelp: "Leave blank to use the maker and model.",
       importText: { label: "Import text from an existing listing", placeholder: "Choose a listing", import: "Import text", importing: "Importing…", help: "Fills in the text, specifications and translations. Photos, price, serial number and certificate are not copied.", done: "Imported text from “{name}”. Check the condition and provenance for this item.", undo: "Undo", failed: "The text could not be imported. Please try again." },
@@ -235,6 +239,7 @@ const messages = {
         tabs: "Language to view and edit",
         original: "Original",
         translate: "Translate to all languages",
+        translateShort: "Translate",
         translated: "All translated",
         stop: "Stop",
         waiting: "Translating…",
@@ -315,6 +320,7 @@ const messages = {
       title: "藏品標題", subtitle: "一行規格摘要", overview: "藏品介紹", collectorNotes: "收藏筆記", conditionNotes: "品相說明", provenanceText: "向訪客顯示的來源紀錄", includedItems: "隨附配件", seoTitle: "搜尋結果標題", seoDescription: "搜尋結果摘要",
       status: "供應狀態", headMaterial: "桿頭材質", headStyle: "桿頭造型", finish: "表面處理", neckType: "桿頸形式", alignmentAid: "瞄準標記", lengthInches: "桿長（吋）", loftDegrees: "傾角（度）", lieDegrees: "Lie 角（度）", headWeightGrams: "桿頭重量（克）", shaft: "桿身", grip: "握把", headcover: "桿頭套", paintFill: "填漆", coaStatus: "原廠認證書（COA）", coaHelp: "請註明是否隨附認證書及編號，例如：隨附 — A-074011。", serialNumber: "序號／登記編號", conditionScore: "品相評分（0–10）", location: "目前所在地", provenanceSummary: "內部來源／查核備註",
       priceMode: "價格顯示方式", priceAmount: "價格金額", priceAmountHelp: "直接輸入正常金額，例如 35000；毋須換算成分。", currency: "貨幣代碼", currencyHelp: "使用三位英文字母，例如 USD、HKD、CAD 或 GBP。",
+      newArrival: "新上架", newArrivalHelp: "在藏品上顯示「新上架」標籤，並列入「最新收藏」頁面。",
       featured: "列為精選藏品", featuredHelp: "公開後會在精選與收藏目錄排序中優先顯示。", published: "發布至網站", publishedHelp: "發布後訪客可看到此記錄；供應狀態若為「未公開」則仍不顯示。", saving: "儲存中…", save: "儲存藏品",
       titleHelp: "留空時會使用品牌及型號。",
       importText: { label: "從現有藏品匯入文字", placeholder: "選擇藏品", import: "匯入文字", importing: "匯入中…", help: "會填入文案、規格及翻譯；不會複製照片、價格、序號及證書資料。", done: "已匯入「{name}」的文字。請核對這件藏品的品相及來源。", undo: "復原", failed: "無法匯入文字，請再試一次。" },
@@ -323,6 +329,7 @@ const messages = {
         tabs: "選擇要查看及編輯的語言",
         original: "原文",
         translate: "翻譯成所有語言",
+        translateShort: "翻譯",
         translated: "已全部翻譯",
         stop: "停止",
         waiting: "翻譯中…",
@@ -403,6 +410,7 @@ const messages = {
       title: "藏品标题", subtitle: "一行规格摘要", overview: "藏品介绍", collectorNotes: "收藏笔记", conditionNotes: "品相说明", provenanceText: "向访客显示的来源记录", includedItems: "随附配件", seoTitle: "搜索结果标题", seoDescription: "搜索结果摘要",
       status: "供应状态", headMaterial: "杆头材质", headStyle: "杆头造型", finish: "表面处理", neckType: "杆颈形式", alignmentAid: "瞄准标记", lengthInches: "杆长（英寸）", loftDegrees: "倾角（度）", lieDegrees: "Lie 角（度）", headWeightGrams: "杆头重量（克）", shaft: "杆身", grip: "握把", headcover: "杆头套", paintFill: "填漆", coaStatus: "原厂认证书（COA）", coaHelp: "请注明是否随附认证书及编号，例如：随附 — A-074011。", serialNumber: "序号／登记编号", conditionScore: "品相评分（0–10）", location: "目前所在地", provenanceSummary: "内部来源／核对备注",
       priceMode: "价格显示方式", priceAmount: "价格金额", priceAmountHelp: "直接输入正常金额，例如 35000；无需换算成分。", currency: "货币代码", currencyHelp: "使用三位英文字母，例如 USD、HKD、CAD 或 GBP。",
+      newArrival: "新上架", newArrivalHelp: "在藏品上显示“新上架”标签，并列入“最新收藏”页面。",
       featured: "列为精选藏品", featuredHelp: "公开后会在精选与收藏目录排序中优先显示。", published: "发布到网站", publishedHelp: "发布后访客可以看到这条记录；供应状态若为“未公开”则仍不显示。", saving: "保存中…", save: "保存藏品",
       titleHelp: "留空时会使用品牌和型号。",
       importText: { label: "从现有藏品导入文字", placeholder: "选择藏品", import: "导入文字", importing: "导入中…", help: "会填入文案、规格和翻译；不会复制照片、价格、序列号和证书资料。", done: "已导入“{name}”的文字。请核对这件藏品的品相和来源。", undo: "撤销", failed: "无法导入文字，请重试。" },
@@ -411,6 +419,7 @@ const messages = {
         tabs: "选择要查看和编辑的语言",
         original: "原文",
         translate: "翻译成所有语言",
+        translateShort: "翻译",
         translated: "已全部翻译",
         stop: "停止",
         waiting: "翻译中…",

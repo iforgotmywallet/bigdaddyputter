@@ -17,7 +17,7 @@ export default async function NewPutterPage({ searchParams }: { searchParams: Pr
   const labels = messages.putterEditor;
   // A copy only fills in the form. Nothing is stored until the owner saves it.
   const copy = source ? {
-    ...source, id: undefined, status: "private", isPublished: false, isFeatured: false, slug: undefined,
+    ...source, id: undefined, status: "private", isPublished: false, isFeatured: false, isNewArrival: false, slug: undefined,
   } : undefined;
 
   return <PutterForm

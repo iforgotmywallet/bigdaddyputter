@@ -102,6 +102,7 @@ export interface Putter {
   location?: string;
   provenanceSummary?: string;
   isFeatured: boolean;
+  isNewArrival: boolean;
   isPublished: boolean;
   displayOrder: number;
   publishedAt?: string;

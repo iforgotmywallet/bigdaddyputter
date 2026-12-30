@@ -1,0 +1,1 @@
+ALTER TABLE "putters" ADD COLUMN "is_new_arrival" boolean DEFAULT false NOT NULL;

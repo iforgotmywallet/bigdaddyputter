@@ -54,6 +54,19 @@ test("a missing listing offers a localized way back to the collection", async ({
   await expect(page.locator("main a")).toHaveAttribute("href", "/vi/collection");
 });
 
+for (const [locale, label] of [["zh-hant", "新上架"], ["zh-hans", "新上架"], ["en", "New arrival"], ["vi", "Mới về"], ["th", "มาใหม่"], ["ms", "Ketibaan baharu"], ["id", "Baru tiba"]]) {
+  test(`new arrivals carry a translated tag in ${locale}`, async ({ page }) => {
+    await page.goto(`/${locale}/new-arrivals`);
+    const tags = page.locator(".product-card .new-arrival-tag");
+    await expect(tags).toHaveCount(await page.locator(".product-card").count());
+    await expect(tags.first()).toHaveText(label);
+    await page.goto(`/${locale}/collection/atelier-01-gss-blade`);
+    await expect(page.locator(".product-summary .new-arrival-tag")).toHaveText(label);
+    await page.goto(`/${locale}/collection/foundry-heritage-copper`);
+    await expect(page.locator(".product-summary .new-arrival-tag")).toHaveCount(0);
+  });
+}
+
 test("language selector preserves product path", async ({ page }) => { await page.goto("/zh-hant/collection/atelier-01-gss-blade"); await page.locator(".language-selector summary").click(); await page.getByRole("link", { name: "English", exact: true }).click(); await expect(page).toHaveURL(/\/en\/collection\/atelier-01-gss-blade/); });
 test("collection filters update the URL", async ({ page }) => { await page.goto("/en/collection"); await page.locator('select[name="status"]').selectOption("available"); await page.getByRole("button", { name: "Apply" }).click(); await expect(page).toHaveURL(/status=available/); });
 test("published putter loads and private putter does not", async ({ page }) => { await page.goto("/en/collection/atelier-01-gss-blade"); await expect(page.getByRole("heading", { level: 1 })).toContainText("Atelier"); const response = await page.goto("/en/collection/private-development-object"); expect(response?.status()).toBe(404); });

@@ -268,7 +268,7 @@ export const th = {
     publishedPutters: "รายการที่เผยแพร่",
     ownerSignature: "นักสะสม · ฮ่องกง",
     ownerImageAlt: "การจัดแสดงของสะสมส่วนตัว",
-    newArrivalsEyebrow: "เพิ่มในช่วง 30 วันที่ผ่านมา",
+    newArrival: "มาใหม่",
     availableEyebrow: "เปิดรับการสอบถาม",
     archiveEyebrow: "บันทึกคอลเลกชัน",
     pagination: "เลือกหน้า",

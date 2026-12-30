@@ -102,6 +102,7 @@ export const samplePutters: Putter[] = seeds.map((seed, index) => {
     location: "Hong Kong",
     provenanceSummary: "Development seed record — verify before production use.",
     isFeatured: seed.featured ?? false,
+    isNewArrival: seed.daysAgo <= 2,
     isPublished: true,
     displayOrder: index,
     publishedAt,

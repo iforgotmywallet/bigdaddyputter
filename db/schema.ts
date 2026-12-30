@@ -55,6 +55,7 @@ export const putters = pgTable("putters", {
   location: varchar("location", { length: 120 }),
   provenanceSummary: text("provenance_summary"),
   isFeatured: boolean("is_featured").notNull().default(false),
+  isNewArrival: boolean("is_new_arrival").notNull().default(false),
   isPublished: boolean("is_published").notNull().default(false),
   displayOrder: integer("display_order").notNull().default(0),
   publishedAt: timestamp("published_at", { withTimezone: true }),

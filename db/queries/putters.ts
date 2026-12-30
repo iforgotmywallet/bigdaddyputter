@@ -80,7 +80,7 @@ async function hydratePublished(): Promise<Putter[]> {
       shaft: row.shaft ?? undefined, grip: row.grip ?? undefined, headcover: row.headcover ?? undefined, paintFill: row.paintFill ?? undefined,
       coaStatus: row.coaStatus ?? undefined, serialNumber: row.serialNumber ?? undefined, conditionScore: row.conditionScore ?? undefined,
       priceMode: normalizePriceMode(row.priceMode), priceCents: row.priceCents ?? undefined, priceCurrency: row.priceCurrency ?? undefined,
-      location: row.location ?? undefined, provenanceSummary: row.provenanceSummary ?? undefined, isFeatured: row.isFeatured,
+      location: row.location ?? undefined, provenanceSummary: row.provenanceSummary ?? undefined, isFeatured: row.isFeatured, isNewArrival: row.isNewArrival,
       isPublished: row.isPublished, displayOrder: row.displayOrder, publishedAt: row.publishedAt?.toISOString(), updatedAt: row.updatedAt.toISOString(),
       translations: {
         "zh-hant": translationFor("zh-hant"), "zh-hans": translationFor("zh-hans"), en: translationFor("en"),

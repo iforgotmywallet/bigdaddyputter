@@ -161,6 +161,7 @@ export const putterAdminSchema = z.object({
   priceCurrency: z.string().trim().regex(/^[a-z]{3}$/i).catch("HKD"),
   imagesJson: adminImagesSchema.optional(),
   isFeatured: z.boolean().default(false),
+  isNewArrival: z.boolean().default(false),
   isPublished: z.boolean().default(false),
 }).superRefine((data, context) => {
   if (data.priceMode === "amount" && data.priceAmount === "") {

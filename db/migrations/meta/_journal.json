@@ -50,6 +50,13 @@
       "when": 1798660028047,
       "tag": "0006_listing_languages",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798673109032,
+      "tag": "0007_new_arrival",
+      "breakpoints": true
     }
   ]
 }
