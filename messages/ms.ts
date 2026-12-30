@@ -3,9 +3,9 @@ import { BRAND_NAME } from "@/lib/constants";
 export const ms = {
   localeName: "Bahasa Melayu",
   site: {
-    announcement: "Koleksi putter peribadi di Hong Kong",
-    heroTitle: "Putter pilihan yang sukar ditemui",
-    heroSubtitle: "Koleksi peribadi yang menghimpunkan putter khas untuk pemain profesional, edisi terhad dan model bersejarah.",
+    announcement: "Hong Kong · Pengumpul dialu-alukan",
+    heroTitle: "Putter istimewa, dikumpul di Hong Kong",
+    heroSubtitle: "Putter khas untuk pemain profesional, edisi terhad dan model bersejarah, dikumpul satu demi satu oleh seorang pengumpul di Hong Kong.",
     location: "Hong Kong",
     categories: {
       putters: { name: "Putter", description: "Putter khas untuk pemain profesional, edisi terhad dan model dengan kisah tersendiri." },
@@ -15,7 +15,7 @@ export const ms = {
     },
   },
   nav: {
-    collection: "Koleksi", newArrivals: "Terbaharu", available: "Untuk dijual", archive: "Arkib",
+    collection: "Koleksi", newArrivals: "Terbaharu", available: "Untuk dijual", showcase: "Simpanan peribadi",
     about: "Tentang kami", contact: "Hubungi kami", menu: "Menu", close: "Tutup", profile: "Profil", signIn: "Log masuk",
   },
   common: {
@@ -29,7 +29,7 @@ export const ms = {
     display_only: "Koleksi peribadi · Bukan untuk dijual", private: "Peribadi",
   },
   home: {
-    eyebrow: "Koleksi peribadi",
+    eyebrow: "Koleksi peribadi seorang pengumpul di Hong Kong",
     featured: "Pilihan pengumpul",
     featuredIntro: "Pilihan ini berubah dari semasa ke semasa untuk menonjolkan keistimewaan bentuk, kemasan dan hasil kerja tangan.",
     principlesEyebrow: "Cara kami mengumpul",
@@ -39,18 +39,16 @@ export const ms = {
       { title: "Butiran lengkap", text: "Kami mencatat ukuran, keadaan, asal usul dan kelengkapan yang disertakan bagi setiap item." },
       { title: "Foto item sebenar", text: "Setiap foto memaparkan item sebenar dalam koleksi ini, melainkan dinyatakan sebaliknya." },
     ],
-    latest: "Tambahan terbaharu",
-    ownerEyebrow: "Catatan pengumpul",
+    ownerEyebrow: "Catatan pengumpul di Hong Kong",
     ownerTitle: "Sedikit demi sedikit, terbentuklah koleksi ini.",
     ownerText: "Pada mulanya, saya tertarik dengan cara perubahan kecil semasa pembuatan putter mempengaruhi rasa pukulan, imbangan dan ciri uniknya. Kini saya turut mengumpul sarung kepala kayu golf, beg golf dan aksesori yang mempunyai kisah atau reka bentuk tersendiri. Bagi saya, asal usul dan catatan yang jujur tentang keadaan setiap item sama pentingnya dengan betapa sukarnya item itu ditemui. Saya mengalu-alukan pertanyaan anda.",
-    archive: "Daripada arkib",
-    archiveText: "Item yang sudah dijual dan yang disimpan untuk koleksi peribadi kekal dalam arkib ini sebagai rekod perkembangan koleksi.",
     contactEyebrow: "Pertanyaan peribadi",
     contactTitle: "Ada yang menarik minat anda?",
     contactText: "Kongsikan pautan item tersebut dan cara terbaik untuk menghubungi anda. Pengumpul sendiri akan membalas mesej anda.",
   },
+  showcase: { eyebrow: "Daripada seorang pengumpul di Hong Kong", title: "Simpanan peribadi", intro: "Inilah item yang saya simpan untuk diri sendiri. Lihat dan nikmatilah, tetapi item ini bukan untuk dijual.", empty: "Ruang ini sedang disusun. Sementara itu, lihatlah item lain dalam koleksi." },
   collection: {
-    eyebrow: "Katalog", title: "Koleksi", intro: "Pilih kategori dan lihat foto setiap item untuk mencari yang menarik minat anda.",
+    eyebrow: "Koleksi dari Hong Kong", title: "Koleksi", intro: "Pilih kategori dan lihat foto setiap item untuk mencari yang menarik minat anda.",
     categoriesTitle: "Terokai mengikut kategori", categoriesIntro: "Koleksi ini terbahagi kepada empat kategori utama. Kategori baharu boleh ditambah apabila koleksi berkembang.",
     categoryCount: "item", allItems: "Semua item", browseCategory: "Lihat kategori", filters: "Tapis", searchByName: "Cari mengikut nama",
     availability: "Status", brand: "Jenama", material: "Bahan", headStyle: "Bentuk kepala", year: "Tahun", category: "Kategori",
@@ -97,7 +95,7 @@ export const ms = {
     error: "Sila semak ruangan yang ditandakan dan cuba lagi.", invalidField: "Sila semak ruangan ini.", honeypot: "Syarikat",
   },
   about: {
-    eyebrow: "Tentang koleksi", title: "Catatan peribadi tentang bentuk, ketelitian buatan dan asal usul.",
+    eyebrow: "Tentang koleksi", title: "Catatan seorang pengumpul di Hong Kong tentang bentuk, ketelitian buatan dan asal usul.",
     body: "Koleksi peribadi di Hong Kong ini lahir daripada minat yang dipupuk bertahun-tahun. Setiap putter, sarung kepala kayu golf, beg golf dan aksesori di sini ada keistimewaannya, sama ada pada kehalusan buatannya, sejarah pemilikannya, peristiwa di sebalik pengeluarannya atau betapa sukarnya ia ditemui.",
     principle: "Setiap item dipilih atas sebab tertentu. Perincian sekecil mana pun tentang keadaannya wajar dicatat.",
   },
@@ -127,8 +125,8 @@ export const ms = {
   ui: {
     homeLabel: `Laman utama ${BRAND_NAME}`, primaryNavigation: "Navigasi utama", mobileNavigation: "Navigasi mudah alih",
     languageSelector: "Pilih bahasa", catalogueLabel: "Katalog / 2026", publishedPutters: "Item dipaparkan",
-    ownerSignature: "Pengumpul persendirian · Hong Kong", ownerImageAlt: "Pameran koleksi peribadi",
-    newArrival: "Ketibaan baharu", availableEyebrow: "Terbuka untuk pertanyaan", archiveEyebrow: "Rekod koleksi",
+    ownerSignature: "Pengumpul persendirian · Hong Kong", ownerImageAlt: "Feri Star Ferry merentasi Pelabuhan Victoria pada waktu senja",
+    newArrival: "Ketibaan baharu", availableEyebrow: "Terbuka untuk pertanyaan", newArrivalsEmpty: "Tiada ketibaan baharu buat masa ini. Lihatlah seluruh koleksi.",
     pagination: "Navigasi halaman", legalEyebrow: "Undang-undang / 01", close: "Tutup",
     previousImage: "Foto sebelumnya", nextImage: "Foto seterusnya", passwordHint: "Gunakan sekurang-kurangnya 10 aksara.",
     genericError: "Tidak dapat diteruskan. Sila cuba lagi.", privacy: "Privasi",
@@ -141,6 +139,6 @@ export const ms = {
     continueSignup: "Log keluar dan teruskan ke pendaftaran",
   },
   footer: {
-    note: "Koleksi golf peribadi di Hong Kong.", rights: "Hak cipta semua foto koleksi dan teks katalog terpelihara.", admin: "Akses pemilik",
+    note: "Koleksi golf peribadi seorang pengumpul di Hong Kong.", rights: "Hak cipta semua foto koleksi dan teks katalog terpelihara.", admin: "Akses pemilik",
   },
 } as const;

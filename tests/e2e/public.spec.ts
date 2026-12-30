@@ -67,6 +67,23 @@ for (const [locale, label] of [["zh-hant", "新上架"], ["zh-hans", "新上架"
   });
 }
 
+test("pieces that are not for sale appear only in the showcase", async ({ page }) => {
+  await page.goto("/en/collection");
+  await expect(page.locator('select[name="status"] option')).toHaveText(["All", "Available", "Reserved", "Sold"]);
+  const kept = 'a[href="/en/collection/studio-long-neck-prototype"]';
+  await expect(page.locator(".product-card")).toHaveCount(6);
+  await expect(page.locator(kept)).toHaveCount(0);
+  await page.goto("/en/collection?status=display_only");
+  await expect(page.locator(kept)).toHaveCount(0);
+  await page.goto("/en/collection/category/putters");
+  await expect(page.locator(kept)).toHaveCount(0);
+  await page.goto("/en/archive");
+  await expect(page).toHaveURL(/\/en\/showcase$/);
+  await expect(page.locator(".showcase-piece")).toHaveCount(2);
+  await page.locator(".showcase-copy h2 a").first().click();
+  await expect(page.locator(".breadcrumbs a")).toHaveAttribute("href", "/en/showcase");
+});
+
 test("language selector preserves product path", async ({ page }) => { await page.goto("/zh-hant/collection/atelier-01-gss-blade"); await page.locator(".language-selector summary").click(); await page.getByRole("link", { name: "English", exact: true }).click(); await expect(page).toHaveURL(/\/en\/collection\/atelier-01-gss-blade/); });
 test("collection filters update the URL", async ({ page }) => { await page.goto("/en/collection"); await page.locator('select[name="status"]').selectOption("available"); await page.getByRole("button", { name: "Apply" }).click(); await expect(page).toHaveURL(/status=available/); });
 test("published putter loads and private putter does not", async ({ page }) => { await page.goto("/en/collection/atelier-01-gss-blade"); await expect(page.getByRole("heading", { level: 1 })).toContainText("Atelier"); const response = await page.goto("/en/collection/private-development-object"); expect(response?.status()).toBe(404); });

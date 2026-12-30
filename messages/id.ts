@@ -3,9 +3,9 @@ import { BRAND_NAME } from "@/lib/constants";
 export const id = {
   localeName: "Bahasa Indonesia",
   site: {
-    announcement: "Koleksi putter pribadi di Hong Kong",
-    heroTitle: "Putter langka pilihan kolektor",
-    heroSubtitle: "Koleksi putter pilihan, dari racikan khusus pemain profesional hingga edisi terbatas dan model yang mengukir sejarah golf.",
+    announcement: "Hong Kong · Selamat datang, para kolektor",
+    heroTitle: "Putter langka, dikoleksi di Hong Kong",
+    heroSubtitle: "Putter khusus pemain Tour, edisi terbatas, dan model bersejarah, dikumpulkan satu demi satu oleh seorang kolektor di Hong Kong.",
     location: "Hong Kong",
     categories: {
       putters: { name: "Putter", description: "Putter khusus pemain Tour, edisi terbatas, dan model istimewa yang layak diabadikan." },
@@ -15,7 +15,7 @@ export const id = {
     },
   },
   nav: {
-    collection: "Koleksi", newArrivals: "Terbaru", available: "Tersedia", archive: "Arsip",
+    collection: "Koleksi", newArrivals: "Terbaru", available: "Tersedia", showcase: "Simpanan pribadi",
     about: "Tentang", contact: "Kontak", menu: "Menu", close: "Tutup", profile: "Profil", signIn: "Masuk",
   },
   common: {
@@ -27,7 +27,7 @@ export const id = {
     available: "Tersedia", reserved: "Sudah dipesan", sold: "Terjual", display_only: "Koleksi pribadi · Tidak dijual", private: "Belum dipublikasikan",
   },
   home: {
-    eyebrow: "Koleksi pribadi",
+    eyebrow: "Koleksi pribadi seorang kolektor di Hong Kong",
     featured: "Pilihan kolektor",
     featuredIntro: "Pilihan ini berganti secara berkala untuk menampilkan keunikan bentuk, lapisan akhir, dan detail pengerjaan.",
     principlesEyebrow: "Cara kami mengoleksi",
@@ -37,18 +37,16 @@ export const id = {
       { title: "Didokumentasikan dengan teliti", text: "Kami mencatat ukuran, kondisi, asal-usul, dan kelengkapan setiap benda satu per satu." },
       { title: "Foto barang asli", text: "Kecuali disebutkan lain, foto pada setiap halaman menampilkan barang yang benar-benar ada dalam koleksi ini." },
     ],
-    latest: "Tambahan terbaru",
-    ownerEyebrow: "Dari kolektor",
+    ownerEyebrow: "Catatan kolektor di Hong Kong",
     ownerTitle: "Dikumpulkan perlahan, satu demi satu.",
     ownerText: "Awalnya saya penasaran bagaimana keputusan kecil saat membuat putter bisa mengubah rasa pukulan, keseimbangan, dan karakter stik. Seiring waktu, koleksi ini berkembang hingga mencakup penutup kepala stik, tas golf, dan aksesori. Masing-masing punya kisah atau ciri khas tersendiri. Bagi saya, asal-usul yang jelas dan catatan kondisi yang jujur sama pentingnya dengan kelangkaan. Saya selalu senang bertukar cerita dengan sesama peminat golf.",
-    archive: "Dari arsip",
-    archiveText: "Telusuri perjalanan koleksi ini lewat barang yang sudah terjual dan benda yang hanya dipamerkan.",
     contactEyebrow: "Hubungi secara pribadi",
     contactTitle: "Ada yang menarik perhatian Anda?",
     contactText: "Kirimkan tautan ke barang yang Anda minati dan beri tahu kami cara terbaik untuk menghubungi Anda. Kolektor akan membalas langsung.",
   },
+  showcase: { eyebrow: "Dari seorang kolektor di Hong Kong", title: "Simpanan pribadi", intro: "Inilah benda-benda yang saya simpan sendiri. Silakan dinikmati, tetapi tidak dijual.", empty: "Bagian ini sedang ditata. Sementara itu, silakan lihat barang lain dalam koleksi." },
   collection: {
-    eyebrow: "Katalog", title: "Koleksi",
+    eyebrow: "Koleksi dari Hong Kong", title: "Koleksi",
     intro: "Pilih kategori untuk menjelajahi koleksi lewat foto setiap barang.",
     categoriesTitle: "Jelajahi berdasarkan kategori",
     categoriesIntro: "Koleksi ini terbagi dalam empat kategori utama. Kategori baru dapat ditambahkan seiring bertambahnya koleksi.",
@@ -91,7 +89,7 @@ export const id = {
   },
   about: {
     eyebrow: "Tentang koleksi",
-    title: "Catatan pribadi tentang bentuk, keterampilan, dan asal-usul.",
+    title: "Catatan seorang kolektor di Hong Kong tentang bentuk, keterampilan, dan asal-usul.",
     body: "Koleksi pribadi di Hong Kong ini tumbuh dari rasa ingin tahu yang terus terpelihara selama bertahun-tahun. Di sini, putter, penutup kepala stik, tas golf, dan aksesori menyimpan cerita yang layak ditelusuri, mulai dari cara pembuatannya dan kelangkaannya hingga latar belakang peluncuran dan riwayat pemiliknya.",
     principle: "Setiap barang dipilih dengan alasan tersendiri. Saat mencatat kondisinya, kami memperhatikan detail sekecil apa pun.",
   },
@@ -121,8 +119,8 @@ export const id = {
   ui: {
     homeLabel: `Beranda ${BRAND_NAME}`, primaryNavigation: "Navigasi utama", mobileNavigation: "Navigasi seluler",
     languageSelector: "Pilih bahasa", catalogueLabel: "Katalog / 2026", publishedPutters: "Barang yang ditampilkan",
-    ownerSignature: "Kolektor pribadi · Hong Kong", ownerImageAlt: "Ruang pamer koleksi pribadi",
-    newArrival: "Baru tiba", availableEyebrow: "Hubungi kolektor untuk informasi lebih lanjut", archiveEyebrow: "Riwayat koleksi",
+    ownerSignature: "Kolektor pribadi · Hong Kong", ownerImageAlt: "Kapal Star Ferry menyeberangi Pelabuhan Victoria saat senja",
+    newArrival: "Baru tiba", availableEyebrow: "Hubungi kolektor untuk informasi lebih lanjut", newArrivalsEmpty: "Belum ada barang baru saat ini. Silakan lihat seluruh koleksi.",
     pagination: "Navigasi halaman", legalEyebrow: "Informasi hukum / 01", close: "Tutup", previousImage: "Foto sebelumnya", nextImage: "Foto berikutnya",
     passwordHint: "Gunakan setidaknya 10 karakter.", genericError: "Tidak dapat melanjutkan. Silakan coba lagi.", privacy: "Privasi",
   },
@@ -132,5 +130,5 @@ export const id = {
     blockedIntro: "Anda tidak bisa masuk atau membuat akun pelanggan selama sesi admin masih aktif.",
     backToAdmin: "Kembali ke panel admin", continueLogin: "Keluar dari akun admin dan lanjutkan masuk", continueSignup: "Keluar dari akun admin dan lanjutkan pendaftaran",
   },
-  footer: { note: "Koleksi golf pribadi di Hong Kong.", rights: "Hak cipta seluruh foto koleksi dan teks katalog dilindungi.", admin: "Akses pemilik" },
+  footer: { note: "Koleksi golf pribadi seorang kolektor di Hong Kong.", rights: "Hak cipta seluruh foto koleksi dan teks katalog dilindungi.", admin: "Akses pemilik" },
 } as const;

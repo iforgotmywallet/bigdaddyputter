@@ -3,9 +3,9 @@ import { BRAND_NAME } from "@/lib/constants";
 export const vi = {
   localeName: "Tiếng Việt",
   site: {
-    announcement: "Bộ sưu tập gậy putter tư nhân tại Hồng Kông",
-    heroTitle: "Tuyển tập putter quý hiếm",
-    heroSubtitle: "Bộ sưu tập những cây putter phiên bản Tour, phiên bản giới hạn và những mẫu gậy ghi dấu lịch sử.",
+    announcement: "Hồng Kông · Chào mừng các nhà sưu tầm",
+    heroTitle: "Putter quý hiếm, sưu tầm tại Hồng Kông",
+    heroSubtitle: "Những cây putter phiên bản Tour, phiên bản giới hạn và mẫu gậy ghi dấu lịch sử, được một nhà sưu tầm Hồng Kông góp nhặt từng món.",
     location: "Hồng Kông",
     categories: {
       putters: { name: "Gậy putter", description: "Gậy phiên bản Tour, các mẫu giới hạn và những cây putter mang dấu ấn riêng." },
@@ -15,7 +15,7 @@ export const vi = {
     },
   },
   nav: {
-    collection: "Bộ sưu tập", newArrivals: "Mới về", available: "Đang bán", archive: "Lưu trữ",
+    collection: "Bộ sưu tập", newArrivals: "Mới về", available: "Đang bán", showcase: "Góc riêng",
     about: "Giới thiệu", contact: "Liên hệ", menu: "Trình đơn", close: "Đóng", profile: "Hồ sơ", signIn: "Đăng nhập",
   },
   common: {
@@ -27,7 +27,7 @@ export const vi = {
     available: "Đang bán", reserved: "Đã có người đặt", sold: "Đã bán", display_only: "Sưu tầm riêng · Không bán", private: "Chưa công khai",
   },
   home: {
-    eyebrow: "Bộ sưu tập tư nhân",
+    eyebrow: "Bộ sưu tập riêng của một nhà sưu tầm Hồng Kông",
     featured: "Tuyển chọn nổi bật",
     featuredIntro: "Mỗi đợt tuyển chọn giới thiệu những nét riêng trong kiểu dáng, lớp hoàn thiện và từng chi tiết chế tác.",
     principlesEyebrow: "Cách chúng tôi sưu tầm",
@@ -37,18 +37,16 @@ export const vi = {
       { title: "Ghi chép tỉ mỉ", text: "Mỗi món đều có hồ sơ riêng về thông số, tình trạng, nguồn gốc và các vật phẩm đi kèm." },
       { title: "Ảnh chụp thực tế", text: "Trừ khi có ghi chú khác, ảnh trong mỗi bài giới thiệu được chụp từ chính món đồ trong bộ sưu tập." },
     ],
-    latest: "Mới bổ sung",
-    ownerEyebrow: "Lời nhà sưu tầm",
+    ownerEyebrow: "Lời nhà sưu tầm Hồng Kông",
     ownerTitle: "Góp nhặt từng món có ý nghĩa qua năm tháng.",
     ownerText: "Tôi bắt đầu sưu tầm vì tò mò về cách một thay đổi nhỏ trong khâu chế tác có thể làm nên sự khác biệt về cảm giác đánh, độ cân bằng và nét riêng của một cây gậy. Giờ đây, bên cạnh những cây putter còn có bọc đầu gậy, túi gậy golf và phụ kiện, mỗi món mang một câu chuyện riêng. Với tôi, nguồn gốc rõ ràng và những ghi chép trung thực về tình trạng của từng món cũng quan trọng như độ hiếm. Tôi luôn sẵn lòng trao đổi cùng những người có chung niềm đam mê.",
-    archive: "Từ kho lưu trữ",
-    archiveText: "Bạn vẫn có thể xem lại những món đã bán và những món chỉ dành để trưng bày, qua đó tìm hiểu thêm về hành trình của bộ sưu tập.",
     contactEyebrow: "Trao đổi riêng",
     contactTitle: "Bạn quan tâm đến món nào?",
     contactText: "Hãy gửi đường dẫn đến món bạn quan tâm và cho biết bạn muốn được liên hệ qua kênh nào. Nhà sưu tầm sẽ trực tiếp trả lời bạn.",
   },
+  showcase: { eyebrow: "Từ một nhà sưu tầm Hồng Kông", title: "Góc sưu tầm riêng", intro: "Đây là những món tôi giữ lại cho riêng mình, để cùng thưởng lãm chứ không bán.", empty: "Góc trưng bày đang được sắp xếp. Mời bạn xem các món khác trong bộ sưu tập." },
   collection: {
-    eyebrow: "Danh mục", title: "Bộ sưu tập",
+    eyebrow: "Bộ sưu tập tại Hồng Kông", title: "Bộ sưu tập",
     intro: "Chọn một danh mục để xem nhanh từng món qua hình ảnh.",
     categoriesTitle: "Khám phá theo danh mục",
     categoriesIntro: "Bộ sưu tập gồm bốn nhóm chính và có thể được bổ sung thêm danh mục theo thời gian.",
@@ -91,7 +89,7 @@ export const vi = {
   },
   about: {
     eyebrow: "Bộ sưu tập",
-    title: "Góc nhìn của nhà sưu tầm về kiểu dáng, kỹ thuật chế tác và nguồn gốc.",
+    title: "Góc nhìn của một nhà sưu tầm Hồng Kông về kiểu dáng, kỹ thuật chế tác và nguồn gốc.",
     body: "Bộ sưu tập tư nhân tại Hồng Kông này hình thành từ niềm say mê tìm hiểu suốt nhiều năm. Từ gậy putter đến bọc đầu gậy, túi gậy golf và phụ kiện, mỗi món đều đáng để tìm hiểu kỹ hơn, dù vì tay nghề chế tác, độ hiếm, bối cảnh ra đời hay câu chuyện về những người từng sở hữu.",
     principle: "Mỗi món được chọn đều có lý do riêng. Khi ghi nhận tình trạng, chúng tôi lưu ý cả những chi tiết nhỏ nhất.",
   },
@@ -121,8 +119,8 @@ export const vi = {
   ui: {
     homeLabel: `Trang chủ ${BRAND_NAME}`, primaryNavigation: "Điều hướng chính", mobileNavigation: "Điều hướng trên thiết bị di động",
     languageSelector: "Chọn ngôn ngữ", catalogueLabel: "Danh mục / 2026", publishedPutters: "Món đã đăng",
-    ownerSignature: "Nhà sưu tầm tư nhân · Hồng Kông", ownerImageAlt: "Không gian trưng bày bộ sưu tập tư nhân",
-    newArrival: "Mới về", availableEyebrow: "Liên hệ để tìm hiểu thêm", archiveEyebrow: "Hồ sơ sưu tầm",
+    ownerSignature: "Nhà sưu tầm tư nhân · Hồng Kông", ownerImageAlt: "Phà Star Ferry băng qua cảng Victoria lúc hoàng hôn",
+    newArrival: "Mới về", availableEyebrow: "Liên hệ để tìm hiểu thêm", newArrivalsEmpty: "Hiện chưa có món mới. Mời bạn xem toàn bộ bộ sưu tập.",
     pagination: "Phân trang", legalEyebrow: "Pháp lý / 01", close: "Đóng", previousImage: "Ảnh trước", nextImage: "Ảnh sau",
     passwordHint: "Dùng ít nhất 10 ký tự.", genericError: "Không thể tiếp tục. Vui lòng thử lại.", privacy: "Quyền riêng tư",
   },
@@ -132,5 +130,5 @@ export const vi = {
     blockedIntro: "Bạn không thể đăng nhập hoặc tạo tài khoản khách hàng khi đang dùng tài khoản quản trị.",
     backToAdmin: "Quay lại trang quản trị", continueLogin: "Đăng xuất và tiếp tục đăng nhập", continueSignup: "Đăng xuất và tiếp tục đăng ký",
   },
-  footer: { note: "Bộ sưu tập golf tư nhân tại Hồng Kông.", rights: "Bảo lưu mọi quyền đối với hình ảnh và nội dung giới thiệu bộ sưu tập.", admin: "Dành cho chủ bộ sưu tập" },
+  footer: { note: "Bộ sưu tập golf riêng của một nhà sưu tầm Hồng Kông.", rights: "Bảo lưu mọi quyền đối với hình ảnh và nội dung giới thiệu bộ sưu tập.", admin: "Dành cho chủ bộ sưu tập" },
 } as const;

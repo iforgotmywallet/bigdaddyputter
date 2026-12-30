@@ -53,7 +53,7 @@ export async function logoutAdminFromPublicAction(formData: FormData) {
 
 function toObject(formData: FormData) { return { ...Object.fromEntries(formData.entries()), isFeatured: formData.get("isFeatured") === "on", isNewArrival: formData.get("isNewArrival") === "on", isPublished: formData.get("isPublished") === "on" }; }
 function refreshCollectionItem(slug: string) {
-  // The catalogue appears across the homepage, archive, availability, new-arrivals,
+  // The catalogue appears across the homepage, showcase, availability, new-arrivals,
   // category, and detail routes. Invalidating the locale layout covers the whole
   // public subtree instead of allowing one statically generated tab to stay stale.
   revalidatePath("/[locale]", "layout");

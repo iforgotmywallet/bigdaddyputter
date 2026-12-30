@@ -4,7 +4,7 @@ import { CollectionFiltersForm } from "@/components/collection/collection-filter
 import { CategoryGrid } from "@/components/collection/category-grid";
 import { ProductGrid } from "@/components/collection/product-grid";
 import { getCatalogCategories } from "@/db/queries/categories";
-import { filterPublishedPutters, getCollectionFacets, getPublishedPutters } from "@/db/queries/putters";
+import { filterPublishedPutters, getCollectionFacets, getCollectionPutters } from "@/db/queries/putters";
 import { PAGE_SIZE } from "@/lib/constants";
 import { getMessages, requireLocale } from "@/lib/i18n";
 import { parseCollectionFilters } from "@/lib/validation/collection";
@@ -19,7 +19,7 @@ export default async function CollectionPage({ params, searchParams }: { params:
   const raw = await searchParams;
   const filters = parseCollectionFilters(raw);
   const m = getMessages(locale);
-  const [allItems, categories] = await Promise.all([getPublishedPutters(), getCatalogCategories()]);
+  const [allItems, categories] = await Promise.all([getCollectionPutters(), getCatalogCategories()]);
   const putters = filterPublishedPutters(allItems, filters, locale);
   const facets = await getCollectionFacets(allItems);
   const pages = Math.max(1, Math.ceil(putters.length / PAGE_SIZE));

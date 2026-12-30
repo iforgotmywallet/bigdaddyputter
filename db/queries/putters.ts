@@ -134,6 +134,15 @@ export async function getPublishedPutters(filters?: Partial<CollectionFilters>) 
   return filterPublishedPutters(await hydratePublished(), filters);
 }
 
+/** Everything in the Collection. Pieces that are not for sale belong to the Showcase instead. */
+export async function getCollectionPutters(filters?: Partial<CollectionFilters>) {
+  return (await getPublishedPutters(filters)).filter((putter) => putter.status !== "display_only");
+}
+
+export async function getShowcasePutters() {
+  return (await getPublishedPutters()).filter((putter) => putter.status === "display_only");
+}
+
 export async function getPutterBySlug(slug: string) {
   return (await hydratePublished()).find((putter) => putter.slug === slug && putter.isPublished && putter.status !== "private") ?? null;
 }

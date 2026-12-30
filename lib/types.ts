@@ -8,6 +8,8 @@ export const locales = [...adminLocales, ...visitorOnlyLocales] as const;
 export type Locale = (typeof locales)[number];
 
 export const putterStatuses = ["available", "reserved", "sold", "display_only", "private"] as const;
+/** Statuses listed in the Collection. Not-for-sale pieces ("display_only") appear only in the Showcase. */
+export const collectionStatuses = ["available", "reserved", "sold"] as const;
 export type PutterStatus = (typeof putterStatuses)[number];
 export type PublicPutterStatus = Exclude<PutterStatus, "private">;
 export type PriceMode = "hidden" | "amount" | "on_request";

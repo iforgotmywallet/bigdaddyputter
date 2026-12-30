@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { CollectionFilters } from "@/lib/types";
+import { collectionStatuses, type CollectionFilters } from "@/lib/types";
 
 interface Facets { brands: string[]; }
 interface FilterLabels { filters: string; availability: string; brand: string; sort: string; search: string; searchByName: string; apply: string; clear: string; all: string; results: string; sortOptions: Record<CollectionFilters["sort"], string>; status: Record<string, string>; }
@@ -22,7 +22,7 @@ export function CollectionFiltersForm({ filters, facets, labels, action, resultC
         <div id="collection-filter-controls" className="filters-body">
           <div className="filter-heading"><p className="eyebrow">{labels.filters}</p><a href={action}>{labels.clear}</a></div>
           <div className="filter-grid filter-grid-compact">
-            <label className="filter-field"><span>{labels.availability}</span><select name="status" defaultValue={filters.status ?? ""}><option value="">{labels.all}</option>{["available", "reserved", "sold", "display_only"].map((status) => <option key={status} value={status}>{labels.status[status]}</option>)}</select></label>
+            <label className="filter-field"><span>{labels.availability}</span><select name="status" defaultValue={filters.status ?? ""}><option value="">{labels.all}</option>{collectionStatuses.map((status) => <option key={status} value={status}>{labels.status[status]}</option>)}</select></label>
             {field("brand", labels.brand, facets.brands, filters.brand)}
             <label className="filter-field"><span>{labels.sort}</span><select name="sort" defaultValue={filters.sort}>{Object.entries(labels.sortOptions).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
             <button className="button button-dark filter-submit" type="submit">{labels.apply}</button>

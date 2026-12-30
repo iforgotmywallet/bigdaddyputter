@@ -26,7 +26,6 @@ const labels = {
     available: "Available",
     reserved: "Reserved",
     sold: "Sold",
-    display_only: "Private collection · Not for sale",
   },
 };
 
@@ -46,6 +45,7 @@ describe("collection filter disclosure", () => {
     expect(html).toContain("3 items");
     expect(html).toContain('<b aria-label="1">1</b>');
     expect(html).toContain('<option value="">All</option>');
+    expect(html).not.toContain("display_only");
     expect(html).toContain("filter-search-disclosure");
     expect(html).toContain("Search by name");
   });

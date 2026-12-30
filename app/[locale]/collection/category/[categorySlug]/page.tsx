@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { CollectionFiltersForm } from "@/components/collection/collection-filters";
 import { ProductGrid } from "@/components/collection/product-grid";
 import { getCatalogCategories, getCatalogCategoryBySlug } from "@/db/queries/categories";
-import { filterPublishedPutters, getCollectionFacets, getPublishedPutters } from "@/db/queries/putters";
+import { filterPublishedPutters, getCollectionFacets, getCollectionPutters } from "@/db/queries/putters";
 import { PAGE_SIZE } from "@/lib/constants";
 import { getMessages, requireLocale } from "@/lib/i18n";
 import { categoryCopy } from "@/lib/i18n/catalogue";
@@ -24,7 +24,7 @@ export default async function CategoryPage({ params, searchParams }: { params: P
   const locale = requireLocale(rawLocale);
   const raw = await searchParams;
   const filters = parseCollectionFilters(raw);
-  const [category, categories, allItems] = await Promise.all([getCatalogCategoryBySlug(categorySlug), getCatalogCategories(), getPublishedPutters()]);
+  const [category, categories, allItems] = await Promise.all([getCatalogCategoryBySlug(categorySlug), getCatalogCategories(), getCollectionPutters()]);
   if (!category) notFound();
   const copy = categoryCopy(category, locale);
   const putters = filterPublishedPutters(allItems, { ...filters, category: category.slug }, locale);

@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import { MEDIA_ORIGIN } from "./lib/images/bucket";
 import { PRODUCT_FOLDER } from "./lib/images/paths";
+import { locales } from "./lib/types";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -34,6 +35,9 @@ const nextConfig: NextConfig = {
       new URL(`${MEDIA_ORIGIN}/${PRODUCT_FOLDER}/**`),
     ],
     formats: ["image/avif", "image/webp"],
+  },
+  async redirects() {
+    return [{ source: `/:locale(${locales.join("|")})/archive`, destination: "/:locale/showcase", permanent: true }];
   },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];

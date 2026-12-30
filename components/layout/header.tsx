@@ -14,7 +14,7 @@ interface HeaderProps {
   locale: Locale;
   logoText: string;
   announcement?: string;
-  labels: { collection: string; newArrivals: string; available: string; archive: string; about: string; contact: string; menu: string; close: string; profile: string; signIn: string };
+  labels: { collection: string; newArrivals: string; available: string; showcase: string; about: string; contact: string; menu: string; close: string; profile: string; signIn: string };
   utilityLabels: { homeLabel: string; primaryNavigation: string; mobileNavigation: string; languageSelector: string };
   adminSessionLabels: { badge: string; warning: string; openAdmin: string; logout: string };
   customerAuthEnabled: boolean;
@@ -54,7 +54,7 @@ export function Header({ locale, logoText, announcement, labels, utilityLabels, 
 
   const nav = [
     ["/collection", labels.collection], ["/new-arrivals", labels.newArrivals], ["/available", labels.available],
-    ["/archive", labels.archive], ["/about", labels.about], ["/contact", labels.contact],
+    ["/showcase", labels.showcase], ["/about", labels.about], ["/contact", labels.contact],
   ];
   const startsSolid = shouldStartWithSolidHeader(pathname, locale);
 

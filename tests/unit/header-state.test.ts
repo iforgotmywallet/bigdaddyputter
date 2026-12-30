@@ -6,7 +6,6 @@ describe("public header contrast", () => {
     "/zh-hant/collection",
     "/zh-hant/new-arrivals",
     "/zh-hant/available",
-    "/zh-hant/archive",
     "/zh-hant/about",
     "/zh-hant/contact",
     "/zh-hant/privacy",
@@ -18,6 +17,7 @@ describe("public header contrast", () => {
   it.each([
     "/zh-hant",
     "/zh-hant/",
+    "/zh-hant/showcase",
     "/zh-hant/account",
     "/zh-hant/account/login",
     "/zh-hant/account/signup",
