@@ -157,6 +157,7 @@ export interface AdminPutterEditorMessages {
     prepareError: string;
     uploadError: string;
     fileUploadError: string;
+    unreadableError: string;
   };
   actions: {
     duplicateShort: string;
@@ -258,7 +259,7 @@ const messages = {
         makePrimary: "Make primary", moveLeft: "Move image left", moveRight: "Move image right", remove: "Remove", orderLabel: "Product image order",
         empty: "No photos or videos yet. The website shows a blank image for this item until you add one.",
         limitError: "A listing can have up to {max} photos and videos.", fileError: "{name} must be a JPEG, PNG or WebP photo under 12 MB, or an MP4, MOV or WebM video under 100 MB.",
-        prepareError: "Could not prepare the upload.", uploadError: "The upload failed. Please try again.", fileUploadError: "Could not upload {name}.",
+        prepareError: "Could not prepare the upload.", uploadError: "The upload failed. Please try again.", fileUploadError: "Could not upload {name}.", unreadableError: "This browser cannot open {name}. For a video, export it as an H.264 MP4 and try again.",
       },
       actions: { duplicateShort: "Duplicate", deleteTitle: "Permanently delete this item", deleteIntro: "Deletes the catalogue record and its translations. Images are removed from storage only when no other record uses them.", confirmationLabel: "I understand this published item will disappear from the website and cannot be restored.", delete: "Delete item permanently" },
       errors: { invalidTranslations: "The translations could not be read. Check them and save again.", databaseRequired: "Configure DATABASE_URL before editing catalogue records.", reviewFields: "Review the highlighted fields.", invalidField: "Enter a valid value.", invalidImages: "The image list contains an unapproved path or storage key.", saveFailed: "The record could not be saved. No catalogue changes were applied." },
@@ -346,7 +347,7 @@ const messages = {
         makePrimary: "設為主圖", moveLeft: "將圖片向左移", moveRight: "將圖片向右移", remove: "移除", orderLabel: "藏品圖片排序",
         empty: "尚未加入照片或影片；上傳前，網站會以預設空白圖片顯示此藏品。",
         limitError: "每件藏品最多可上傳 {max} 個照片及影片。", fileError: "{name} 必須是小於 12 MB 的 JPEG、PNG 或 WebP 照片，或小於 100 MB 的 MP4、MOV 或 WebM 影片。",
-        prepareError: "目前無法準備上傳。", uploadError: "上傳失敗，請再試一次。", fileUploadError: "無法上傳 {name}。",
+        prepareError: "目前無法準備上傳。", uploadError: "上傳失敗，請再試一次。", fileUploadError: "無法上傳 {name}。", unreadableError: "此瀏覽器無法開啟 {name}。如為影片，請匯出為 H.264 MP4 後再試。",
       },
       actions: { duplicateShort: "複製", deleteTitle: "永久刪除此件藏品", deleteIntro: "刪除藏品記錄及所有語言的文案。只有在沒有其他記錄使用圖片時，系統才會從圖庫移除檔案。", confirmationLabel: "我明白這件已發布的藏品會從網站移除，而且無法復原。", delete: "永久刪除藏品" },
       errors: { invalidTranslations: "無法讀取翻譯內容，請檢查後再儲存。", databaseRequired: "請先設定 DATABASE_URL 才能編輯收藏記錄。", reviewFields: "請檢查標示的欄位。", invalidField: "請輸入有效資料。", invalidImages: "圖片清單包含未核准的路徑或儲存識別碼。", saveFailed: "無法儲存記錄，收藏資料未有任何變更。" },
@@ -434,7 +435,7 @@ const messages = {
         makePrimary: "设为主图", moveLeft: "将图片向左移动", moveRight: "将图片向右移动", remove: "移除", orderLabel: "藏品图片排序",
         empty: "尚未添加照片或视频；上传前，网站会以默认空白图片显示此藏品。",
         limitError: "每件藏品最多可上传 {max} 个照片和视频。", fileError: "{name} 必须是小于 12 MB 的 JPEG、PNG 或 WebP 照片，或小于 100 MB 的 MP4、MOV 或 WebM 视频。",
-        prepareError: "目前无法准备上传。", uploadError: "上传失败，请重试。", fileUploadError: "无法上传 {name}。",
+        prepareError: "目前无法准备上传。", uploadError: "上传失败，请重试。", fileUploadError: "无法上传 {name}。", unreadableError: "此浏览器无法打开 {name}。如为视频，请导出为 H.264 MP4 后再试。",
       },
       actions: { duplicateShort: "复制", deleteTitle: "永久删除这件藏品", deleteIntro: "删除藏品记录及所有语言的文案。只有在没有其他记录使用图片时，系统才会从图库移除文件。", confirmationLabel: "我明白这件已发布的藏品会从网站移除，而且无法恢复。", delete: "永久删除藏品" },
       errors: { invalidTranslations: "无法读取翻译内容，请检查后再保存。", databaseRequired: "请先设置 DATABASE_URL 才能编辑收藏记录。", reviewFields: "请检查标记的字段。", invalidField: "请输入有效内容。", invalidImages: "图片列表包含未获准的路径或存储标识。", saveFailed: "无法保存记录，收藏数据未发生任何更改。" },

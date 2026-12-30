@@ -5,33 +5,16 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { ChangeEvent, DragEvent } from "react";
 import type { AdminPutterEditorMessages } from "@/lib/admin-i18n";
 import { ProductVideo } from "@/components/product/product-video";
-import { isVideoSource, type AdminImageInput, type MediaKind } from "@/lib/images/paths";
+import { isMediaType, isVideoSource, MAX_FILE_BYTES, MEDIA_TYPES, mediaTypes, type AdminImageInput } from "@/lib/images/paths";
+import { readMedia } from "@/lib/images/read-media";
+import type { MediaUpload, SignedPost } from "@/lib/images/s3";
 
 const MAX_IMAGES = 12;
-const MAX_FILE_BYTES: Record<MediaKind, number> = { image: 12 * 1024 * 1024, video: 100 * 1024 * 1024 };
-const ACCEPTED_TYPES: Record<string, MediaKind> = {
-  "image/jpeg": "image", "image/png": "image", "image/webp": "image",
-  "video/mp4": "video", "video/quicktime": "video", "video/webm": "video",
-};
-const PENDING_UPLOADS_STORAGE_KEY = "admin_pending_cloudinary_uploads";
+const PENDING_UPLOADS_STORAGE_KEY = "admin_pending_media_uploads";
 const STALE_UPLOAD_AGE_MS = 24 * 60 * 60 * 1000;
 
-interface SignatureResponse {
-  cloudName: string;
-  kind: MediaKind;
-  storageKey: string;
-  parameters: Record<string, string>;
-}
-
-interface SignatureBatchResponse {
-  uploads?: SignatureResponse[];
-}
-
-interface UploadResponse {
-  secure_url?: string;
-  public_id?: string;
-  width?: number;
-  height?: number;
+interface UploadBatchResponse {
+  uploads?: MediaUpload[];
 }
 
 interface CleanupResponse {
@@ -45,16 +28,16 @@ interface PendingUploadRecord {
 }
 
 // fetch cannot report upload progress, which matters for large videos.
-function sendFile(file: File, signature: SignatureResponse, onProgress: (fraction: number) => void) {
-  return new Promise<UploadResponse>((resolve, reject) => {
+function sendFile(file: Blob, post: SignedPost, onProgress?: (fraction: number) => void) {
+  return new Promise<void>((resolve, reject) => {
     const payload = new FormData();
-    Object.entries(signature.parameters).forEach(([name, value]) => payload.set(name, value));
+    Object.entries(post.fields).forEach(([name, value]) => payload.set(name, value));
+    // S3 ignores every field after the file, so it goes last.
     payload.set("file", file);
     const request = new XMLHttpRequest();
-    request.open("POST", `https://api.cloudinary.com/v1_1/${encodeURIComponent(signature.cloudName)}/${signature.kind}/upload`);
-    request.responseType = "json";
-    request.upload.onprogress = (event) => { if (event.lengthComputable) onProgress(event.loaded / event.total); };
-    request.onload = () => request.status >= 200 && request.status < 300 && request.response ? resolve(request.response as UploadResponse) : reject(new Error());
+    request.open("POST", post.url);
+    if (onProgress) request.upload.onprogress = (event) => { if (event.lengthComputable) onProgress(event.loaded / event.total); };
+    request.onload = () => request.status >= 200 && request.status < 300 ? resolve() : reject(new Error());
     request.onerror = () => reject(new Error());
     request.send(payload);
   });
@@ -124,7 +107,7 @@ export function AdminImageManager({ initialImages = [], labels, saveResult }: Ad
     try {
       for (let index = 0; index < keys.length; index += MAX_IMAGES) {
         const batch = keys.slice(index, index + MAX_IMAGES);
-        const response = await fetch("/api/admin/cloudinary/cleanup", {
+        const response = await fetch("/api/admin/media/cleanup", {
           method: "DELETE",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ storageKeys: batch }),
@@ -173,7 +156,7 @@ export function AdminImageManager({ initialImages = [], labels, saveResult }: Ad
     const remaining = MAX_IMAGES - images.length;
     if (remaining <= 0) return setMessage(formatMessage(labels.limitError, { max: MAX_IMAGES }));
     const accepted = files.slice(0, remaining);
-    const invalid = accepted.find((file) => !ACCEPTED_TYPES[file.type] || file.size > MAX_FILE_BYTES[ACCEPTED_TYPES[file.type]]);
+    const invalid = accepted.find((file) => !isMediaType(file.type) || !file.size || file.size > MAX_FILE_BYTES[MEDIA_TYPES[file.type].kind]);
     if (invalid) return setMessage(formatMessage(labels.fileError, { name: invalid.name }));
     if (!accepted.length) return;
 
@@ -183,26 +166,32 @@ export function AdminImageManager({ initialImages = [], labels, saveResult }: Ad
     const uploaded: AdminImageInput[] = [];
     let preparedKeys: string[] = [];
     try {
-      const signatureResponse = await fetch("/api/admin/cloudinary/signature", {
+      const signatureResponse = await fetch("/api/admin/media/upload", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kinds: accepted.map((file) => ACCEPTED_TYPES[file.type]) }),
+        body: JSON.stringify({ types: accepted.map((file) => file.type) }),
       });
-      const signatureBatch = await signatureResponse.json() as SignatureBatchResponse;
-      if (!signatureResponse.ok || signatureBatch.uploads?.length !== accepted.length) throw new Error(labels.prepareError);
-      const signatures = signatureBatch.uploads;
-      preparedKeys = signatures.map((signature) => signature.storageKey);
+      const batch = await signatureResponse.json() as UploadBatchResponse;
+      if (!signatureResponse.ok || batch.uploads?.length !== accepted.length) throw new Error(labels.prepareError);
+      const uploads = batch.uploads;
+      preparedKeys = uploads.map((upload) => upload.storageKey);
       preparedKeys.forEach((storageKey) => {
         pendingKeysRef.current.add(storageKey);
         rememberPendingUpload(storageKey);
       });
 
       for (const [index, file] of accepted.entries()) {
-        const signature = signatures[index];
+        const upload = uploads[index];
         setProgress(0);
-        const result = await sendFile(file, signature, setProgress).catch(() => null);
-        if (!result?.secure_url || result.public_id !== signature.storageKey) throw new Error(formatMessage(labels.fileUploadError, { name: file.name }));
-        uploaded.push({ src: result.secure_url, storageKey: result.public_id, width: result.width, height: result.height });
+        const media = await readMedia(file).catch(() => null);
+        if (!media || (upload.poster && !media.poster)) throw new Error(formatMessage(labels.unreadableError, { name: file.name }));
+        try {
+          if (upload.poster && media.poster) await sendFile(media.poster, upload.poster);
+          await sendFile(file, upload.file, setProgress);
+        } catch {
+          throw new Error(formatMessage(labels.fileUploadError, { name: file.name }));
+        }
+        uploaded.push({ src: upload.src, storageKey: upload.storageKey, width: media.width, height: media.height });
         setCompleted((value) => value + 1);
       }
       setImages((current) => [...current, ...uploaded]);
@@ -261,7 +250,7 @@ export function AdminImageManager({ initialImages = [], labels, saveResult }: Ad
         onDragLeave={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setDragActive(false); }}
         onDrop={dropFiles}
       >
-        <input ref={inputRef} type="file" accept={Object.keys(ACCEPTED_TYPES).join(",")} multiple hidden onChange={selectFiles} />
+        <input ref={inputRef} type="file" accept={mediaTypes.join(",")} multiple hidden onChange={selectFiles} />
         <span className="admin-upload-mark" aria-hidden="true">↥</span>
         <div><strong>{uploading ? formatMessage(labels.uploadingProgress, { current: completed + 1, total: queued }) : labels.drop}</strong><small>{labels.formats}</small></div>
         {uploading ? <progress value={progress} max={1} aria-label={labels.uploading} /> : null}

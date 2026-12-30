@@ -40,9 +40,15 @@ The host must allow the `/api/admin/translate` request to run for up to two minu
 
 ### Product photos and videos
 
-Videos can be MP4, MOV or WebM up to 100 MB. Cloudinary prepares an MP4 and a poster image for each one. The first photo stays the catalogue cover.
+Videos can be MP4, MOV or WebM up to 100 MB. The admin browser saves a still frame as the poster and the original file is what visitors play, so H.264 MP4 is the safest choice. The first photo stays the catalogue cover.
 
-To test uploads, set `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET` for a development Cloudinary account. The admin editor uploads JPEG, PNG and WebP files with a short-lived signed request. Postgres stores image metadata. Removing an image and saving a product can delete the corresponding Cloudinary asset.
+Files are stored in the S3 bucket `amzn-s3-bigdaddyputter` (`us-east-1`) under `bigdaddyputter/products/`, with videos and their posters in `bigdaddyputter/products/videos/`. Set `S3_ACCESS_KEY_ID` and `S3_SECRET_ACCESS_KEY` to enable uploads. To use a separate development bucket, also set `S3_BUCKET` and `S3_REGION`, both when building and when running.
+
+The admin editor uploads straight to S3 with a short-lived signed request. Postgres stores image metadata. Removing an image and saving a product can delete the corresponding S3 object. The bucket needs:
+
+- a bucket policy that allows public `s3:GetObject` on `bigdaddyputter/products/*`
+- a CORS rule that allows `POST` from every origin that serves the admin
+- an IAM user for the keys above, allowed only `s3:PutObject` and `s3:DeleteObject` on `bigdaddyputter/products/*`
 
 ## Checks
 
@@ -61,4 +67,4 @@ The public Playwright tests expect the built-in sample catalogue. Run them with 
 
 For Tencent EdgeOne Pages, Vercel or Netlify, select Next.js at the repository root, install dependencies with `npm ci` and build with `npm run build`. For standard Node hosting, run `npm run start` after building.
 
-Configure production secrets and URLs separately. The recommended Neon region is AWS Asia Pacific (Singapore). Apply migrations and verify the published catalogue images and contact details before accepting inquiries. Replace Picsum placeholders with managed Cloudinary images or local files such as `public/images/putters/atelier-01/01-front.webp`.
+Configure production secrets and URLs separately. The recommended Neon region is AWS Asia Pacific (Singapore). Apply migrations and verify the published catalogue images and contact details before accepting inquiries. Replace Picsum placeholders with images uploaded in the admin or local files such as `public/images/putters/atelier-01/01-front.webp`.

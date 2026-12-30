@@ -1,4 +1,6 @@
 import type { NextConfig } from "next";
+import { MEDIA_ORIGIN } from "./lib/images/bucket";
+import { PRODUCT_FOLDER } from "./lib/images/paths";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -9,12 +11,12 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      "img-src 'self' data: blob: https://picsum.photos https://fastly.picsum.photos https://res.cloudinary.com",
-      "media-src 'self' blob: https://res.cloudinary.com",
+      `img-src 'self' data: blob: https://picsum.photos https://fastly.picsum.photos ${MEDIA_ORIGIN}`,
+      `media-src 'self' blob: ${MEDIA_ORIGIN}`,
       "style-src 'self' 'unsafe-inline'",
       "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
       "font-src 'self' data:",
-      "connect-src 'self' https://api.cloudinary.com",
+      `connect-src 'self' ${MEDIA_ORIGIN}`,
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
@@ -29,8 +31,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       { protocol: "https", hostname: "picsum.photos" },
       { protocol: "https", hostname: "fastly.picsum.photos" },
-      { protocol: "https", hostname: "res.cloudinary.com", pathname: "/**/image/upload/**" },
-      { protocol: "https", hostname: "res.cloudinary.com", pathname: "/**/video/upload/**" },
+      new URL(`${MEDIA_ORIGIN}/${PRODUCT_FOLDER}/**`),
     ],
     formats: ["image/avif", "image/webp"],
   },

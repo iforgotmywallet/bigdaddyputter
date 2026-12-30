@@ -16,6 +16,9 @@ test-results/
 .env.production
 .env*.local
 
+# local copy of product media made by the storage migration
+media-backup/
+
 # system
 .DS_Store
 *.pem

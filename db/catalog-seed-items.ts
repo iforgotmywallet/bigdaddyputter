@@ -126,15 +126,15 @@ export const catalogSeedItems: CatalogSeedItem[] = [
     },
     images: [
       {
-        src: "https://res.cloudinary.com/vwr9uf68/image/upload/v1788031348/bigdaddyputter/products/733916bf-d88d-49ef-a62e-a6858675e996.jpg",
-        storageKey: "bigdaddyputter/products/733916bf-d88d-49ef-a62e-a6858675e996",
+        src: "https://amzn-s3-bigdaddyputter.s3.us-east-1.amazonaws.com/bigdaddyputter/products/733916bf-d88d-49ef-a62e-a6858675e996.jpg",
+        storageKey: "bigdaddyputter/products/733916bf-d88d-49ef-a62e-a6858675e996.jpg",
         width: 600,
         height: 452,
         alt: { en: "Tom Kim-style GSS Timeless TourType Circle T putter", "zh-hant": "Tom Kim 規格 GSS Timeless TourType Circle T 推桿", "zh-hans": "Tom Kim 规格 GSS Timeless TourType Circle T 推杆" },
       },
       {
-        src: "https://res.cloudinary.com/vwr9uf68/image/upload/v1788031373/bigdaddyputter/products/62bc30c6-f5eb-4e1b-9601-dc33313e40d4.jpg",
-        storageKey: "bigdaddyputter/products/62bc30c6-f5eb-4e1b-9601-dc33313e40d4",
+        src: "https://amzn-s3-bigdaddyputter.s3.us-east-1.amazonaws.com/bigdaddyputter/products/62bc30c6-f5eb-4e1b-9601-dc33313e40d4.jpg",
+        storageKey: "bigdaddyputter/products/62bc30c6-f5eb-4e1b-9601-dc33313e40d4.jpg",
         width: 600,
         height: 452,
         alt: { en: "Detail view of the GSS Circle T putter", "zh-hant": "GSS Circle T 推桿細節", "zh-hans": "GSS Circle T 推杆细节" },
@@ -206,8 +206,8 @@ export const catalogSeedItems: CatalogSeedItem[] = [
       },
     },
     images: [{
-      src: "https://res.cloudinary.com/vwr9uf68/image/upload/v1788193150/bigdaddyputter/products/seed-2026-gentleman-jackpot-headcover.jpg",
-      storageKey: "bigdaddyputter/products/seed-2026-gentleman-jackpot-headcover",
+      src: "https://amzn-s3-bigdaddyputter.s3.us-east-1.amazonaws.com/bigdaddyputter/products/seed-2026-gentleman-jackpot-headcover.jpg",
+      storageKey: "bigdaddyputter/products/seed-2026-gentleman-jackpot-headcover.jpg",
       width: 1200,
       height: 1600,
       alt: { en: "2026 Gentleman Jackpot Open Championship blade headcover", "zh-hant": "2026 英國公開賽 Gentleman Jackpot 刀背型推桿套", "zh-hans": "2026 英国公开赛 Gentleman Jackpot 刀背型推杆套" },
@@ -280,8 +280,8 @@ export const catalogSeedItems: CatalogSeedItem[] = [
       },
     },
     images: [{
-      src: "https://res.cloudinary.com/vwr9uf68/image/upload/v1788193277/bigdaddyputter/products/seed-2026-scotty-soup-pathfinder.jpg",
-      storageKey: "bigdaddyputter/products/seed-2026-scotty-soup-pathfinder",
+      src: "https://amzn-s3-bigdaddyputter.s3.us-east-1.amazonaws.com/bigdaddyputter/products/seed-2026-scotty-soup-pathfinder.jpg",
+      storageKey: "bigdaddyputter/products/seed-2026-scotty-soup-pathfinder.jpg",
       width: 800,
       height: 600,
       alt: { en: "2026 Scotty Soup Pathfinder stand bag in Liberty Blue", "zh-hant": "2026 Scotty Soup Pathfinder Liberty Blue 企袋", "zh-hans": "2026 Scotty Soup Pathfinder Liberty Blue 支架球包" },
@@ -351,15 +351,15 @@ export const catalogSeedItems: CatalogSeedItem[] = [
     },
     images: [
       {
-        src: "https://res.cloudinary.com/vwr9uf68/image/upload/v1788384289/bigdaddyputter/products/f02ce49d-ade4-4e1e-8f64-bd692a73f3f1.jpg",
-        storageKey: "bigdaddyputter/products/f02ce49d-ade4-4e1e-8f64-bd692a73f3f1",
+        src: "https://amzn-s3-bigdaddyputter.s3.us-east-1.amazonaws.com/bigdaddyputter/products/f02ce49d-ade4-4e1e-8f64-bd692a73f3f1.jpg",
+        storageKey: "bigdaddyputter/products/f02ce49d-ade4-4e1e-8f64-bd692a73f3f1.jpg",
         width: 1200,
         height: 1600,
         alt: { en: "2026 Gallery Circle T SSS Ball Marker — Black / Pink", "zh-hant": "2026 Gallery Circle T SSS 高爾夫球標｜黑／粉紅", "zh-hans": "2026 Gallery Circle T SSS 高尔夫球标｜黑／粉红" },
       },
       {
-        src: "https://res.cloudinary.com/vwr9uf68/image/upload/v1788384315/bigdaddyputter/products/0b95ab0f-e806-47fa-9f4b-1b8ceb9fe28e.jpg",
-        storageKey: "bigdaddyputter/products/0b95ab0f-e806-47fa-9f4b-1b8ceb9fe28e",
+        src: "https://amzn-s3-bigdaddyputter.s3.us-east-1.amazonaws.com/bigdaddyputter/products/0b95ab0f-e806-47fa-9f4b-1b8ceb9fe28e.jpg",
+        storageKey: "bigdaddyputter/products/0b95ab0f-e806-47fa-9f4b-1b8ceb9fe28e.jpg",
         width: 1200,
         height: 1600,
         alt: { en: "2026 Gallery Circle T SSS Ball Marker — Black / Pink", "zh-hant": "2026 Gallery Circle T SSS 高爾夫球標｜黑／粉紅", "zh-hans": "2026 Gallery Circle T SSS 高尔夫球标｜黑／粉红" },

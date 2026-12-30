@@ -13,8 +13,9 @@ import { clearAdminSession, createAdminSession, requireAdmin } from "@/lib/auth/
 import { publicAdminLogoutDestination } from "@/lib/auth/admin-access";
 import { adminLoginSchema, catalogCategoryAdminSchema, putterAdminSchema, siteSettingsAdminSchema } from "@/lib/validation/admin";
 import { getAdminMessages } from "@/lib/admin-i18n";
-import { deleteUnreferencedCloudinaryImages } from "@/lib/images/cloudinary-cleanup";
-import { isApprovedImageSource, isManagedCloudinaryKey, isVideoSource } from "@/lib/images/paths";
+import { MEDIA_ORIGIN } from "@/lib/images/bucket";
+import { deleteUnreferencedMedia } from "@/lib/images/media-cleanup";
+import { isApprovedImageSource, isManagedMediaKey, isVideoSource } from "@/lib/images/paths";
 import { getAdminPutterEditor } from "@/db/queries/admin";
 import { copyFields, fieldState, listingSlug, ORIGINAL_LOCALE, specificationTextFields, textFieldsForCategory, type ListingContent, type ListingText, type ListingTranslation } from "@/lib/listing-content";
 import { locales, type AdminLocale } from "@/lib/types";
@@ -81,8 +82,7 @@ export async function savePutterAction(_previous: AdminActionState, formData: Fo
   const [selectedCategory] = await db.select({ id: catalogCategories.id, slug: catalogCategories.slug }).from(catalogCategories).where(and(eq(catalogCategories.id, data.catalogCategoryId), eq(catalogCategories.isActive, true))).limit(1);
   if (!selectedCategory) return { status: "error", message: editorMessages.errors.reviewFields, errors: { catalogCategoryId: editorMessages.errors.invalidField } };
   const isPutter = selectedCategory.slug === "putters";
-  const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
-  const invalidImage = data.imagesJson?.find((image) => !isApprovedImageSource(image.src, cloudName) || (image.storageKey && !isManagedCloudinaryKey(image.storageKey)));
+  const invalidImage = data.imagesJson?.find((image) => !isApprovedImageSource(image.src, MEDIA_ORIGIN) || (image.storageKey && !isManagedMediaKey(image.storageKey)));
   if (invalidImage) return { status: "error", message: editorMessages.errors.invalidImages };
   const values = {
     catalogCategoryId: data.catalogCategoryId,
@@ -173,10 +173,10 @@ export async function savePutterAction(_previous: AdminActionState, formData: Fo
   const retainedKeys = new Set(data.imagesJson?.map((image) => image.storageKey).filter(Boolean));
   const removedKeys = previousImages.map((image) => image.storageKey).filter((key): key is string => Boolean(key) && !retainedKeys.has(key));
   try {
-    const cleanup = await deleteUnreferencedCloudinaryImages(removedKeys);
-    cleanup.failed.forEach((key) => console.error(`Could not delete Cloudinary asset ${key}`));
+    const cleanup = await deleteUnreferencedMedia(removedKeys);
+    cleanup.failed.forEach((key) => console.error(`Could not delete media file ${key}`));
   } catch (error) {
-    console.error("Could not clean up removed Cloudinary assets", error);
+    console.error("Could not clean up removed media files", error);
   }
   refreshCollectionItem(slug); redirect(`/admin/putters/${id}?saved=1`);
 }
@@ -202,8 +202,8 @@ export async function deletePutterAction(formData: FormData) {
   if (!deleted) return;
   const keys = images.map((image) => image.storageKey).filter((key): key is string => Boolean(key));
   try {
-    const cleanup = await deleteUnreferencedCloudinaryImages(keys);
-    cleanup.failed.forEach((key) => console.error(`Could not delete Cloudinary asset ${key}`));
+    const cleanup = await deleteUnreferencedMedia(keys);
+    cleanup.failed.forEach((key) => console.error(`Could not delete media file ${key}`));
   } catch (error) {
     console.error("Could not clean up deleted putter assets", error);
   }

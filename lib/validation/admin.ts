@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { adminLocales, locales, type Locale } from "@/lib/types";
 import { copyFieldLimits, dropOrphanedText, generatedTitle, normalizeText, textFields, translatedLimit, type ListingText, type ListingTranslation, type ListingTranslations, type TextField } from "@/lib/listing-content";
-import { isManagedCloudinaryKey } from "@/lib/images/paths";
+import { isManagedMediaKey, mediaTypes } from "@/lib/images/paths";
 
 export const adminLoginSchema = z.object({ password: z.string().min(8).max(200) });
 
@@ -38,11 +38,11 @@ export const catalogCategoryAdminSchema = z.object({
   isActive: z.boolean(),
 });
 
-export const cloudinaryCleanupSchema = z.object({
-  storageKeys: z.array(z.string().max(600).refine(isManagedCloudinaryKey)).max(12),
+export const mediaCleanupSchema = z.object({
+  storageKeys: z.array(z.string().max(600).refine(isManagedMediaKey)).max(12),
 });
 
-export const uploadRequestSchema = z.object({ kinds: z.array(z.enum(["image", "video"])).min(1).max(12) });
+export const uploadRequestSchema = z.object({ types: z.array(z.enum(mediaTypes)).min(1).max(12) });
 
 const adminImageSchema = z.object({
   src: z.string().trim().min(1).max(600),

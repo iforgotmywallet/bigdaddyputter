@@ -1,4 +1,4 @@
-import { createCloudinaryUploadSignature } from "@/lib/images/cloudinary";
+import { createMediaUpload } from "@/lib/images/s3";
 import { getAdminSession } from "@/lib/auth/session";
 import { hasDatabase } from "@/db/client";
 import { uploadRequestSchema } from "@/lib/validation/admin";
@@ -17,11 +17,11 @@ export async function POST(request: Request) {
     return Response.json({ error: "Choose between 1 and 12 images or videos." }, { status: 400 });
   }
   try {
-    return Response.json({ uploads: result.data.kinds.map(createCloudinaryUploadSignature) }, {
+    return Response.json({ uploads: await Promise.all(result.data.types.map(createMediaUpload)) }, {
       headers: { "Cache-Control": "no-store" },
     });
   } catch (error) {
-    console.error("Cloudinary signing failed", error);
-    return Response.json({ error: "Cloudinary is not configured." }, { status: 503 });
+    console.error("Could not sign media uploads", error);
+    return Response.json({ error: "Media storage is not configured." }, { status: 503 });
   }
 }

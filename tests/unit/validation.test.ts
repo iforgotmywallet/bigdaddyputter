@@ -3,7 +3,7 @@ import { parseCollectionFilters, slugSchema } from "@/lib/validation/collection"
 import { visitorOnlyLocales } from "@/lib/types";
 import { inquirySchema } from "@/lib/validation/inquiry";
 import { customerInterestSchema, customerProfileSchema } from "@/lib/validation/customer";
-import { catalogCategoryAdminSchema, cloudinaryCleanupSchema, putterAdminSchema, siteSettingsAdminSchema } from "@/lib/validation/admin";
+import { catalogCategoryAdminSchema, mediaCleanupSchema, putterAdminSchema, siteSettingsAdminSchema } from "@/lib/validation/admin";
 import { BRAND_NAME, BRAND_SHORT_NAME } from "@/lib/constants";
 import { buildCategorySpecifications } from "@/lib/category-specifications";
 
@@ -163,10 +163,10 @@ describe("catalogue category validation", () => {
   it("rejects category URL names with spaces", () => expect(catalogCategoryAdminSchema.safeParse({ ...valid, slug: "Golf Bags" }).success).toBe(false));
 });
 
-describe("Cloudinary cleanup validation", () => {
+describe("media cleanup validation", () => {
   it("accepts only bounded product-folder keys", () => {
-    expect(cloudinaryCleanupSchema.safeParse({ storageKeys: ["bigdaddyputter/products/item-123"] }).success).toBe(true);
-    expect(cloudinaryCleanupSchema.safeParse({ storageKeys: ["bigdaddyputter/avatars/item-123"] }).success).toBe(false);
-    expect(cloudinaryCleanupSchema.safeParse({ storageKeys: Array.from({ length: 13 }, (_, index) => `bigdaddyputter/products/${index}`) }).success).toBe(false);
+    expect(mediaCleanupSchema.safeParse({ storageKeys: ["bigdaddyputter/products/item-123.jpg"] }).success).toBe(true);
+    expect(mediaCleanupSchema.safeParse({ storageKeys: ["bigdaddyputter/avatars/item-123.jpg"] }).success).toBe(false);
+    expect(mediaCleanupSchema.safeParse({ storageKeys: Array.from({ length: 13 }, (_, index) => `bigdaddyputter/products/${index}.jpg`) }).success).toBe(false);
   });
 });
