@@ -8,13 +8,14 @@ import { AdminDialog } from "@/components/admin/admin-dialog";
 import { BrandField } from "@/components/admin/brand-field";
 import { EditorToolbar } from "@/components/admin/editor-toolbar";
 import { AdminImageManager } from "@/components/admin/image-manager";
+import { AudienceTag, InternalRecord } from "@/components/admin/internal-record";
 import { ImportListingText, type ImportSource } from "@/components/admin/import-listing-text";
 import { useUnsavedChanges } from "@/components/admin/use-unsaved-changes";
 import { useListingTranslation, type LanguageTab } from "@/components/admin/use-listing-translation";
 import type { AdminPutterEditorMessages } from "@/lib/admin-i18n";
 import { DEFAULT_ITEM_BRAND } from "@/lib/constants";
 import type { AdminImageInput } from "@/lib/images/paths";
-import { fieldState, normalizeText, textFieldLimits, translatedLimit, type ListingContent, type TextField } from "@/lib/listing-content";
+import { fieldState, normalizeText, textFieldLimits, translatedLimit, type ListingContent, type TextField, type InternalNotes } from "@/lib/listing-content";
 import { languageNames } from "@/lib/locale-selection";
 import type { AdminLocale, CatalogCategory, CategorySpecifications, PutterStatus } from "@/lib/types";
 
@@ -22,7 +23,7 @@ const initialState: AdminActionState = { status: "idle", message: "" };
 const statuses: PutterStatus[] = ["available", "reserved", "sold", "display_only", "private"];
 const priceModes = ["hidden", "amount", "on_request"] as const;
 
-interface PutterFormData {
+interface PutterFormData extends InternalNotes {
   id?: string;
   slug?: string;
   brand?: string;
@@ -214,11 +215,6 @@ export function PutterForm({ data = {}, labels, locale, statusLabels, categories
     {options.help ? <small className="admin-field-help">{options.help}</small> : null}
     {state.errors?.[name] ? <small className="admin-field-error">{state.errors[name]}</small> : null}
   </label>;
-  const textarea = (name: string, label: string, defaultValue?: string | null, className?: string, rows = 4) => <label className={className}>
-    <span>{label}</span>
-    <textarea name={name} defaultValue={defaultValue ?? ""} rows={rows} aria-invalid={Boolean(state.errors?.[name])} />
-    {state.errors?.[name] ? <small className="admin-field-error">{state.errors[name]}</small> : null}
-  </label>;
   const categorySpecs = data.categorySpecifications ?? {};
   return <>
   <form className="admin-form admin-putter-form" onChange={() => setShowSaved(false)} ref={formRef} action={action} lang={locale} onReset={(event) => event.preventDefault()}>
@@ -257,20 +253,12 @@ export function PutterForm({ data = {}, labels, locale, statusLabels, categories
     </fieldset>
 
     <fieldset>
-      <legend>{labels.localizedContent}{tab === "original" ? null : <> · <span lang={tab}>{languageNames[tab]}</span></>}</legend>
+      <legend>{labels.localizedContent}{tab === "original" ? null : <> · <span lang={tab}>{languageNames[tab]}</span></>}<AudienceTag audience="visible" label={labels.internal.visitors} /></legend>
       <p className="admin-fieldset-intro">{labels.localizedContentIntro}</p>
       <div className="admin-form-grid">
         {text("title", labels.title, { className: "admin-span-2", help: labels.titleHelp })}
         {text("subtitle", labels.subtitle)}
         {text("overview", labels.overview, { className: "admin-span-3", rows: 5 })}
-      </div>
-      <div className="admin-form-grid admin-text-pairs">
-        {text("collectorNotes", labels.collectorNotes, { rows: 2 })}
-        {text("conditionNotes", labels.conditionNotes, { rows: 2 })}
-        {text("provenanceText", labels.provenanceText, { rows: 2 })}
-        {text("includedItems", labels.includedItems, { rows: 2 })}
-        {text("seoTitle", labels.seoTitle, { rows: 2 })}
-        {text("seoDescription", labels.seoDescription, { rows: 2 })}
       </div>
     </fieldset>
 
@@ -340,14 +328,13 @@ export function PutterForm({ data = {}, labels, locale, statusLabels, categories
         <legend>{labels.collectorDetails}</legend>
         <p className="admin-fieldset-intro">{labels.collectorDetailsIntro}</p>
         <div className="admin-form-grid">
-          {text("coaStatus", labels.coaStatus, { help: labels.coaHelp })}
-          {input("serialNumber", labels.serialNumber, data.serialNumber)}
           {input("conditionScore", labels.conditionScore, data.conditionScore, { type: "number", inputMode: "decimal", min: 0, max: 10, step: 0.1 })}
           {text("location", labels.location)}
-          {textarea("provenanceSummary", labels.provenanceSummary, data.provenanceSummary, "admin-span-3", 3)}
         </div>
       </fieldset>
     </details>
+
+    <InternalRecord data={data} labels={labels} errors={state.errors} />
     </div>
 
     <fieldset className="admin-editor-side">

@@ -1,9 +1,9 @@
 import { asc, desc, eq } from "drizzle-orm";
 import { getDb, hasDatabase } from "@/db/client";
 import { putterImages, putters, putterTranslations, testimonials } from "@/db/schema";
-import { samplePutters } from "@/lib/data/sample-putters";
+import { sampleInternalRecords, samplePutters } from "@/lib/data/sample-putters";
 import { bundledProductCopy } from "@/lib/i18n/catalogue";
-import { listingContent, listingTitle, ORIGINAL_LOCALE } from "@/lib/listing-content";
+import { internalNotes, listingContent, listingTitle, ORIGINAL_LOCALE } from "@/lib/listing-content";
 import { visitorOnlyLocales, type AdminLocale } from "@/lib/types";
 
 export async function getAdminPutters(locale: AdminLocale) {
@@ -25,6 +25,7 @@ export async function getAdminPutterEditor(id: string, locale: AdminLocale = "en
     if (!sample) return null;
     return {
       ...sample,
+      ...sampleInternalRecords.get(sample.id),
       content: listingContent(sample, Object.entries(sample.translations).map(([key, copy]) => ({ locale: key, ...copy })), locale),
       images: sample.images.map((image) => ({ src: image.src, width: image.width, height: image.height, storageKey: null })),
     };
@@ -45,6 +46,7 @@ export async function getAdminPutterEditor(id: string, locale: AdminLocale = "en
     : [];
   return {
     ...record,
+    ...internalNotes(translations, locale),
     content: listingContent(record, [...translations, ...bundled], locale),
     images: images.map((image) => ({ src: image.src, storageKey: image.storageKey, width: image.width, height: image.height })),
   };

@@ -1,6 +1,5 @@
 import { visitorOnlyLocales, type AdminLocale, type Putter, type PutterStatus, type PutterTranslation } from "@/lib/types";
 import { sampleTranslation } from "@/messages/products/samples";
-import { BRAND_NAME } from "@/lib/constants";
 
 const copy = (
   title: string,
@@ -14,15 +13,7 @@ const copy = (
       ? { title, subtitle: `${subtitle} · 私人收藏`, overview: `這支推桿因${overview}而納入收藏。頁面資料為開發示例，正式發布前應由收藏家核實。` }
       : { title, subtitle: `${subtitle} · 私人收藏`, overview: `这支推杆因${overview}而纳入收藏。页面资料为开发示例，正式发布前应由收藏家核实。` };
 
-  return {
-    ...localized,
-    collectorNotes: locale === "en" ? "The proportions feel deliberate from every angle, with small workshop choices that reward close inspection." : locale === "zh-hant" ? "各角度的比例均經仔細推敲，工坊細節值得近距離觀察。" : "各角度的比例均经仔细推敲，工坊细节值得近距离观察。",
-    conditionNotes: locale === "en" ? "Collector-kept condition with light handling marks noted in the gallery. No restoration has been represented." : locale === "zh-hant" ? "收藏級品相，圖片記錄輕微使用痕跡；未聲稱經過修復。" : "收藏级品相，图片记录轻微使用痕迹；未声称经过修复。",
-    provenanceText: locale === "en" ? "Acquired through a known specialist source. Supporting details are available to serious inquiries." : locale === "zh-hant" ? "經專業渠道收藏；如有認真查詢，可進一步了解相關資料。" : "经专业渠道收藏；如有认真咨询，可进一步了解相关资料。",
-    includedItems: locale === "en" ? "Putter, fitted grip, and matching headcover as photographed." : locale === "zh-hant" ? "推桿、已安裝握把及照片所示桿頭套。" : "推杆、已安装握把及照片所示杆头套。",
-    seoTitle: `${localized.title} | ${BRAND_NAME}`,
-    seoDescription: localized.overview,
-  };
+  return localized;
 };
 
 const gallery = (slug: string, title: string) => Array.from({ length: 6 }, (_, index) => ({
@@ -91,14 +82,13 @@ export const samplePutters: Putter[] = seeds.map((seed, index) => {
     grip: "Stitched leather pistol",
     headcover: "Matching workshop cover",
     paintFill: index % 2 ? "Warm ivory" : "Deep green / ivory",
-    coaStatus: index % 3 === 0 ? "COA included" : "Collector-assessed",
-    serialNumber: `DEV-${seed.year}-${String(index + 1).padStart(3, "0")}`,
+    hasCoa: index % 3 === 0,
+    hasSerialNumber: true,
     conditionScore: 8.5 + (index % 3) * 0.25,
     priceMode: seed.priceMode ?? "hidden",
     priceCents: seed.priceCents,
     priceCurrency: "HKD",
     location: "Hong Kong",
-    provenanceSummary: "Development seed record — verify before production use.",
     isFeatured: seed.featured ?? false,
     isNewArrival: seed.daysAgo <= 2,
     isPublished: true,
@@ -115,3 +105,12 @@ export const samplePutters: Putter[] = seeds.map((seed, index) => {
     tags: [seed.family, seed.material, seed.headStyle],
   };
 });
+
+/** Shown only in the admin editor, never on public pages. */
+export const sampleInternalRecords = new Map(samplePutters.map((putter, index) => [putter.id, {
+  coaStatus: putter.hasCoa ? "Included, number not recorded" : "",
+  serialNumber: `DEV-${putter.releaseYear}-${String(index + 1).padStart(3, "0")}`,
+  conditionNotes: "Light handling marks, recorded in the photographs.",
+  includedItems: "Putter, fitted grip and matching headcover.",
+  provenanceSummary: "Development seed record. Verify before production use.",
+}]));

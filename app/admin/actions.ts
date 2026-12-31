@@ -18,7 +18,7 @@ import { MEDIA_ORIGIN } from "@/lib/images/bucket";
 import { deleteUnreferencedMedia } from "@/lib/images/media-cleanup";
 import { isApprovedImageSource, isManagedMediaKey, isVideoSource } from "@/lib/images/paths";
 import { getAdminPutterEditor } from "@/db/queries/admin";
-import { copyFields, fieldState, listingSlug, ORIGINAL_LOCALE, specificationTextFields, textFieldsForCategory, type ListingContent, type ListingText, type ListingTranslation } from "@/lib/listing-content";
+import { copyFields, fieldState, internalNoteFields, listingSlug, ORIGINAL_LOCALE, specificationTextFields, textFieldsForCategory, type ListingContent, type ListingText, type ListingTranslation } from "@/lib/listing-content";
 import { locales, type AdminLocale } from "@/lib/types";
 import { isAdminLocale, isLocale } from "@/lib/locale-selection";
 import { LOCALE_PREFERENCE_COOKIE } from "@/lib/locale-preference";
@@ -136,7 +136,11 @@ export async function savePutterAction(_previous: AdminActionState, formData: Fo
     const mutations: BatchItem<"pg">[] = [putterMutation];
 
     // Specifications in the original language live in the item's own columns.
-    const original = translationRow(id, ORIGINAL_LOCALE, data, {}, {});
+    // The owner's private notes are kept once, with the original.
+    const original = {
+      ...translationRow(id, ORIGINAL_LOCALE, data, {}, {}),
+      ...Object.fromEntries(internalNoteFields.map((field) => [field, data[field] || null])),
+    };
     if (data.translations) {
       const allowed = new Set<string>(textFieldsForCategory(selectedCategory.slug));
       const pick = <T,>(values: Record<string, T>, names: Iterable<string>) => Object.fromEntries([...names].filter((name) => allowed.has(name) && values[name]).map((name) => [name, values[name]]));
@@ -183,14 +187,12 @@ export async function savePutterAction(_previous: AdminActionState, formData: Fo
 
 export interface ImportedListing { brand: string; catalogCategoryId: string | null; content: ListingContent }
 
-/** Text only. Photos, price, measurements and certificate details belong to the physical item. */
+/** Visitor-facing text only. Photos, price, measurements and the internal record belong to the physical item. */
 export async function importListingTextAction(id: string): Promise<ImportedListing | null> {
   await requireAdmin();
   const source = await getAdminPutterEditor(String(id));
   if (!source) return null;
-  const { original, translations } = source.content;
-  for (const text of [original, ...Object.values(translations).map((translation) => translation.text)]) delete text.coaStatus;
-  return { brand: source.brand, catalogCategoryId: source.catalogCategoryId ?? null, content: { original, translations } };
+  return { brand: source.brand, catalogCategoryId: source.catalogCategoryId ?? null, content: source.content };
 }
 
 export async function deletePutterAction(formData: FormData) {

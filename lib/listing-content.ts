@@ -5,12 +5,15 @@ import { adminLocales, locales, type AdminLocale, type Locale } from "@/lib/type
 // under this key, next to one row for each visitor language.
 export const ORIGINAL_LOCALE = "original";
 
-export const copyFieldLimits = {
-  title: 180, subtitle: 240, overview: 6000, collectorNotes: 6000, conditionNotes: 6000,
-  provenanceText: 6000, includedItems: 6000, seoTitle: 180, seoDescription: 320,
-} as const;
+export const copyFieldLimits = { title: 180, subtitle: 240, overview: 6000 } as const;
 
-const generalSpecificationLimits = { model: 120, modelFamily: 120, category: 120, coaStatus: 80, location: 120 } as const;
+// The owner's private notes. They are written once, never translated and never sent to visitors.
+export const internalNoteFields = ["collectorNotes", "conditionNotes", "includedItems", "provenanceText"] as const;
+export type InternalNoteField = (typeof internalNoteFields)[number];
+export type InternalNotes = Partial<Record<InternalNoteField, string>>;
+export const internalNoteLimit = 6000;
+
+const generalSpecificationLimits = { model: 120, modelFamily: 120, category: 120, location: 120 } as const;
 const putterSpecificationLimits = {
   headStyle: 120, headMaterial: 120, finish: 120, neckType: 120, alignmentAid: 160,
   shaft: 160, grip: 160, headcover: 160, paintFill: 160,
@@ -120,14 +123,28 @@ export function dropOrphanedText(source: ListingText, translation: ListingTransl
 }
 
 type StoredTranslation = { locale: string; specifications?: SpecificationText | null; sourceFingerprints?: Partial<Record<TextField, string>> | null }
-  & Partial<Record<CopyField, string | null>>;
+  & Partial<Record<CopyField | InternalNoteField, string | null>>;
 type StoredListing = { brand: string; model: string; categorySpecifications?: object | null }
   & Partial<Record<Exclude<SpecificationTextField, "model" | keyof typeof categorySpecificationLimits>, string | null>>;
 
 function storedText(row: StoredTranslation): ListingText {
-  const values: ListingText = { ...row.specifications };
+  const values: ListingText = {};
+  // Rows can still hold values for fields that are no longer translated.
+  for (const field of specificationTextFields) values[field] = normalizeText(row.specifications?.[field]);
   for (const field of copyFields) values[field] = normalizeText(row[field]);
   return Object.fromEntries(Object.entries(values).filter(([, value]) => value));
+}
+
+/** Older listings kept these notes once per language, so fall back to the language the owner uses. */
+export function internalNotes(rows: StoredTranslation[], preferred: AdminLocale): InternalNotes {
+  const ordered = [ORIGINAL_LOCALE, preferred, ...adminLocales].map((locale) => rows.find((row) => row.locale === locale));
+  return Object.fromEntries(internalNoteFields.map((field) => [field, normalizeText(ordered.find((row) => normalizeText(row?.[field]))?.[field])]));
+}
+
+/** Whether a certificate or serial field holds a real entry rather than a way of writing "none". */
+export function isOnRecord(value: string | null | undefined) {
+  const text = normalizeText(value).replace(/[.。]+$/, "");
+  return Boolean(text) && !/^(?:no|none|nil|wu|n\/?a|not included|无|無|没有|沒有|未有|[-–—/]+)$/i.test(text);
 }
 
 /** Turn stored rows into the single original plus one editable copy per language. */
@@ -155,7 +172,7 @@ export function listingContent(record: StoredListing, rows: StoredTranslation[],
     const row = rows.find((item) => item.locale === locale);
     if (!row) continue;
     const text = storedText(row);
-    const fingerprints = { ...row.sourceFingerprints };
+    const fingerprints = Object.fromEntries(Object.entries(row.sourceFingerprints ?? {}).filter(([field]) => field in textFieldLimits)) as ListingTranslation["fingerprints"];
     if (!savedOriginal) {
       // Blank titles used to be filled with maker and model. That still reads well in English,
       // but in Chinese it is not a translation of the title the owner wrote.

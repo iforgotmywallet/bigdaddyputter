@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { localizedSpecifications } from "@/lib/i18n/catalogue";
 import { samplePutters } from "@/lib/data/sample-putters";
-import { dropOrphanedText, fieldState, fingerprint, listingContent, listingSlug, listingTitle, textFieldsForCategory, translatedLimit } from "@/lib/listing-content";
+import { dropOrphanedText, fieldState, fingerprint, internalNotes, isOnRecord, listingContent, listingSlug, listingTitle, textFieldsForCategory, translatedLimit } from "@/lib/listing-content";
 import { slugSchema } from "@/lib/validation/collection";
 import { translateRequestSchema } from "@/lib/validation/admin";
 
@@ -24,12 +24,12 @@ describe("listing content", () => {
 
   it("opens an older listing from its most complete language without marking its translations outdated", () => {
     const content = listingContent(record, [
-      { locale: "zh-hant", title: "推桿", overview: "介紹", collectorNotes: "筆記" },
+      { locale: "zh-hant", title: "推桿", subtitle: "規格", overview: "介紹" },
       { locale: "en", title: "Scotty Cameron Timeless", overview: "Overview" },
     ], "en");
     expect(content.original).toMatchObject({ title: "推桿", overview: "介紹", model: "Timeless", headMaterial: "德国不锈钢" });
     expect(fieldState(content.original.overview, content.translations.en, "overview")).toBe("current");
-    expect(fieldState(content.original.collectorNotes, content.translations.en, "collectorNotes")).toBe("missing");
+    expect(fieldState(content.original.subtitle, content.translations.en, "subtitle")).toBe("missing");
   });
 
   it("does not treat an old generated title as a translation", () => {
@@ -70,6 +70,23 @@ describe("listing content", () => {
   it("gives translated specifications room to grow within the column limits", () => {
     expect(translatedLimit("headMaterial")).toBeGreaterThan(120);
     expect(translatedLimit("title")).toBe(180);
+  });
+
+  it("keeps private notes out of the translated text", () => {
+    const rows = [
+      { locale: "zh-hans", title: "推杆", conditionNotes: "轻微划痕", specifications: { coaStatus: "A-1", headMaterial: "钢" } as never, sourceFingerprints: { conditionNotes: "x", coaStatus: "y", title: "z" } as never },
+      { locale: "en", title: "Putter", conditionNotes: "Light marks", includedItems: "Headcover" },
+    ];
+    const content = listingContent(record, rows, "zh-hans");
+    expect(JSON.stringify(content)).not.toMatch(/A-1|轻微划痕|Light marks|conditionNotes|coaStatus/);
+    expect(internalNotes(rows, "zh-hans")).toMatchObject({ conditionNotes: "轻微划痕", includedItems: "Headcover" });
+    expect(internalNotes([{ locale: "original", conditionNotes: "已核对" }, ...rows], "en").conditionNotes).toBe("已核对");
+    for (const locale of ["conditionNotes", "coaStatus"]) expect(textFieldsForCategory("putters")).not.toContain(locale);
+  });
+
+  it("tells a real certificate or serial entry from a way of writing none", () => {
+    for (const value of ["A-074922", "Included — A-074011", "0", "Wu-12"]) expect(isOnRecord(value)).toBe(true);
+    for (const value of ["", "  ", null, undefined, "无", "無", "wu", "None", "N/A", "-", "没有。"]) expect(isOnRecord(value)).toBe(false);
   });
 
   it("only accepts known languages and fields for translation", () => {

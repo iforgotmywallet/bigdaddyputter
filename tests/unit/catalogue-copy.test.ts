@@ -5,7 +5,7 @@ import { catalogSeedItems } from "@/db/catalog-seed-items";
 import { DEFAULT_CATALOG_CATEGORIES, defaultSettings } from "@/lib/constants";
 import { getMessages } from "@/lib/i18n";
 import { categoryCopy, productCopy, siteCopy } from "@/lib/i18n/catalogue";
-import { adminLocales, visitorOnlyLocales, type Putter, type PutterTranslation, type VisitorOnlyLocale } from "@/lib/types";
+import { adminLocales, visitorOnlyLocales, type AdminLocale, type Putter, type PutterTranslation, type VisitorOnlyLocale } from "@/lib/types";
 import { idProducts } from "@/messages/products/id";
 import { msProducts } from "@/messages/products/ms";
 import { thProducts } from "@/messages/products/th";
@@ -15,12 +15,17 @@ const translations: Record<VisitorOnlyLocale, Record<string, PutterTranslation>>
   vi: viProducts, th: thProducts, ms: msProducts, id: idProducts,
 };
 
+function visitorCopy(seed: (typeof catalogSeedItems)[number], locale: AdminLocale): PutterTranslation {
+  const { title, subtitle, overview } = seed.translations[locale];
+  return { title, subtitle, overview };
+}
+
 // The owner's live text and the reference seed must be independent objects.
 function listing(seed = catalogSeedItems[0]): Putter {
   const timestamp = seed.publishedAt.toISOString();
   return {
     ...seed, isNewArrival: false, publishedAt: timestamp, updatedAt: timestamp, images: [], tags: [],
-    translations: structuredClone(seed.translations),
+    translations: { "zh-hant": visitorCopy(seed, "zh-hant"), "zh-hans": visitorCopy(seed, "zh-hans"), en: visitorCopy(seed, "en") },
   };
 }
 
@@ -59,10 +64,10 @@ describe.each(visitorOnlyLocales)("visitor catalogue in %s", (locale) => {
     expect(categoryCopy(category, locale)).toEqual({ name: categories.putters.name, description: "Members' preview" });
 
     const item = listing();
-    item.translations.en.conditionNotes = "Grip replaced";
-    item.translations.en.includedItems = "";
+    item.translations.en.overview = "Grip replaced";
+    item.translations.en.subtitle = "";
     const original = structuredClone(item.translations);
-    expect(productCopy(item, locale)).toEqual({ ...translations[locale][item.slug], conditionNotes: "Grip replaced", includedItems: "" });
+    expect(productCopy(item, locale)).toEqual({ ...translations[locale][item.slug], overview: "Grip replaced", subtitle: "" });
     expect(item.translations).toEqual(original);
   });
 
@@ -90,5 +95,5 @@ it.each(adminLocales)("keeps original %s site, category and item copy", (locale)
   for (const category of DEFAULT_CATALOG_CATEGORIES) {
     expect(categoryCopy(category, locale)).toEqual({ name: category.name[locale], description: category.description[locale] });
   }
-  for (const seed of catalogSeedItems) expect(productCopy(listing(seed), locale)).toEqual(seed.translations[locale]);
+  for (const seed of catalogSeedItems) expect(productCopy(listing(seed), locale)).toEqual(visitorCopy(seed, locale));
 });

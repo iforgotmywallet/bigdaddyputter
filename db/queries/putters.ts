@@ -5,7 +5,7 @@ import { getCatalogCategories } from "@/db/queries/categories";
 import { DEFAULT_CATALOG_CATEGORIES } from "@/lib/constants";
 import { samplePutters } from "@/lib/data/sample-putters";
 import { localizedSpecifications, productCopy } from "@/lib/i18n/catalogue";
-import { clipText, fingerprint, isCategorySpecification, ORIGINAL_LOCALE, type CopyField, type SpecificationText, type SpecificationTextField } from "@/lib/listing-content";
+import { fingerprint, isCategorySpecification, isOnRecord, ORIGINAL_LOCALE, specificationTextFields, type CopyField, type SpecificationText, type SpecificationTextField } from "@/lib/listing-content";
 import { statusOrder } from "@/lib/formatting";
 import { locales, visitorOnlyLocales, type CollectionFilters, type Locale, type PriceMode, type Putter, type PutterStatus } from "@/lib/types";
 
@@ -16,6 +16,8 @@ function normalizeStatus(value: string): PutterStatus {
 // A specification that changed after it was translated is shown as entered, never with the old value.
 function currentSpecifications(item: typeof putters.$inferSelect, row?: typeof putterTranslations.$inferSelect): SpecificationText {
   return Object.fromEntries((Object.entries(row?.specifications ?? {}) as [SpecificationTextField, string][]).filter(([field]) => {
+    // Only fields visitors may see. Older rows can also hold a translated certificate entry.
+    if (!specificationTextFields.includes(field)) return false;
     const value = (isCategorySpecification(field) ? item.categorySpecifications : item as Record<string, unknown>)?.[field as never];
     return typeof value === "string" && row?.sourceFingerprints[field] === fingerprint(value);
   }));
@@ -53,19 +55,7 @@ async function hydratePublished(): Promise<Putter[]> {
         return original && basis && basis !== fingerprint(original[field] ?? "") ? "" : saved?.[field] || "";
       };
       const text = (field: CopyField) => translated(field) || original?.[field] || "";
-      const title = text("title") || fallbackTitle;
-      const overview = text("overview");
-      return {
-        title,
-        subtitle: text("subtitle"),
-        overview,
-        collectorNotes: text("collectorNotes"),
-        conditionNotes: text("conditionNotes"),
-        provenanceText: text("provenanceText"),
-        includedItems: text("includedItems"),
-        seoTitle: translated("seoTitle") || translated("title") || original?.seoTitle || title,
-        seoDescription: translated("seoDescription") || clipText(translated("overview") || original?.seoDescription || overview, 320),
-      };
+      return { title: text("title") || fallbackTitle, subtitle: text("subtitle"), overview: text("overview") };
     };
     return {
       id: row.id, slug: row.slug, brand: row.brand, model: row.model, modelFamily: row.modelFamily ?? undefined,
@@ -78,9 +68,9 @@ async function hydratePublished(): Promise<Putter[]> {
       neckType: row.neckType ?? undefined, alignmentAid: row.alignmentAid ?? undefined, lengthInches: row.lengthInches ?? undefined,
       headWeightGrams: row.headWeightGrams ?? undefined,
       shaft: row.shaft ?? undefined, grip: row.grip ?? undefined, headcover: row.headcover ?? undefined, paintFill: row.paintFill ?? undefined,
-      coaStatus: row.coaStatus ?? undefined, serialNumber: row.serialNumber ?? undefined, conditionScore: row.conditionScore ?? undefined,
+      hasCoa: isOnRecord(row.coaStatus), hasSerialNumber: isOnRecord(row.serialNumber), conditionScore: row.conditionScore ?? undefined,
       priceMode: normalizePriceMode(row.priceMode), priceCents: row.priceCents ?? undefined, priceCurrency: row.priceCurrency ?? undefined,
-      location: row.location ?? undefined, provenanceSummary: row.provenanceSummary ?? undefined, isFeatured: row.isFeatured, isNewArrival: row.isNewArrival,
+      location: row.location ?? undefined, isFeatured: row.isFeatured, isNewArrival: row.isNewArrival,
       isPublished: row.isPublished, displayOrder: row.displayOrder, publishedAt: row.publishedAt?.toISOString(), updatedAt: row.updatedAt.toISOString(),
       translations: {
         "zh-hant": translationFor("zh-hant"), "zh-hans": translationFor("zh-hans"), en: translationFor("en"),

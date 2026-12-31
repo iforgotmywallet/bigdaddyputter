@@ -62,14 +62,9 @@ export interface PutterTranslation {
   title: string;
   subtitle: string;
   overview: string;
-  collectorNotes: string;
-  conditionNotes: string;
-  provenanceText: string;
-  includedItems: string;
-  seoTitle: string;
-  seoDescription: string;
 }
 
+/** What visitors may see. The certificate, serial number and private notes stay on the server. */
 export interface Putter {
   id: string;
   slug: string;
@@ -93,14 +88,13 @@ export interface Putter {
   grip?: string;
   headcover?: string;
   paintFill?: string;
-  coaStatus?: string;
-  serialNumber?: string;
+  hasCoa?: boolean;
+  hasSerialNumber?: boolean;
   conditionScore?: number;
   priceMode: PriceMode;
   priceCents?: number;
   priceCurrency?: string;
   location?: string;
-  provenanceSummary?: string;
   isFeatured: boolean;
   isNewArrival: boolean;
   isPublished: boolean;

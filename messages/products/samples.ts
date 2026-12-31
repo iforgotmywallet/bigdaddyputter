@@ -1,4 +1,3 @@
-import { BRAND_NAME } from "@/lib/constants";
 import type { PutterTranslation, VisitorOnlyLocale } from "@/lib/types";
 
 type SampleCopy = Record<VisitorOnlyLocale, [subtitle: string, overview: string]>;
@@ -54,39 +53,8 @@ const samples: Record<string, SampleCopy> = {
   },
 };
 
-const notes = {
-  vi: {
-    collectorNotes: "Nhìn từ mọi góc độ, các tỷ lệ đều được cân nhắc kỹ lưỡng. Càng quan sát gần, càng thấy rõ những chi tiết tinh tế của người thợ.",
-    conditionNotes: "Gậy được nhà sưu tầm giữ gìn cẩn thận. Ảnh cho thấy vài dấu vết nhẹ khi cầm nắm. Không có thông tin xác nhận việc phục chế.",
-    provenanceText: "Gậy được mua qua một nhà cung cấp chuyên về putter mà nhà sưu tầm quen biết. Người thực sự quan tâm có thể liên hệ để biết thêm chi tiết. Đây là dữ liệu mẫu, cần xác minh trước khi đăng chính thức.",
-    includedItems: "Gậy putter, tay cầm đã lắp và bọc đầu gậy đồng bộ như trong ảnh.",
-  },
-  th: {
-    collectorNotes: "สัดส่วนของพัตเตอร์ผ่านการออกแบบอย่างพิถีพิถันทุกมุม เมื่อพิจารณาใกล้ ๆ จะเห็นรายละเอียดเล็ก ๆ ที่แสดงถึงฝีมือช่าง",
-    conditionNotes: "นักสะสมเก็บรักษาไว้อย่างดี มีรอยเล็กน้อยจากการหยิบจับตามที่เห็นในภาพ ไม่มีข้อมูลยืนยันว่าเคยผ่านการบูรณะ",
-    provenanceText: "ได้มาจากผู้เชี่ยวชาญด้านพัตเตอร์ที่นักสะสมรู้จัก ผู้สนใจจริงสามารถสอบถามรายละเอียดเพิ่มเติมได้ ข้อมูลนี้เป็นตัวอย่างสำหรับการพัฒนาเว็บไซต์และต้องตรวจสอบก่อนเผยแพร่จริง",
-    includedItems: "พัตเตอร์พร้อมกริปที่ติดตั้งแล้วและที่ครอบหัวพัตเตอร์เข้าชุดกันตามภาพ",
-  },
-  ms: {
-    collectorNotes: "Dari setiap sudut, bentuknya tampak seimbang. Apabila dilihat dari dekat, terserlah kehalusan kerja tangan pembuatnya.",
-    conditionNotes: "Dijaga rapi oleh pengumpul. Foto menunjukkan sedikit kesan pengendalian. Tiada maklumat yang mengesahkan kerja pemulihan pernah dilakukan.",
-    provenanceText: "Diperoleh daripada pembekal khusus yang dikenali oleh pengumpul. Mereka yang benar-benar berminat boleh meminta butiran lanjut. Maklumat contoh ini perlu disahkan sebelum diterbitkan.",
-    includedItems: "Putter dengan pemegang yang sudah dipasang dan sarung kepala sedondon seperti dalam foto.",
-  },
-  id: {
-    collectorNotes: "Dari setiap sudut, proporsinya tampak dipertimbangkan dengan saksama. Detail kecil hasil keterampilan perajin semakin terlihat dari dekat.",
-    conditionNotes: "Dirawat dengan baik oleh kolektor. Foto memperlihatkan sedikit bekas sentuhan. Tidak ada keterangan yang memastikan putter pernah direstorasi.",
-    provenanceText: "Diperoleh melalui pemasok spesialis yang dikenal oleh kolektor. Peminat serius dapat meminta keterangan lebih lanjut. Data contoh ini perlu diverifikasi sebelum diterbitkan.",
-    includedItems: "Putter dengan grip yang sudah terpasang dan penutup kepala yang serasi seperti pada foto.",
-  },
-} satisfies Record<VisitorOnlyLocale, Pick<PutterTranslation, "collectorNotes" | "conditionNotes" | "provenanceText" | "includedItems">>;
-
 export function sampleTranslation(slug: string, title: string, locale: VisitorOnlyLocale): PutterTranslation | undefined {
   if (!Object.hasOwn(samples, slug)) return undefined;
   const [subtitle, overview] = samples[slug][locale];
-  return {
-    title, subtitle, overview, ...notes[locale],
-    seoTitle: `${title} | ${BRAND_NAME}`,
-    seoDescription: overview,
-  };
+  return { title, subtitle, overview };
 }

@@ -59,9 +59,8 @@ export const ms = {
     },
   },
   product: {
-    overview: "Ringkasan", collectorNotes: "Catatan pengumpul", condition: "Keadaan", provenance: "Asal usul",
-    included: "Kelengkapan yang disertakan", objectNotes: "Catatan tentang item", recorded: "Ukuran dan rekod",
-    specifications: "Spesifikasi", inquiry: "Tanya tentang item ini", inquiryEyebrow: "Pertanyaan tentang item",
+    overview: "Ringkasan", recorded: "Ukuran dan rekod",
+    onRecord: "Ada dalam rekod", specifications: "Spesifikasi", inquiry: "Tanya tentang item ini", inquiryEyebrow: "Pertanyaan tentang item",
     reservedNotice: "Item ini sudah ditempah. Anda masih boleh menghubungi kami untuk bertanya.",
     collectionOnlyNotice: "Item ini sebahagian daripada koleksi peribadi dan bukan untuk dijual.",
     authenticity: "Halaman ini merekodkan item sebenar dalam koleksi. Semua foto menunjukkan item ini, melainkan dinyatakan sebaliknya.",

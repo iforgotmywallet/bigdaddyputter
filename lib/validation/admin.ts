@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { adminLocales, locales, type Locale } from "@/lib/types";
-import { copyFieldLimits, dropOrphanedText, generatedTitle, normalizeText, textFields, translatedLimit, type ListingText, type ListingTranslation, type ListingTranslations, type TextField } from "@/lib/listing-content";
+import { copyFieldLimits, dropOrphanedText, generatedTitle, internalNoteLimit, normalizeText, textFields, translatedLimit, type ListingText, type ListingTranslation, type ListingTranslations, type TextField } from "@/lib/listing-content";
 import { isManagedMediaKey, mediaTypes } from "@/lib/images/paths";
 
 export const adminLoginSchema = z.object({ password: z.string().min(8).max(200) });
@@ -146,12 +146,10 @@ export const putterAdminSchema = z.object({
   title: optionalCopy(copyFieldLimits.title),
   subtitle: optionalCopy(copyFieldLimits.subtitle),
   overview: optionalCopy(copyFieldLimits.overview),
-  collectorNotes: optionalCopy(copyFieldLimits.collectorNotes),
-  conditionNotes: optionalCopy(copyFieldLimits.conditionNotes),
-  provenanceText: optionalCopy(copyFieldLimits.provenanceText),
-  includedItems: optionalCopy(copyFieldLimits.includedItems),
-  seoTitle: optionalCopy(copyFieldLimits.seoTitle),
-  seoDescription: optionalCopy(copyFieldLimits.seoDescription),
+  collectorNotes: optionalCopy(internalNoteLimit),
+  conditionNotes: optionalCopy(internalNoteLimit),
+  includedItems: optionalCopy(internalNoteLimit),
+  provenanceText: optionalCopy(internalNoteLimit),
   translationsJson: translationsSchema.optional(),
   status: z.enum(["available", "reserved", "sold", "display_only", "private"]).catch("private"),
   priceMode: z.enum(["hidden", "amount", "on_request"]).catch("hidden"),

@@ -55,8 +55,7 @@ export const id = {
     sortOptions: { featured: "Pilihan kolektor", newest: "Terakhir ditambahkan", model: "Nama barang", year: "Tahun rilis terbaru", price: "Harga terendah", price_desc: "Harga tertinggi", availability: "Ketersediaan" },
   },
   product: {
-    overview: "Ringkasan", collectorNotes: "Catatan kolektor", condition: "Kondisi", provenance: "Asal-usul", included: "Kelengkapan",
-    objectNotes: "Tentang barang ini", recorded: "Hasil pengukuran dan pencatatan", specifications: "Spesifikasi",
+    overview: "Ringkasan", recorded: "Hasil pengukuran dan pencatatan", onRecord: "Tercatat", specifications: "Spesifikasi",
     inquiry: "Tanyakan barang ini", inquiryEyebrow: "Pertanyaan tentang barang",
     reservedNotice: "Barang ini sudah dipesan. Anda tetap bisa menghubungi kami untuk bertanya.",
     collectionOnlyNotice: "Barang ini merupakan bagian dari koleksi pribadi dan tidak dijual.",

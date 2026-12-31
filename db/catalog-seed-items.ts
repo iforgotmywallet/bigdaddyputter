@@ -8,8 +8,6 @@ interface CatalogSeedTranslation {
   conditionNotes: string;
   provenanceText: string;
   includedItems: string;
-  seoTitle: string;
-  seoDescription: string;
 }
 
 interface CatalogSeedImage {
@@ -98,8 +96,6 @@ export const catalogSeedItems: CatalogSeedItem[] = [
         conditionNotes: "Presented as a collector-grade example. Inspect the face, sole, finish, shaft, grip, and accessories against the current photographs before completing a transaction.",
         provenanceText: "Catalogued from the Tour Putter Gallery source listing. Verify the physical putter, certificate, and accessories before publication.",
         includedItems: "Tiffany For Tour Use Only Circle T grip, Camo Bulldog Tiffany Circle T headcover, and Certificate of Authenticity A-074011.",
-        seoTitle: "Tom Kim-Style GSS Circle T 360G | ScottyGoldenBell",
-        seoDescription: "Tour Only Scotty Cameron GSS Timeless TourType Circle T putter in a 34-inch, 360-gram Tom Kim-style configuration.",
       },
       "zh-hant": {
         title: "Scotty Cameron Tour Only GSS Timeless TourType Circle T 360G｜Tom Kim 規格",
@@ -109,8 +105,6 @@ export const catalogSeedItems: CatalogSeedItem[] = [
         conditionNotes: "本件按收藏級別記錄；交易前請按最新照片核對桿面、桿底、表面處理、桿身、握把及隨附配件。",
         provenanceText: "資料依據 Tour Putter Gallery 商品記錄整理；正式發布前應再次核對實物、原廠認證書與配件。",
         includedItems: "Tiffany For Tour Use Only Circle T 握把、Camo Bulldog Tiffany Circle T 桿頭套，以及原廠認證書 A-074011。",
-        seoTitle: "Tom Kim 規格 GSS Circle T 360G｜ScottyGoldenBell",
-        seoDescription: "Scotty Cameron Tour Only GSS Timeless TourType Circle T 推桿，34 吋、360 克 Tom Kim 風格配置。",
       },
       "zh-hans": {
         title: "Scotty Cameron Tour Only GSS Timeless TourType Circle T 360G｜Tom Kim 规格",
@@ -120,8 +114,6 @@ export const catalogSeedItems: CatalogSeedItem[] = [
         conditionNotes: "本件按收藏级别记录；交易前请根据最新照片核对杆面、杆底、表面处理、杆身、握把及随附配件。",
         provenanceText: "资料根据 Tour Putter Gallery 商品记录整理；正式发布前应再次核对实物、原厂认证书与配件。",
         includedItems: "Tiffany For Tour Use Only Circle T 握把、Camo Bulldog Tiffany Circle T 杆头套，以及原厂认证书 A-074011。",
-        seoTitle: "Tom Kim 规格 GSS Circle T 360G｜ScottyGoldenBell",
-        seoDescription: "Scotty Cameron Tour Only GSS Timeless TourType Circle T 推杆，34 英寸、360 克 Tom Kim 风格配置。",
       },
     },
     images: [
@@ -179,8 +171,6 @@ export const catalogSeedItems: CatalogSeedItem[] = [
         conditionNotes: "Recorded as new. Confirm the embroidery, seams, lining, closure, and any original packaging against current photographs.",
         provenanceText: "Catalogued from The Golf Hub listing at $149.95, with the broader resale range used only as market context.",
         includedItems: "One Gentleman Jackpot blade putter headcover.",
-        seoTitle: "2026 Gentleman Jackpot Headcover | ScottyGoldenBell",
-        seoDescription: "Scotty Cameron 2026 Gentleman Jackpot Open Championship blade putter headcover with multicolor embroidery.",
       },
       "zh-hant": {
         title: "2026 英國公開賽 Gentleman Jackpot 刀背型推桿套",
@@ -190,8 +180,6 @@ export const catalogSeedItems: CatalogSeedItem[] = [
         conditionNotes: "本件按全新狀態記錄；請按最新照片核對刺繡、縫線、內裡、開合位置及原裝包裝。",
         provenanceText: "資料依據 The Golf Hub 的 149.95 美元商品記錄整理；其他成交區間僅作市場參考。",
         includedItems: "Gentleman Jackpot 刀背型推桿套一個。",
-        seoTitle: "2026 Gentleman Jackpot 推桿套｜ScottyGoldenBell",
-        seoDescription: "Scotty Cameron 2026 英國公開賽 Gentleman Jackpot 刀背型推桿套，配多色刺繡。",
       },
       "zh-hans": {
         title: "2026 英国公开赛 Gentleman Jackpot 刀背型推杆套",
@@ -201,8 +189,6 @@ export const catalogSeedItems: CatalogSeedItem[] = [
         conditionNotes: "本件按全新状态记录；请根据最新照片核对刺绣、缝线、内衬、开合位置及原装包装。",
         provenanceText: "资料根据 The Golf Hub 的 149.95 美元商品记录整理；其他成交区间仅作市场参考。",
         includedItems: "Gentleman Jackpot 刀背型推杆套一个。",
-        seoTitle: "2026 Gentleman Jackpot 推杆套｜ScottyGoldenBell",
-        seoDescription: "Scotty Cameron 2026 英国公开赛 Gentleman Jackpot 刀背型推杆套，配多色刺绣。",
       },
     },
     images: [{
@@ -253,8 +239,6 @@ export const catalogSeedItems: CatalogSeedItem[] = [
         conditionNotes: "Recorded as new. Confirm the fabric, stand mechanism, dividers, straps, zippers, pockets, and rain hood against current photographs.",
         provenanceText: "Product details follow the official Scotty Cameron archive; the displayed $900 reference value follows the supplied eBay resale listing.",
         includedItems: "Pathfinder stand bag and matching rain hood.",
-        seoTitle: "2026 Scotty Soup Pathfinder Stand Bag | ScottyGoldenBell",
-        seoDescription: "2026 U.S. Open Scotty Cameron Scotty Soup Pathfinder stand bag in Liberty Blue with Circle T details.",
       },
       "zh-hant": {
         title: "2026 美國公開賽 Scotty Soup Pathfinder 企袋",
@@ -264,8 +248,6 @@ export const catalogSeedItems: CatalogSeedItem[] = [
         conditionNotes: "本件按全新狀態記錄；請按最新照片核對布料、支架、分隔、肩帶、拉鏈、口袋及防雨罩。",
         provenanceText: "產品資料依據 Scotty Cameron 官方歷史檔案整理；頁面所示 900 美元參考價來自指定的 eBay 二手市場記錄。",
         includedItems: "Pathfinder 企袋及同款防雨罩。",
-        seoTitle: "2026 Scotty Soup Pathfinder 企袋｜ScottyGoldenBell",
-        seoDescription: "2026 美國公開賽 Scotty Cameron Scotty Soup Pathfinder Liberty Blue 企袋，配 Circle T 細節。",
       },
       "zh-hans": {
         title: "2026 美国公开赛 Scotty Soup Pathfinder 支架球包",
@@ -275,8 +257,6 @@ export const catalogSeedItems: CatalogSeedItem[] = [
         conditionNotes: "本件按全新状态记录；请根据最新照片核对面料、支架、分隔、肩带、拉链、口袋及防雨罩。",
         provenanceText: "产品资料根据 Scotty Cameron 官方历史档案整理；页面所示 900 美元参考价来自指定的 eBay 二手市场记录。",
         includedItems: "Pathfinder 支架球包及同款防雨罩。",
-        seoTitle: "2026 Scotty Soup Pathfinder 球包｜ScottyGoldenBell",
-        seoDescription: "2026 美国公开赛 Scotty Cameron Scotty Soup Pathfinder Liberty Blue 支架球包，配 Circle T 细节。",
       },
     },
     images: [{
@@ -323,8 +303,6 @@ export const catalogSeedItems: CatalogSeedItem[] = [
         conditionNotes: "Recorded as new from the source listing. Confirm both faces, edges, finish, dimensions, and any pouch or packaging against current photographs.",
         provenanceText: "Catalogued from the supplied eBay sold listing, item 157990665391. The $250 amount is a historical sold reference, not a current asking price.",
         includedItems: "One Circle T SSS ball marker / coin. Packaging was not verified from the supplied listing.",
-        seoTitle: "2026 Gallery Circle T SSS Ball Marker | ScottyGoldenBell",
-        seoDescription: "2026 Scotty Cameron Gallery Circle T SSS ball marker in black and pink, catalogued from a $250 sold example.",
       },
       "zh-hant": {
         title: "2026 Gallery Circle T SSS 高爾夫球標｜黑／粉紅",
@@ -334,8 +312,6 @@ export const catalogSeedItems: CatalogSeedItem[] = [
         conditionNotes: "本件按來源記錄列為全新；請按最新照片核對正反兩面、邊緣、表面處理、尺寸，以及是否附有收納袋或包裝。",
         provenanceText: "資料依據指定的 eBay 已成交商品 157990665391 整理；250 美元為歷史成交參考，並非目前叫價。",
         includedItems: "Circle T SSS 高爾夫球標／紀念幣一枚；指定商品記錄未能確認包裝。",
-        seoTitle: "2026 Gallery Circle T SSS 高爾夫球標｜ScottyGoldenBell",
-        seoDescription: "2026 Scotty Cameron Gallery Circle T SSS 黑粉配色高爾夫球標，參考成交價 250 美元。",
       },
       "zh-hans": {
         title: "2026 Gallery Circle T SSS 高尔夫球标｜黑／粉红",
@@ -345,8 +321,6 @@ export const catalogSeedItems: CatalogSeedItem[] = [
         conditionNotes: "本件按来源记录列为全新；请根据最新照片核对正反两面、边缘、表面处理、尺寸，以及是否附有收纳袋或包装。",
         provenanceText: "资料根据指定的 eBay 已成交商品 157990665391 整理；250 美元为历史成交参考，并非当前报价。",
         includedItems: "Circle T SSS 高尔夫球标／纪念币一枚；指定商品记录未能确认包装。",
-        seoTitle: "2026 Gallery Circle T SSS 高尔夫球标｜ScottyGoldenBell",
-        seoDescription: "2026 Scotty Cameron Gallery Circle T SSS 黑粉配色高尔夫球标，参考成交价 250 美元。",
       },
     },
     images: [

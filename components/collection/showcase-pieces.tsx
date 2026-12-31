@@ -11,7 +11,7 @@ export function ShowcasePieces({ putters, locale, headingLevel: Heading = "h2", 
     const copy = productCopy(putter, locale);
     const cover = putter.images.find((image) => image.isPrimary) ?? putter.images[0];
     const href = `/${locale}/collection/${putter.slug}`;
-    const note = copy.collectorNotes || copy.overview;
+    const note = copy.overview;
     return <article className="showcase-piece" key={putter.id}>
       <Link className="showcase-image" href={href} tabIndex={-1} aria-hidden="true">
         {cover ? <Image src={stillSource(cover.src)} alt="" width={cover.width} height={cover.height} sizes="(max-width: 800px) 100vw, 58vw" priority={priority && index === 0} /> : null}

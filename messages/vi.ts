@@ -55,8 +55,7 @@ export const vi = {
     sortOptions: { featured: "Nổi bật", newest: "Mới bổ sung", model: "Tên", year: "Năm phát hành mới nhất", price: "Giá thấp đến cao", price_desc: "Giá cao đến thấp", availability: "Trạng thái" },
   },
   product: {
-    overview: "Tổng quan", collectorNotes: "Ghi chú của nhà sưu tầm", condition: "Tình trạng", provenance: "Nguồn gốc", included: "Vật phẩm đi kèm",
-    objectNotes: "Thông tin chi tiết", recorded: "Số liệu đã ghi nhận", specifications: "Thông số kỹ thuật",
+    overview: "Tổng quan", recorded: "Số liệu đã ghi nhận", onRecord: "Đã lưu hồ sơ", specifications: "Thông số kỹ thuật",
     inquiry: "Hỏi về món này", inquiryEyebrow: "Trao đổi với nhà sưu tầm",
     reservedNotice: "Món này đã có người đặt. Bạn vẫn có thể liên hệ để tìm hiểu thêm.",
     collectionOnlyNotice: "Món này thuộc bộ sưu tập riêng và không bán.",
