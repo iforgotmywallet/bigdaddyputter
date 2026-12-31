@@ -4,6 +4,8 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:30
 export const PAGE_SIZE = 24;
 export const BRAND_NAME = "ScottyGoldenBell";
 export const BRAND_SHORT_NAME = "SGB";
+/** The brand preselected for new items. */
+export const DEFAULT_ITEM_BRAND = "Scotty Cameron";
 export const DEFAULT_CATALOG_CATEGORY_SLUG = "putters";
 
 export const DEFAULT_CATALOG_CATEGORIES: CatalogCategory[] = [

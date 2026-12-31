@@ -88,8 +88,6 @@ export interface Putter {
   neckType?: string;
   alignmentAid?: string;
   lengthInches?: number;
-  loftDegrees?: number;
-  lieDegrees?: number;
   headWeightGrams?: number;
   shaft?: string;
   grip?: string;
@@ -126,7 +124,7 @@ export interface CollectionFilters {
   year?: number;
   category?: string;
   search?: string;
-  sort: "featured" | "newest" | "model" | "year" | "price" | "availability";
+  sort: "featured" | "newest" | "model" | "year" | "price" | "price_desc" | "availability";
   page: number;
 }
 

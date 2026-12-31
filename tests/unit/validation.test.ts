@@ -132,8 +132,8 @@ describe("admin putter validation", () => {
     }
   });
   it("keeps valid optional details and skips unusable ones without blocking a listing", () => {
-    const item = putterAdminSchema.parse({ ...valid, releaseDate: "2026-06-15", pocketCount: "7", weightPounds: "5.8", loftDegrees: "0" });
-    expect(item).toMatchObject({ releaseDate: "2026-06-15", pocketCount: 7, weightPounds: 5.8, loftDegrees: 0 });
+    const item = putterAdminSchema.parse({ ...valid, releaseDate: "2026-06-15", pocketCount: "7", weightPounds: "5.8", lengthInches: "34" });
+    expect(item).toMatchObject({ releaseDate: "2026-06-15", pocketCount: 7, weightPounds: 5.8, lengthInches: 34 });
     const partial = putterAdminSchema.parse({ ...required, releaseDate: "June 15", headWeightGrams: "unknown", releaseYear: "1000" });
     expect(partial.releaseDate).toBeUndefined();
     expect(partial.headWeightGrams).toBeUndefined();

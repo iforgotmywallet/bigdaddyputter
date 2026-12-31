@@ -76,7 +76,7 @@ async function hydratePublished(): Promise<Putter[]> {
       status: normalizeStatus(row.status),
       headStyle: row.headStyle ?? undefined, headMaterial: row.headMaterial ?? undefined, finish: row.finish ?? undefined,
       neckType: row.neckType ?? undefined, alignmentAid: row.alignmentAid ?? undefined, lengthInches: row.lengthInches ?? undefined,
-      loftDegrees: row.loftDegrees ?? undefined, lieDegrees: row.lieDegrees ?? undefined, headWeightGrams: row.headWeightGrams ?? undefined,
+      headWeightGrams: row.headWeightGrams ?? undefined,
       shaft: row.shaft ?? undefined, grip: row.grip ?? undefined, headcover: row.headcover ?? undefined, paintFill: row.paintFill ?? undefined,
       coaStatus: row.coaStatus ?? undefined, serialNumber: row.serialNumber ?? undefined, conditionScore: row.conditionScore ?? undefined,
       priceMode: normalizePriceMode(row.priceMode), priceCents: row.priceCents ?? undefined, priceCurrency: row.priceCurrency ?? undefined,
@@ -124,6 +124,7 @@ export function filterPublishedPutters(items: Putter[], filters?: Partial<Collec
     case "model": result.sort((a, b) => a.model.localeCompare(b.model)); break;
     case "year": result.sort((a, b) => (b.releaseYear ?? 0) - (a.releaseYear ?? 0)); break;
     case "price": result.sort((a, b) => (a.priceCents ?? Number.MAX_SAFE_INTEGER) - (b.priceCents ?? Number.MAX_SAFE_INTEGER)); break;
+    case "price_desc": result.sort((a, b) => (b.priceCents ?? -1) - (a.priceCents ?? -1)); break;
     case "availability": result.sort((a, b) => statusOrder[a.status] - statusOrder[b.status]); break;
     default: result.sort((a, b) => Number(b.isFeatured) - Number(a.isFeatured) || a.displayOrder - b.displayOrder);
   }

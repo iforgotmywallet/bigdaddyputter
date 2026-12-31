@@ -3,7 +3,7 @@ import { collectionStatuses, type CollectionFilters } from "@/lib/types";
 
 const first = (value: string | string[] | undefined) => Array.isArray(value) ? value[0] : value;
 const optionalShort = z.string().trim().max(100).optional().catch(undefined);
-const sortSchema = z.enum(["featured", "newest", "model", "year", "price", "availability"]).catch("featured");
+const sortSchema = z.enum(["featured", "newest", "model", "year", "price", "price_desc", "availability"]).catch("featured");
 
 export function parseCollectionFilters(params: Record<string, string | string[] | undefined>): CollectionFilters {
   return {

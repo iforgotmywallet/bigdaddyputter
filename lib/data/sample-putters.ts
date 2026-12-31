@@ -86,8 +86,6 @@ export const samplePutters: Putter[] = seeds.map((seed, index) => {
     neckType: seed.headStyle.includes("Center") ? "Center shaft" : seed.headStyle.includes("Long") ? "Long plumbing neck" : "Plumbing neck",
     alignmentAid: "Single hand-painted sight line",
     lengthInches: 34,
-    loftDegrees: 3.5,
-    lieDegrees: 71,
     headWeightGrams: 350 + (index % 3) * 5,
     shaft: "Stepless steel",
     grip: "Stitched leather pistol",

@@ -19,7 +19,8 @@ const labels = {
     newest: "Newest",
     model: "Model",
     year: "Year",
-    price: "Price",
+    price: "Price, low to high",
+    price_desc: "Price, high to low",
     availability: "Availability",
   },
   status: {

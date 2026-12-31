@@ -40,6 +40,8 @@ export interface AdminPutterEditorMessages {
   catalogueState: string;
   catalogueStateIntro: string;
   brand: string;
+  brandOther: string;
+  brandOtherName: string;
   model: string;
   modelFamily: string;
   modelFamilyHelp: string;
@@ -62,8 +64,6 @@ export interface AdminPutterEditorMessages {
   neckType: string;
   alignmentAid: string;
   lengthInches: string;
-  loftDegrees: string;
-  lieDegrees: string;
   headWeightGrams: string;
   shaft: string;
   grip: string;
@@ -225,10 +225,10 @@ const messages = {
       collectorDetails: "Collector details", collectorDetailsIntro: "Document the accompanying pieces, authentication, condition, and internal source record.",
       localizedContent: "Visitor-facing copy", localizedContentIntro: "Write once, in Chinese or English. The Translate button above fills in every other language.",
       catalogueState: "Availability, price, and visibility", catalogueStateIntro: "Status describes the item. Publishing controls whether the record appears on the public site.",
-      brand: "Maker", model: "Item name / model", modelFamily: "Series / product family", modelFamilyHelp: "Group related designs, such as Timeless, Pathfinder, Gentleman Jackpot, or Gallery markers.", catalogCategory: "Main category", category: "Optional subcategory", releaseYear: "Release year",
+      brand: "Brand", brandOther: "Other brand…", brandOtherName: "Enter the brand name", model: "Item name / model", modelFamily: "Series / product family", modelFamilyHelp: "Group related designs, such as Timeless, Pathfinder, Gentleman Jackpot, or Gallery markers.", catalogCategory: "Main category", category: "Optional subcategory", releaseYear: "Release year",
 
       title: "Listing title", subtitle: "One-line specification summary", overview: "Overview", collectorNotes: "Collector notes", conditionNotes: "Condition notes", provenanceText: "Provenance shown to visitors", includedItems: "Included items", seoTitle: "Search title", seoDescription: "Search description",
-      status: "Availability", headMaterial: "Head material", headStyle: "Head shape", finish: "Finish", neckType: "Neck / hosel", alignmentAid: "Alignment aid", lengthInches: "Length (inches)", loftDegrees: "Loft (degrees)", lieDegrees: "Lie (degrees)", headWeightGrams: "Head weight (grams)", shaft: "Shaft", grip: "Grip", headcover: "Headcover", paintFill: "Paint fill", coaStatus: "Certificate of authenticity", coaHelp: "State whether a COA is included and add its number, for example: Included — A-074011.", serialNumber: "Serial / registry number", conditionScore: "Condition score (0–10)", location: "Current location", provenanceSummary: "Internal source / provenance note",
+      status: "Availability", headMaterial: "Head material", headStyle: "Head shape", finish: "Finish", neckType: "Neck / hosel", alignmentAid: "Alignment aid", lengthInches: "Length (inches)", headWeightGrams: "Head weight (grams)", shaft: "Shaft", grip: "Grip", headcover: "Headcover", paintFill: "Paint fill", coaStatus: "Certificate of authenticity", coaHelp: "State whether a COA is included and add its number, for example: Included — A-074011.", serialNumber: "Serial / registry number", conditionScore: "Condition score (0–10)", location: "Current location", provenanceSummary: "Internal source / provenance note",
       priceMode: "Price display", priceAmount: "Price amount", priceAmountHelp: "Enter the normal amount, for example 35000—not cents.", currency: "Currency code", currencyHelp: "Three-letter code such as USD, HKD, CAD, or GBP.",
       newArrival: "New arrival", newArrivalHelp: "Shows a New arrival tag on the item and lists it on the New Arrivals page.",
       featured: "Feature in the catalogue", featuredHelp: "Raises this item in curated collection views after it is published.", published: "Publish to the website", publishedHelp: "Makes the record visible to visitors unless its availability is Private.", saving: "Saving…", save: "Save item",
@@ -315,10 +315,10 @@ const messages = {
       collectorDetails: "收藏資料", collectorDetailsIntro: "記錄隨附配件、認證、品相，以及僅供內部查核的來源。",
       localizedContent: "訪客頁面文案", localizedContentIntro: "只需填寫一次，中文或英文均可。按上方的「翻譯成所有語言」，系統會填好其他語言。",
       catalogueState: "供應狀態、價格與公開設定", catalogueStateIntro: "供應狀態描述藏品本身；公開設定則決定訪客能否在網站看到此記錄。",
-      brand: "品牌／製作者", model: "藏品名稱／型號", modelFamily: "系列／產品家族", modelFamilyHelp: "用於歸類相近設計，例如 Timeless、Pathfinder、Gentleman Jackpot 或 Gallery 球標。", catalogCategory: "主要分類", category: "選填次分類", releaseYear: "發售年份",
+      brand: "品牌", brandOther: "其他品牌…", brandOtherName: "輸入品牌名稱", model: "藏品名稱／型號", modelFamily: "系列／產品家族", modelFamilyHelp: "用於歸類相近設計，例如 Timeless、Pathfinder、Gentleman Jackpot 或 Gallery 球標。", catalogCategory: "主要分類", category: "選填次分類", releaseYear: "發售年份",
 
       title: "藏品標題", subtitle: "一行規格摘要", overview: "藏品介紹", collectorNotes: "收藏筆記", conditionNotes: "品相說明", provenanceText: "向訪客顯示的來源紀錄", includedItems: "隨附配件", seoTitle: "搜尋結果標題", seoDescription: "搜尋結果摘要",
-      status: "供應狀態", headMaterial: "桿頭材質", headStyle: "桿頭造型", finish: "表面處理", neckType: "桿頸形式", alignmentAid: "瞄準標記", lengthInches: "桿長（吋）", loftDegrees: "傾角（度）", lieDegrees: "Lie 角（度）", headWeightGrams: "桿頭重量（克）", shaft: "桿身", grip: "握把", headcover: "桿頭套", paintFill: "填漆", coaStatus: "原廠認證書（COA）", coaHelp: "請註明是否隨附認證書及編號，例如：隨附 — A-074011。", serialNumber: "序號／登記編號", conditionScore: "品相評分（0–10）", location: "目前所在地", provenanceSummary: "內部來源／查核備註",
+      status: "供應狀態", headMaterial: "桿頭材質", headStyle: "桿頭造型", finish: "表面處理", neckType: "桿頸形式", alignmentAid: "瞄準標記", lengthInches: "桿長（吋）", headWeightGrams: "桿頭重量（克）", shaft: "桿身", grip: "握把", headcover: "桿頭套", paintFill: "填漆", coaStatus: "原廠認證書（COA）", coaHelp: "請註明是否隨附認證書及編號，例如：隨附 — A-074011。", serialNumber: "序號／登記編號", conditionScore: "品相評分（0–10）", location: "目前所在地", provenanceSummary: "內部來源／查核備註",
       priceMode: "價格顯示方式", priceAmount: "價格金額", priceAmountHelp: "直接輸入正常金額，例如 35000；毋須換算成分。", currency: "貨幣代碼", currencyHelp: "使用三位英文字母，例如 USD、HKD、CAD 或 GBP。",
       newArrival: "新上架", newArrivalHelp: "在藏品上顯示「新上架」標籤，並列入「最新收藏」頁面。",
       featured: "列為精選藏品", featuredHelp: "公開後會在精選與收藏目錄排序中優先顯示。", published: "發布至網站", publishedHelp: "發布後訪客可看到此記錄；供應狀態若為「未公開」則仍不顯示。", saving: "儲存中…", save: "儲存藏品",
@@ -405,10 +405,10 @@ const messages = {
       collectorDetails: "收藏资料", collectorDetailsIntro: "记录随附配件、认证、品相，以及仅供内部核对的来源。",
       localizedContent: "访客页面文案", localizedContentIntro: "只需填写一次，中文或英文均可。点击上方的“翻译成所有语言”，系统会填好其他语言。",
       catalogueState: "供应状态、价格与公开设置", catalogueStateIntro: "供应状态描述藏品本身；公开设置决定访客能否在网站看到这条记录。",
-      brand: "品牌／制作者", model: "藏品名称／型号", modelFamily: "系列／产品家族", modelFamilyHelp: "用于归类相近设计，例如 Timeless、Pathfinder、Gentleman Jackpot 或 Gallery 球标。", catalogCategory: "主要分类", category: "选填次分类", releaseYear: "发售年份",
+      brand: "品牌", brandOther: "其他品牌…", brandOtherName: "输入品牌名称", model: "藏品名称／型号", modelFamily: "系列／产品家族", modelFamilyHelp: "用于归类相近设计，例如 Timeless、Pathfinder、Gentleman Jackpot 或 Gallery 球标。", catalogCategory: "主要分类", category: "选填次分类", releaseYear: "发售年份",
 
       title: "藏品标题", subtitle: "一行规格摘要", overview: "藏品介绍", collectorNotes: "收藏笔记", conditionNotes: "品相说明", provenanceText: "向访客显示的来源记录", includedItems: "随附配件", seoTitle: "搜索结果标题", seoDescription: "搜索结果摘要",
-      status: "供应状态", headMaterial: "杆头材质", headStyle: "杆头造型", finish: "表面处理", neckType: "杆颈形式", alignmentAid: "瞄准标记", lengthInches: "杆长（英寸）", loftDegrees: "倾角（度）", lieDegrees: "Lie 角（度）", headWeightGrams: "杆头重量（克）", shaft: "杆身", grip: "握把", headcover: "杆头套", paintFill: "填漆", coaStatus: "原厂认证书（COA）", coaHelp: "请注明是否随附认证书及编号，例如：随附 — A-074011。", serialNumber: "序号／登记编号", conditionScore: "品相评分（0–10）", location: "目前所在地", provenanceSummary: "内部来源／核对备注",
+      status: "供应状态", headMaterial: "杆头材质", headStyle: "杆头造型", finish: "表面处理", neckType: "杆颈形式", alignmentAid: "瞄准标记", lengthInches: "杆长（英寸）", headWeightGrams: "杆头重量（克）", shaft: "杆身", grip: "握把", headcover: "杆头套", paintFill: "填漆", coaStatus: "原厂认证书（COA）", coaHelp: "请注明是否随附认证书及编号，例如：随附 — A-074011。", serialNumber: "序号／登记编号", conditionScore: "品相评分（0–10）", location: "目前所在地", provenanceSummary: "内部来源／核对备注",
       priceMode: "价格显示方式", priceAmount: "价格金额", priceAmountHelp: "直接输入正常金额，例如 35000；无需换算成分。", currency: "货币代码", currencyHelp: "使用三位英文字母，例如 USD、HKD、CAD 或 GBP。",
       newArrival: "新上架", newArrivalHelp: "在藏品上显示“新上架”标签，并列入“最新收藏”页面。",
       featured: "列为精选藏品", featuredHelp: "公开后会在精选与收藏目录排序中优先显示。", published: "发布到网站", publishedHelp: "发布后访客可以看到这条记录；供应状态若为“未公开”则仍不显示。", saving: "保存中…", save: "保存藏品",

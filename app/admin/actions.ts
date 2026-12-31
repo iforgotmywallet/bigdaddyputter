@@ -99,8 +99,6 @@ export async function savePutterAction(_previous: AdminActionState, formData: Fo
     neckType: isPutter ? emptyToNull(data.neckType) : null,
     alignmentAid: isPutter ? emptyToNull(data.alignmentAid) : null,
     lengthInches: isPutter ? emptyToNull(data.lengthInches) : null,
-    loftDegrees: isPutter ? emptyToNull(data.loftDegrees) : null,
-    lieDegrees: isPutter ? emptyToNull(data.lieDegrees) : null,
     headWeightGrams: isPutter ? emptyToNull(data.headWeightGrams) : null,
     shaft: isPutter ? emptyToNull(data.shaft) : null,
     grip: isPutter ? emptyToNull(data.grip) : null,

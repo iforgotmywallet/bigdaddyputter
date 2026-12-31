@@ -53,7 +53,7 @@ export const id = {
     categoryCount: "barang", allItems: "Semua barang", browseCategory: "Lihat kategori", filters: "Filter", searchByName: "Cari berdasarkan nama",
     availability: "Ketersediaan", brand: "Merek", material: "Bahan", headStyle: "Bentuk kepala stik", year: "Tahun",
     category: "Kategori", sort: "Urutkan", results: "barang", noResults: "Tidak ada barang yang sesuai dengan pilihan Anda.",
-    sortOptions: { featured: "Pilihan kolektor", newest: "Terakhir ditambahkan", model: "Nama barang", year: "Tahun rilis terbaru", price: "Harga", availability: "Ketersediaan" },
+    sortOptions: { featured: "Pilihan kolektor", newest: "Terakhir ditambahkan", model: "Nama barang", year: "Tahun rilis terbaru", price: "Harga terendah", price_desc: "Harga tertinggi", availability: "Ketersediaan" },
   },
   product: {
     overview: "Ringkasan", collectorNotes: "Catatan kolektor", condition: "Kondisi", provenance: "Asal-usul", included: "Kelengkapan",
@@ -67,7 +67,7 @@ export const id = {
     specLabels: {
       brand: "Produsen", model: "Model", modelFamily: "Seri / lini produk", category: "Kategori", releaseYear: "Tahun rilis",
       headStyle: "Bentuk kepala stik", headMaterial: "Bahan kepala stik", finish: "Lapisan akhir", neckType: "Jenis leher / hosel",
-      alignmentAid: "Penanda arah", lengthInches: "Panjang", loftDegrees: "Sudut loft", lieDegrees: "Sudut lie",
+      alignmentAid: "Penanda arah", lengthInches: "Panjang",
       headWeightGrams: "Berat kepala stik", shaft: "Batang stik", grip: "Pegangan", headcover: "Penutup kepala stik", paintFill: "Warna isian ukiran",
       coaStatus: "Sertifikat keaslian", serialNumber: "Nomor seri / registrasi", conditionScore: "Kondisi",
       productCode: "Kode produk / referensi", releaseDate: "Tanggal rilis", releaseEvent: "Peluncuran / acara",

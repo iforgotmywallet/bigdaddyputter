@@ -133,8 +133,6 @@ export const putterAdminSchema = z.object({
   neckType: optionalShortText(120),
   alignmentAid: optionalShortText(160),
   lengthInches: optionalNumber(20, 60),
-  loftDegrees: optionalNumber(-10, 20),
-  lieDegrees: optionalNumber(40, 90),
   headWeightGrams: optionalInteger(100, 1000),
   shaft: optionalShortText(160),
   grip: optionalShortText(160),

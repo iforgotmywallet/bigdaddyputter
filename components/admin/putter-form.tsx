@@ -5,12 +5,14 @@ import { flushSync, useFormStatus } from "react-dom";
 import { useRouter } from "next/navigation";
 import { deletePutterAction, savePutterAction, type AdminActionState, type ImportedListing } from "@/app/admin/actions";
 import { AdminDialog } from "@/components/admin/admin-dialog";
+import { BrandField } from "@/components/admin/brand-field";
 import { EditorToolbar } from "@/components/admin/editor-toolbar";
 import { AdminImageManager } from "@/components/admin/image-manager";
 import { ImportListingText, type ImportSource } from "@/components/admin/import-listing-text";
 import { useUnsavedChanges } from "@/components/admin/use-unsaved-changes";
 import { useListingTranslation, type LanguageTab } from "@/components/admin/use-listing-translation";
 import type { AdminPutterEditorMessages } from "@/lib/admin-i18n";
+import { DEFAULT_ITEM_BRAND } from "@/lib/constants";
 import type { AdminImageInput } from "@/lib/images/paths";
 import { fieldState, normalizeText, textFieldLimits, translatedLimit, type ListingContent, type TextField } from "@/lib/listing-content";
 import { languageNames } from "@/lib/locale-selection";
@@ -37,8 +39,6 @@ interface PutterFormData {
   neckType?: string | null;
   alignmentAid?: string | null;
   lengthInches?: number | null;
-  loftDegrees?: number | null;
-  lieDegrees?: number | null;
   headWeightGrams?: number | null;
   shaft?: string | null;
   grip?: string | null;
@@ -116,7 +116,7 @@ export function PutterForm({ data = {}, labels, locale, statusLabels, categories
   const [state, action] = useActionState(savePutterAction, initialState);
   const [selectedCategoryId, setSelectedCategoryId] = useState(data.catalogCategoryId ?? defaultCategoryId);
   const [priceMode, setPriceMode] = useState(data.priceMode ?? "hidden");
-  const [brand, setBrand] = useState(data.brand ?? "");
+  const [brand, setBrand] = useState(data.brand ?? DEFAULT_ITEM_BRAND);
   const [showOptional, setShowOptional] = useState(Boolean(data.id));
   const formRef = useRef<HTMLFormElement>(null);
   const router = useRouter();
@@ -251,11 +251,7 @@ export function PutterForm({ data = {}, labels, locale, statusLabels, categories
           </select>
           {state.errors?.catalogCategoryId && <small className="admin-field-error">{state.errors.catalogCategoryId}</small>}
         </label>
-        <label>
-          <span>{labels.brand}<RequiredMark /></span>
-          <input name="brand" value={brand} onChange={(event) => setBrand(event.target.value)} required maxLength={100} pattern=".*\S.*" aria-invalid={Boolean(state.errors?.brand)} />
-          {state.errors?.brand ? <small className="admin-field-error">{state.errors.brand}</small> : null}
-        </label>
+        <BrandField value={brand} onChange={setBrand} labels={labels} error={state.errors?.brand} />
         {text("model", labels.model, { required: true })}
       </div>
     </fieldset>
@@ -299,8 +295,6 @@ export function PutterForm({ data = {}, labels, locale, statusLabels, categories
           {text("alignmentAid", labels.alignmentAid, { placeholder: labels.examples.alignmentAid })}
           {input("headWeightGrams", labels.headWeightGrams, data.headWeightGrams, { type: "number", inputMode: "numeric", min: 100, max: 1000, step: 1 })}
           {input("lengthInches", labels.lengthInches, data.lengthInches, { type: "number", inputMode: "decimal", min: 20, max: 60, step: 0.25 })}
-          {input("loftDegrees", labels.loftDegrees, data.loftDegrees, { type: "number", inputMode: "decimal", min: -10, max: 20, step: 0.25 })}
-          {input("lieDegrees", labels.lieDegrees, data.lieDegrees, { type: "number", inputMode: "decimal", min: 40, max: 90, step: 0.25 })}
           {text("shaft", labels.shaft)}
           {text("grip", labels.grip, { className: "admin-span-2" })}
           {text("headcover", labels.headcover, { className: "admin-span-2" })}

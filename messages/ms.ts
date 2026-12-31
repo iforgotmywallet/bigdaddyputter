@@ -55,7 +55,7 @@ export const ms = {
     sort: "Susun mengikut", results: "item", noResults: "Tiada item yang sepadan dengan pilihan anda.",
     sortOptions: {
       featured: "Pilihan pengumpul", newest: "Baru ditambah", model: "Nama item",
-      year: "Tahun terkini dahulu", price: "Harga", availability: "Status",
+      year: "Tahun terkini dahulu", price: "Harga rendah ke tinggi", price_desc: "Harga tinggi ke rendah", availability: "Status",
     },
   },
   product: {
@@ -73,7 +73,7 @@ export const ms = {
     specLabels: {
       brand: "Pengeluar", model: "Model", modelFamily: "Siri model", category: "Kategori", releaseYear: "Tahun keluaran",
       headStyle: "Bentuk kepala", headMaterial: "Bahan kepala", finish: "Kemasan", neckType: "Leher / hosel",
-      alignmentAid: "Panduan penjajaran", lengthInches: "Panjang", loftDegrees: "Sudut loft", lieDegrees: "Sudut lie",
+      alignmentAid: "Panduan penjajaran", lengthInches: "Panjang",
       headWeightGrams: "Berat kepala", shaft: "Batang", grip: "Pemegang", headcover: "Sarung kepala kayu golf",
       paintFill: "Warna cat pada ukiran", coaStatus: "Sijil ketulenan", serialNumber: "No. siri / pendaftaran",
       conditionScore: "Keadaan", productCode: "Kod produk / rujukan", releaseDate: "Tarikh keluaran",

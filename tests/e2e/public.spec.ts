@@ -84,6 +84,22 @@ test("pieces that are not for sale appear only in the showcase", async ({ page }
   await expect(page.locator(".breadcrumbs a")).toHaveAttribute("href", "/en/showcase");
 });
 
+test("available items can be searched and sorted in place", async ({ page }) => {
+  await page.goto("/en/available");
+  const titles = page.locator(".product-card h3");
+  await expect(titles).toHaveCount(4);
+  await page.locator('select[name="sort"]').selectOption("price_desc");
+  await expect(page).toHaveURL(/\/en\/available\?sort=price_desc$/);
+  await expect(titles.first()).toHaveText("Northstar Tour M1");
+  await page.locator('input[name="q"]').fill("atelier");
+  await expect(titles).toHaveCount(2);
+  await page.locator('input[name="q"]').fill("nothing like this");
+  await expect(page.locator(".empty-view")).toBeVisible();
+  await page.getByRole("button", { name: "Clear" }).click();
+  await expect(page).toHaveURL(/\/en\/available$/);
+  await expect(titles).toHaveCount(4);
+});
+
 test("language selector preserves product path", async ({ page }) => { await page.goto("/zh-hant/collection/atelier-01-gss-blade"); await page.locator(".language-selector summary").click(); await page.getByRole("link", { name: "English", exact: true }).click(); await expect(page).toHaveURL(/\/en\/collection\/atelier-01-gss-blade/); });
 test("collection filters update the URL", async ({ page }) => { await page.goto("/en/collection"); await page.locator('select[name="status"]').selectOption("available"); await page.getByRole("button", { name: "Apply" }).click(); await expect(page).toHaveURL(/status=available/); });
 test("published putter loads and private putter does not", async ({ page }) => { await page.goto("/en/collection/atelier-01-gss-blade"); await expect(page.getByRole("heading", { level: 1 })).toContainText("Atelier"); const response = await page.goto("/en/collection/private-development-object"); expect(response?.status()).toBe(404); });
@@ -104,6 +120,8 @@ test.describe("authenticated admin flow", () => {
     const form = page.locator("form.admin-form");
 
     await expect(form.locator('select[name="catalogCategoryId"]:required')).toHaveValue(/\S+/);
+    await expect(form.locator('input[name="brand"]')).toHaveValue("Scotty Cameron");
+    await form.locator(".admin-brand-field select").selectOption("other");
     await form.locator('input[name="brand"]:required').fill("E2E Workshop");
     await form.locator('input[name="model"]:required').fill("Test One");
     await expect(form.locator('[name="slug"]')).toHaveCount(0);

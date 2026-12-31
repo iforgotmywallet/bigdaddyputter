@@ -53,7 +53,7 @@ export const vi = {
     categoryCount: "món", allItems: "Tất cả", browseCategory: "Xem danh mục", filters: "Bộ lọc", searchByName: "Tìm theo tên",
     availability: "Trạng thái", brand: "Thương hiệu", material: "Chất liệu", headStyle: "Dáng đầu gậy", year: "Năm",
     category: "Danh mục", sort: "Sắp xếp", results: "món", noResults: "Không tìm thấy món nào phù hợp với lựa chọn của bạn.",
-    sortOptions: { featured: "Nổi bật", newest: "Mới bổ sung", model: "Tên", year: "Năm phát hành mới nhất", price: "Giá", availability: "Trạng thái" },
+    sortOptions: { featured: "Nổi bật", newest: "Mới bổ sung", model: "Tên", year: "Năm phát hành mới nhất", price: "Giá thấp đến cao", price_desc: "Giá cao đến thấp", availability: "Trạng thái" },
   },
   product: {
     overview: "Tổng quan", collectorNotes: "Ghi chú của nhà sưu tầm", condition: "Tình trạng", provenance: "Nguồn gốc", included: "Vật phẩm đi kèm",
@@ -67,7 +67,7 @@ export const vi = {
     specLabels: {
       brand: "Nhà sản xuất", model: "Mẫu", modelFamily: "Dòng sản phẩm", category: "Danh mục", releaseYear: "Năm phát hành",
       headStyle: "Dáng đầu gậy", headMaterial: "Chất liệu đầu gậy", finish: "Lớp hoàn thiện", neckType: "Kiểu cổ gậy",
-      alignmentAid: "Dấu căn hướng", lengthInches: "Chiều dài", loftDegrees: "Góc loft", lieDegrees: "Góc lie",
+      alignmentAid: "Dấu căn hướng", lengthInches: "Chiều dài",
       headWeightGrams: "Trọng lượng đầu gậy", shaft: "Thân gậy", grip: "Tay cầm", headcover: "Bọc đầu gậy", paintFill: "Màu sơn rãnh khắc",
       coaStatus: "Giấy chứng nhận chính hãng", serialNumber: "Số sê-ri / mã đăng ký", conditionScore: "Tình trạng",
       productCode: "Mã sản phẩm / mã tham chiếu", releaseDate: "Ngày phát hành", releaseEvent: "Đợt ra mắt / sự kiện",
