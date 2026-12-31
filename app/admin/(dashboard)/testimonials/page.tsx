@@ -10,7 +10,7 @@ export default async function TestimonialsPage() {
   const m = messages.testimonials;
 
   return <>
-    <header className="admin-page-header"><div><p className="eyebrow">{m.eyebrow}</p><h1>{m.title}</h1></div></header>
+    <header className="admin-page-header"><h1>{m.title}</h1></header>
     <p className="admin-note">{m.caution}</p>
     <form className="admin-form compact" action={saveTestimonialAction}>
       <fieldset>
@@ -25,6 +25,6 @@ export default async function TestimonialsPage() {
       </fieldset>
       <button className="admin-primary" type="submit">{m.addStatement}</button>
     </form>
-    {rows.length ? <div className="admin-table">{rows.map((row) => <div className="admin-table-row" key={row.id}><span>{adminLocaleLabel(locale, row.locale)}</span><strong>{row.name}</strong><i>{row.isPublished ? messages.common.published : messages.common.draft}</i><time>{row.createdAt.toLocaleDateString(adminDateLocale(locale))}</time></div>)}</div> : <p className="admin-empty-state">{m.empty}</p>}
+    {rows.length ? <div className="admin-table admin-simple-table">{rows.map((row) => <div className="admin-table-row" key={row.id}><span>{adminLocaleLabel(locale, row.locale)}</span><strong>{row.name}</strong><i>{row.isPublished ? messages.common.published : messages.common.draft}</i><time>{row.createdAt.toLocaleDateString(adminDateLocale(locale))}</time></div>)}</div> : <p className="admin-empty-state">{m.empty}</p>}
   </>;
 }

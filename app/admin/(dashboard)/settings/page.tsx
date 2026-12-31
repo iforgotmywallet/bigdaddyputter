@@ -14,8 +14,8 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
   const saved = query.saved === "1";
   const invalid = query.error === "1";
   return <>
-    <header className="admin-page-header"><div><p className="eyebrow">{m.eyebrow}</p><h1>{m.title}</h1></div></header>
-    {saved ? <p className="admin-alert">{m.saved}</p> : null}
+    <header className="admin-page-header"><h1>{m.title}</h1></header>
+    {saved ? <p className="admin-alert" role="status">{m.saved}</p> : null}
     {invalid ? <p className="admin-alert error">{m.invalid}</p> : null}
     {!databaseReady ? <p className="admin-alert error">{m.databaseRequired}</p> : null}
     <form className="admin-form" action={saveSettingsAction}>

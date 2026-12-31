@@ -1,15 +1,15 @@
 "use server";
 
 import { and, eq } from "drizzle-orm";
-import { headers } from "next/headers";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { isLocale, parseLocalePreference } from "@/lib/locale-selection";
+import { LANGUAGE_CHOICE_COOKIE, parseLocalePreference } from "@/lib/locale-selection";
 import { feedback } from "@/lib/i18n/feedback";
 import { getMessages } from "@/lib/i18n";
 import { revalidatePath } from "next/cache";
 import { getDb } from "@/db/client";
+import { getCustomerProfile } from "@/db/queries/customers";
 import { customerInterests, customerProfiles, customerUser, putters } from "@/db/schema";
-import { customerAuth } from "@/lib/customer-auth";
 import { getCustomerSession } from "@/lib/customer-session";
 import { customerInterestSchema, customerProfileSchema } from "@/lib/validation/customer";
 
@@ -32,7 +32,7 @@ export async function updateCustomerProfileAction(
   const pageLocale = parseLocalePreference(String(formData.get("locale")), "en");
   const messages = feedback[pageLocale];
   const session = await getCustomerSession();
-  if (!session) return { status: "error", message: messages.signIn };
+  if (!session) redirect(`/${pageLocale}/account/login?next=/${pageLocale}/account`);
 
   const result = customerProfileSchema.safeParse({
     name: formData.get("name"),
@@ -43,78 +43,72 @@ export async function updateCustomerProfileAction(
     marketingOptIn: formData.get("marketingOptIn") === "on",
   });
   if (!result.success) {
+    const copy = getMessages(pageLocale);
     const fields = result.error.flatten().fieldErrors;
     return {
       status: "error",
       message: messages.checkFields,
-      errors: Object.fromEntries(Object.keys(fields).map((key) => [key, getMessages(pageLocale).contact.invalidField])),
+      errors: Object.fromEntries(Object.keys(fields).map((key) => [key, key === "phone" ? copy.account.contactMissing : copy.contact.invalidField])),
     };
   }
 
-  const data = result.data;
-  const db = getDb();
-  await db.update(customerUser).set({ name: data.name, updatedAt: new Date() }).where(eq(customerUser.id, session.user.id));
-  await db.insert(customerProfiles).values({
-    userId: session.user.id,
-    preferredLocale: data.preferredLocale,
-    countryRegion: data.countryRegion || null,
-    phone: data.phone || null,
-    contactPreference: data.contactPreference,
-    marketingOptIn: data.marketingOptIn,
-    updatedAt: new Date(),
-  }).onConflictDoUpdate({
-    target: customerProfiles.userId,
-    set: {
-      preferredLocale: data.preferredLocale,
-      countryRegion: data.countryRegion || null,
-      phone: data.phone || null,
-      contactPreference: data.contactPreference,
-      marketingOptIn: data.marketingOptIn,
-      updatedAt: new Date(),
-    },
-  });
+  const { name, ...fields } = result.data;
+  const profile = { ...fields, countryRegion: fields.countryRegion || null, phone: fields.phone || null, updatedAt: new Date() };
+  let previousLocale;
+  try {
+    const db = getDb();
+    previousLocale = (await getCustomerProfile(session.user.id, pageLocale)).preferredLocale;
+    await db.update(customerUser).set({ name, updatedAt: new Date() }).where(eq(customerUser.id, session.user.id));
+    await db.insert(customerProfiles).values({ userId: session.user.id, ...profile })
+      .onConflictDoUpdate({ target: customerProfiles.userId, set: profile });
+  } catch (error) {
+    console.error("Unable to save customer profile", error);
+    return { status: "error", message: getMessages(pageLocale).ui.genericError };
+  }
+
+  // A newly chosen language takes effect now and is remembered on this device, like the header's language menu.
+  if (fields.preferredLocale !== previousLocale) {
+    (await cookies()).set(LANGUAGE_CHOICE_COOKIE, fields.preferredLocale, { httpOnly: false, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 365 });
+    if (fields.preferredLocale !== pageLocale) redirect(`/${fields.preferredLocale}/account?saved=1`);
+  }
   revalidatePath(`/${pageLocale}/account`);
   return { status: "success", message: messages.profileSaved };
 }
 
-export async function toggleCustomerInterestAction(
+/** Saves or removes as asked, so a page left open in another tab cannot do the opposite. */
+export async function setCustomerInterestAction(
   previous: InterestActionState,
   formData: FormData,
 ): Promise<InterestActionState> {
   const pageLocale = parseLocalePreference(String(formData.get("locale")), "en");
   const messages = feedback[pageLocale];
   const session = await getCustomerSession();
-  if (!session) return { status: "error", message: messages.signIn, interested: previous.interested };
   const result = customerInterestSchema.safeParse({
     putterId: formData.get("putterId"),
     locale: formData.get("locale"),
     slug: formData.get("slug"),
+    intent: formData.get("intent"),
   });
   if (!result.success) return { status: "error", message: messages.interestError, interested: previous.interested };
 
-  const { putterId, locale, slug } = result.data;
-  const db = getDb();
-  const [published] = await db.select({ id: putters.id }).from(putters)
-    .where(and(eq(putters.id, putterId), eq(putters.isPublished, true)))
-    .limit(1);
-  if (!published) return { status: "error", message: messages.unavailable, interested: previous.interested };
-
-  const [existing] = await db.select({ putterId: customerInterests.putterId }).from(customerInterests)
-    .where(and(eq(customerInterests.userId, session.user.id), eq(customerInterests.putterId, putterId)))
-    .limit(1);
-  const interested = !existing;
-  if (existing) {
-    await db.delete(customerInterests).where(and(eq(customerInterests.userId, session.user.id), eq(customerInterests.putterId, putterId)));
-  } else {
-    await db.insert(customerInterests).values({ userId: session.user.id, putterId }).onConflictDoNothing();
+  const { putterId, locale, slug, intent } = result.data;
+  if (!session) redirect(`/${locale}/account/login?next=/${locale}/collection/${slug}`);
+  try {
+    const db = getDb();
+    if (intent === "remove") {
+      await db.delete(customerInterests).where(and(eq(customerInterests.userId, session.user.id), eq(customerInterests.putterId, putterId)));
+    } else {
+      const [published] = await db.select({ id: putters.id }).from(putters)
+        .where(and(eq(putters.id, putterId), eq(putters.isPublished, true)))
+        .limit(1);
+      if (!published) return { status: "error", message: messages.unavailable, interested: previous.interested };
+      await db.insert(customerInterests).values({ userId: session.user.id, putterId }).onConflictDoNothing();
+    }
+  } catch (error) {
+    console.error("Unable to update customer interest", error);
+    return { status: "error", message: messages.interestError, interested: previous.interested };
   }
   revalidatePath(`/${locale}/collection/${slug}`);
   revalidatePath(`/${locale}/account`);
-  return { status: "success", message: "", interested };
-}
-
-export async function signOutCustomerAction(formData: FormData) {
-  const locale = String(formData.get("locale") ?? "en");
-  await customerAuth.api.signOut({ headers: await headers() });
-  redirect(`/${isLocale(locale) ? locale : "en"}`);
+  return { status: "success", message: "", interested: intent === "add" };
 }

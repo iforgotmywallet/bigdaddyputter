@@ -1,7 +1,6 @@
 import { saveCatalogCategoryAction } from "@/app/admin/actions";
 import { getCatalogCategories } from "@/db/queries/categories";
 import { hasDatabase } from "@/db/client";
-import { formatAdminMessage } from "@/lib/admin-i18n";
 import { getAdminLanguage } from "@/lib/admin-language";
 import type { CatalogCategory } from "@/lib/types";
 
@@ -16,7 +15,6 @@ function CategoryFields({ category, labels }: { category?: CatalogCategory; labe
       <label><span>{labels.nameZhHans}</span><input name="nameZhHans" defaultValue={category?.name["zh-hans"] ?? ""} required /></label>
       <label><span>{labels.nameEn}</span><input name="nameEn" defaultValue={category?.name.en ?? ""} required /></label>
       <label><span>{labels.displayOrder}</span><input type="number" name="displayOrder" min="0" max="999" defaultValue={category?.displayOrder ?? 10} required /></label>
-      <span />
       <label className="admin-span-3"><span>{labels.descriptionZhHant}</span><textarea name="descriptionZhHant" defaultValue={category?.description["zh-hant"] ?? ""} rows={2} /></label>
       <label className="admin-span-3"><span>{labels.descriptionZhHans}</span><textarea name="descriptionZhHans" defaultValue={category?.description["zh-hans"] ?? ""} rows={2} /></label>
       <label className="admin-span-3"><span>{labels.descriptionEn}</span><textarea name="descriptionEn" defaultValue={category?.description.en ?? ""} rows={2} /></label>
@@ -29,33 +27,32 @@ function CategoryFields({ category, labels }: { category?: CatalogCategory; labe
 }
 
 export default async function AdminCategoriesPage({ searchParams }: { searchParams: Promise<{ saved?: string; error?: string }> }) {
-  const [categories, { messages }] = await Promise.all([getCatalogCategories({ includeInactive: true }), getAdminLanguage()]);
+  const [categories, { locale, messages }] = await Promise.all([getCatalogCategories({ includeInactive: true }), getAdminLanguage()]);
   const query = await searchParams;
   const m = messages.categories;
   const databaseReady = hasDatabase();
   return <>
-    <header className="admin-page-header"><div><p className="eyebrow">{formatAdminMessage(m.eyebrow, { count: categories.length })}</p><h1>{m.title}</h1></div></header>
+    <header className="admin-page-header"><h1>{m.title}</h1></header>
     <p className="admin-note">{m.intro}</p>
-    {query.saved === "1" ? <p className="admin-alert">{m.saved}</p> : null}
+    {query.saved === "1" ? <p className="admin-alert" role="status">{m.saved}</p> : null}
     {query.error === "1" ? <p className="admin-alert error">{m.invalid}</p> : null}
     {!databaseReady ? <p className="admin-alert error">{m.databaseRequired}</p> : null}
-    <section className="admin-category-section">
-      <h2>{m.addTitle}</h2>
-      <form className="admin-form admin-category-form" action={saveCatalogCategoryAction}>
-        <fieldset disabled={!databaseReady}><CategoryFields labels={m} /></fieldset>
-        <button className="admin-primary" type="submit" disabled={!databaseReady}>{m.saveNew}</button>
-      </form>
-    </section>
-    <section className="admin-category-section">
-      <h2>{m.editTitle}</h2>
+    <section>
       <div className="admin-category-list">
-        {categories.map((category) => <details className="admin-category-record" key={category.id} open={category.isDefault}>
-          <summary><strong>{category.name.en}</strong><span>/{category.slug}</span>{category.isDefault ? <b>{m.default}</b> : null}</summary>
+        {categories.map((category) => <details className="admin-category-record" key={category.id}>
+          <summary><strong>{category.name[locale]}</strong><span>{category.isDefault ? <b>{m.default}</b> : null}{category.isActive ? null : <b className="is-hidden">{m.hidden}</b>}</span></summary>
           <form className="admin-form admin-category-form" action={saveCatalogCategoryAction}>
             <fieldset disabled={!databaseReady}><CategoryFields category={category} labels={m} /></fieldset>
-            <button className="admin-secondary" type="submit" disabled={!databaseReady}>{m.save}</button>
+            <button className="admin-primary" type="submit" disabled={!databaseReady}>{m.save}</button>
           </form>
         </details>)}
+        <details className="admin-category-record is-new" open={!categories.length}>
+          <summary><strong>{m.addTitle}</strong></summary>
+          <form className="admin-form admin-category-form" action={saveCatalogCategoryAction}>
+            <fieldset disabled={!databaseReady}><CategoryFields labels={m} /></fieldset>
+            <button className="admin-primary" type="submit" disabled={!databaseReady}>{m.saveNew}</button>
+          </form>
+        </details>
       </div>
     </section>
   </>;

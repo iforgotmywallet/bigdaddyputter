@@ -3,7 +3,7 @@ import { RefineBar } from "@/components/collection/refine-bar";
 import { SubsetPage } from "@/components/collection/subset-page";
 import { getCatalogCategories } from "@/db/queries/categories";
 import { filterPublishedPutters, getPublishedPutters } from "@/db/queries/putters";
-import { statusOrder } from "@/lib/formatting";
+import { itemCount, statusOrder } from "@/lib/formatting";
 import { getMessages, requireLocale } from "@/lib/i18n";
 import { categoryCopy } from "@/lib/i18n/catalogue";
 import { parseCollectionFilters } from "@/lib/validation/collection";
@@ -30,6 +30,13 @@ export default async function Available({ params, searchParams }: { params: Prom
   const putters = filterPublishedPutters(items, filters, locale);
   if (filters.sort === "featured") putters.sort((a, b) => statusOrder[a.status] - statusOrder[b.status]);
   return <SubsetPage locale={locale} eyebrow={m.ui.availableEyebrow} title={m.nav.available} intro={m.home.contactText} putters={putters} empty={m.collection.noResults}>
-    {items.length ? <RefineBar filters={filters} categories={categories.map((item) => ({ slug: item.slug, name: categoryCopy(item, locale).name }))} sorts={sorts.map((value) => ({ value, label: m.collection.sortOptions[value] }))} resultText={`${putters.length} ${m.collection.results}`} labels={{ search: m.common.search, placeholder: m.collection.searchByName, category: m.collection.category, all: m.common.all, sort: m.collection.sort, clear: m.common.clear }} /> : null}
+    {items.length ? <RefineBar
+      search={search ?? ""} resultText={itemCount(putters.length, m.collection.results, locale)}
+      labels={{ search: m.common.search, placeholder: m.collection.searchByName, clear: m.common.clear }}
+      selects={[
+        { name: "category", label: m.collection.category, value: filters.category ?? "", options: [{ value: "", label: m.common.all }, ...categories.map((item) => ({ value: item.slug, label: categoryCopy(item, locale).name }))] },
+        { name: "sort", label: m.collection.sort, value: filters.sort, options: sorts.map((value) => ({ value, label: m.collection.sortOptions[value] })) },
+      ]}
+    /> : null}
   </SubsetPage>;
 }

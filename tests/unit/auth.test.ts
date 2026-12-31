@@ -38,7 +38,7 @@ describe("admin and customer session separation", () => {
 });
 
 describe("unified admin locale", () => {
-  it("renders Traditional Chinese owner copy", () => expect(getAdminMessages("zh-hant").dashboard.title).toBe("收藏管理台"));
+  it("renders Traditional Chinese owner copy", () => expect(getAdminMessages("zh-hant").dashboard.title).toBe("總覽"));
   it("renders Simplified Chinese status labels", () => expect(adminStatusLabel("zh-hans", "available")).toBe("可供购买"));
   it("localizes the Simplified Chinese putter editor", () => {
     const editor = getAdminMessages("zh-hans").putterEditor;
@@ -50,7 +50,7 @@ describe("unified admin locale", () => {
   });
   it("localizes every Simplified Chinese admin tab", () => {
     const messages = getAdminMessages("zh-hans");
-    expect(messages.dashboard.title).toBe("收藏管理台");
+    expect(messages.dashboard.title).toBe("总览");
     expect(messages.putters.title).toBe("藏品管理");
     expect(messages.categories.title).toBe("分类管理");
     expect(messages.inquiries.title).toBe("客户咨询");

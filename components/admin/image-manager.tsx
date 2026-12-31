@@ -240,7 +240,7 @@ export function AdminImageManager({ initialImages = [], labels, saveResult }: Ad
       <input type="hidden" name="imagesJson" value={JSON.stringify(images)} />
       <div className="admin-image-heading">
         <p>{formatMessage(labels.intro, { max: MAX_IMAGES })}</p>
-        <span className="admin-image-count"><strong>{String(images.length).padStart(2, "0")}</strong> / {MAX_IMAGES}</span>
+        <span className="admin-image-count"><strong>{images.length}</strong> / {MAX_IMAGES}</span>
       </div>
 
       <div
@@ -265,7 +265,7 @@ export function AdminImageManager({ initialImages = [], labels, saveResult }: Ad
             <article className="admin-image-card" key={keyFor(image)}>
               <div className="admin-image-preview">
                 {isVideoSource(image.src) ? <ProductVideo src={image.src} label={labels.video} /> : <Image src={image.src} alt="" fill sizes="(max-width: 700px) 44vw, 220px" />}
-                {isVideoSource(image.src) ? null : <span>{String(index + 1).padStart(2, "0")}</span>}
+                {isVideoSource(image.src) ? null : <span>{index + 1}</span>}
                 {index === cover ? <strong>{labels.primary}</strong> : null}
               </div>
               <div className="admin-image-meta">

@@ -31,10 +31,10 @@ describe("customer account validation", () => {
   it.each(visitorOnlyLocales)("accepts %s for customer preferences and saved items", (locale) => {
     const profile = { name: "Ethan Collector", preferredLocale: locale, countryRegion: "", phone: "", contactPreference: "email", marketingOptIn: false };
     expect(customerProfileSchema.parse(profile).preferredLocale).toBe(locale);
-    expect(customerInterestSchema.parse({ putterId: "58d7ce9a-823d-435d-b7e6-177b9344433b", locale, slug: "demo-item" }).locale).toBe(locale);
+    expect(customerInterestSchema.parse({ intent: "add", putterId: "58d7ce9a-823d-435d-b7e6-177b9344433b", locale, slug: "demo-item" }).locale).toBe(locale);
   });
   it("accepts bounded profile settings", () => expect(customerProfileSchema.safeParse({ name: "Ethan Collector", preferredLocale: "en", countryRegion: "Hong Kong", phone: "+852 5555 5555", contactPreference: "whatsapp", marketingOptIn: false }).success).toBe(true));
-  it("rejects forged interest identifiers", () => expect(customerInterestSchema.safeParse({ putterId: "not-a-uuid", locale: "en", slug: "../private" }).success).toBe(false));
+  it("rejects forged interest identifiers", () => expect(customerInterestSchema.safeParse({ intent: "add", putterId: "not-a-uuid", locale: "en", slug: "../private" }).success).toBe(false));
 });
 
 describe("admin site settings validation", () => {

@@ -1,5 +1,6 @@
 import { categoryCopy, productCopy } from "@/lib/i18n/catalogue";
 import { stillSource } from "@/lib/images/paths";
+import { itemCount } from "@/lib/formatting";
 import { isAdminLocale } from "@/lib/locale-selection";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,8 +17,8 @@ export function CategoryGrid({ categories, items, locale, countLabel, browseLabe
           {cover ? <Image src={stillSource(cover.src)} alt={isAdminLocale(locale) ? cover.alt[locale] : productCopy(categoryItems[0], locale).title} width={cover.width} height={cover.height} sizes="(max-width: 700px) 50vw, 25vw" priority={index < 2} /> : <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>}
         </Link>
         <div className="category-card-copy">
-          <p>{String(categoryItems.length).padStart(2, "0")} {countLabel}</p>
-          <h2><Link href={`/${locale}/collection/category/${category.slug}`}>{copy.name}</Link></h2>
+          <p>{itemCount(categoryItems.length, countLabel, locale)}</p>
+          <h3><Link href={`/${locale}/collection/category/${category.slug}`}>{copy.name}</Link></h3>
           <span>{copy.description}</span>
         </div>
       </article>;

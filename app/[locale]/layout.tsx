@@ -18,6 +18,6 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   return <>
     <Header locale={locale} logoText={settings.logoText} announcement={settings.announcementEnabled ? copy.announcement : undefined} labels={m.nav} utilityLabels={m.ui} adminSessionLabels={m.adminSession} customerAuthEnabled={isCustomerAuthConfigured()} />
     <main id="main">{children}</main>
-    <Footer locale={locale} location={copy.location} brandName={settings.brandName} logoText={settings.logoText} note={m.footer.note} rights={m.footer.rights} admin={m.footer.admin} privacy={m.ui.privacy} />
+    <Footer locale={locale} location={copy.location} brandName={settings.brandName} logoText={settings.logoText} note={m.footer.note} rights={m.footer.rights} admin={m.footer.admin} privacy={m.ui.privacy} navigation={m.ui.primaryNavigation} links={[["/collection", m.nav.collection], ["/new-arrivals", m.nav.newArrivals], ["/available", m.nav.available], ["/showcase", m.nav.showcase], ["/about", m.nav.about], ["/contact", m.nav.contact]]} />
   </>;
 }

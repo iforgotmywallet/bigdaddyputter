@@ -30,6 +30,20 @@ export async function getCustomerProfile(userId: string, fallbackLocale: Locale)
   };
 }
 
+export interface InquiryContact {
+  name: string;
+  contactMethod: CustomerProfile["contactPreference"];
+  contactValue: string;
+  countryRegion: string;
+}
+
+/** A signed-in customer's own details, to fill in the inquiry form for them. */
+export async function getInquiryContact(user: { id: string; name: string; email: string }, locale: Locale): Promise<InquiryContact> {
+  const { contactPreference, phone, countryRegion } = await getCustomerProfile(user.id, locale);
+  const usePhone = contactPreference !== "email" && phone;
+  return { name: user.name, contactMethod: usePhone ? contactPreference : "email", contactValue: usePhone ? phone : user.email, countryRegion };
+}
+
 export async function getCustomerInterestIds(userId: string) {
   const rows = await getDb().select({ putterId: customerInterests.putterId })
     .from(customerInterests)

@@ -12,6 +12,7 @@ import { catalogCategories, inquiries, putterImages, putters, putterTranslations
 import { clearAdminSession, createAdminSession, requireAdmin } from "@/lib/auth/session";
 import { publicAdminLogoutDestination } from "@/lib/auth/admin-access";
 import { adminLoginSchema, catalogCategoryAdminSchema, putterAdminSchema, siteSettingsAdminSchema } from "@/lib/validation/admin";
+import { getAdminLanguage } from "@/lib/admin-language";
 import { getAdminMessages } from "@/lib/admin-i18n";
 import { MEDIA_ORIGIN } from "@/lib/images/bucket";
 import { deleteUnreferencedMedia } from "@/lib/images/media-cleanup";
@@ -209,11 +210,19 @@ export async function deletePutterAction(formData: FormData) {
   refreshCollectionItem(slug); redirect("/admin/putters");
 }
 
-export async function updateInquiryAction(formData: FormData) {
-  await requireAdmin(); if (!hasDatabase()) return;
+export async function updateInquiryAction(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
+  await requireAdmin();
+  const m = (await getAdminLanguage()).messages.inquiries;
   const id = String(formData.get("id")); const status = String(formData.get("status")); const note = String(formData.get("internalNote") ?? "").slice(0, 4000);
-  if (!id || !["new", "contacted", "closed"].includes(status)) return;
-  await getDb().update(inquiries).set({ status, internalNote: note || null, updatedAt: new Date() }).where(eq(inquiries.id, id)); revalidatePath("/admin/inquiries");
+  if (!hasDatabase() || !id || !["new", "contacted", "closed"].includes(status)) return { status: "error", message: m.updateFailed };
+  try {
+    await getDb().update(inquiries).set({ status, internalNote: note || null, updatedAt: new Date() }).where(eq(inquiries.id, id));
+  } catch (error) {
+    console.error("Unable to update inquiry", error);
+    return { status: "error", message: m.updateFailed };
+  }
+  revalidatePath("/admin", "layout");
+  return { status: "success", message: m.updated };
 }
 
 export async function saveTestimonialAction(formData: FormData) {

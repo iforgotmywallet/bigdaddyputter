@@ -14,6 +14,6 @@ export const inquirySchema = z.object({
   sourceUrl: z.string().url().max(500).optional().or(z.literal("")),
   consent: z.literal("on"),
   company: z.string().max(0, "Spam detected").optional(),
-});
+}).refine(({ contactMethod, contactValue }) => contactMethod !== "email" || z.email().safeParse(contactValue).success, { path: ["contactValue"], message: "Enter a valid email address" });
 
 export type InquiryInput = z.infer<typeof inquirySchema>;

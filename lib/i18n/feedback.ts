@@ -4,7 +4,6 @@ interface VisitorFeedback {
   skip: string;
   notFound: string;
   back: string;
-  signIn: string;
   checkFields: string;
   profileSaved: string;
   interestError: string;
@@ -18,7 +17,6 @@ export const feedback = {
     skip: "跳至主要內容",
     notFound: "找不到此頁面",
     back: "返回收藏",
-    signIn: "請重新登入。",
     checkFields: "請檢查標示的欄位。",
     profileSaved: "已儲存個人檔案設定。",
     interestError: "無法儲存這件藏品。",
@@ -30,7 +28,6 @@ export const feedback = {
     skip: "跳至主要内容",
     notFound: "找不到此页面",
     back: "返回收藏",
-    signIn: "请重新登录。",
     checkFields: "请检查标记的字段。",
     profileSaved: "个人资料设置已保存。",
     interestError: "无法保存这件藏品。",
@@ -42,7 +39,6 @@ export const feedback = {
     skip: "Skip to content",
     notFound: "Page not found",
     back: "Return to collection",
-    signIn: "Please sign in again.",
     checkFields: "Please review the highlighted fields.",
     profileSaved: "Profile settings saved.",
     interestError: "This item could not be saved.",
@@ -54,7 +50,6 @@ export const feedback = {
     skip: "Chuyển đến nội dung chính",
     notFound: "Không tìm thấy trang",
     back: "Quay lại bộ sưu tập",
-    signIn: "Vui lòng đăng nhập lại.",
     checkFields: "Vui lòng kiểm tra lại các mục được đánh dấu.",
     profileSaved: "Đã lưu cài đặt hồ sơ.",
     interestError: "Không thể lưu món đồ này.",
@@ -66,7 +61,6 @@ export const feedback = {
     skip: "ข้ามไปยังเนื้อหาหลัก",
     notFound: "ไม่พบหน้าที่ต้องการ",
     back: "กลับไปยังคอลเลกชัน",
-    signIn: "โปรดเข้าสู่ระบบอีกครั้ง",
     checkFields: "โปรดตรวจสอบช่องที่ทำเครื่องหมายไว้",
     profileSaved: "บันทึกการตั้งค่าโปรไฟล์แล้ว",
     interestError: "ไม่สามารถบันทึกของสะสมชิ้นนี้ได้",
@@ -78,7 +72,6 @@ export const feedback = {
     skip: "Langkau ke kandungan utama",
     notFound: "Halaman tidak ditemui",
     back: "Kembali ke koleksi",
-    signIn: "Sila log masuk semula.",
     checkFields: "Sila semak ruangan yang ditandakan.",
     profileSaved: "Tetapan profil telah disimpan.",
     interestError: "Item ini tidak dapat disimpan.",
@@ -90,7 +83,6 @@ export const feedback = {
     skip: "Langsung ke konten utama",
     notFound: "Halaman tidak ditemukan",
     back: "Kembali ke koleksi",
-    signIn: "Silakan masuk kembali.",
     checkFields: "Periksa kembali kolom yang ditandai.",
     profileSaved: "Pengaturan profil berhasil disimpan.",
     interestError: "Item ini tidak dapat disimpan.",

@@ -23,4 +23,9 @@ export function getConditionLabel(score: number | undefined, locale: Locale) {
   return `${descriptor} · ${score.toLocaleString(localeMap[locale], { minimumFractionDigits: 1, maximumFractionDigits: 1 })}/10`;
 }
 
+/** Of the seven languages, only English changes the noun for a single item. */
+export function itemCount(count: number, word: string, locale: Locale) {
+  return `${count} ${locale === "en" && count === 1 ? word.replace(/s$/, "") : word}`;
+}
+
 export const statusOrder: Record<PutterStatus, number> = { available: 0, reserved: 1, display_only: 2, sold: 3, private: 4 };
