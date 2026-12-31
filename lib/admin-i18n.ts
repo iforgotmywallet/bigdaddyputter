@@ -233,7 +233,7 @@ const messages = {
       newArrival: "New arrival", newArrivalHelp: "Shows a New arrival tag on the item and lists it on the New Arrivals page.",
       featured: "Feature in the catalogue", featuredHelp: "Raises this item in curated collection views after it is published.", published: "Publish to the website", publishedHelp: "Makes the record visible to visitors unless its availability is Private.", saving: "Saving…", save: "Save item",
       titleHelp: "Leave blank to use the maker and model.",
-      internal: { title: "Internal record", onlyYou: "Only you see this", visitors: "Visitors see this", intro: "For your own records. Notes here never appear on the site. For the certificate and serial number, visitors only see that one is on record, never the number.", visitorsSee: "Visitors see:", onRecord: "On record", nothing: "Nothing" },
+      internal: { title: "Internal record", onlyYou: "Only you see this", visitors: "Visitors see this", intro: "For your own records. Notes here never appear on the site. For the certificate and serial number, visitors only see a blurred placeholder with a lock icon, never the number.", visitorsSee: "Visitors see:", onRecord: "On record", nothing: "Nothing" },
       importText: { label: "Import text from an existing listing", placeholder: "Choose a listing", import: "Import text", importing: "Importing…", help: "Fills in the text, specifications and translations. Photos, price and the internal record are not copied.", done: "Imported text from “{name}”. Check that it matches this item.", undo: "Undo", failed: "The text could not be imported. Please try again." },
       toolbar: { more: "More actions", unsaved: "Not saved yet", saved: "Saved", copyTitle: "Duplicate item", copyNotice: "This is a copy of “{name}”. It is created only when you save. Check the serial number, certificate and photos.", leaveTitle: "Leave without saving?", leaveIntro: "Your changes on this page have not been saved.", stay: "Keep editing", leave: "Leave without saving" },
       languages: {
@@ -325,7 +325,7 @@ const messages = {
       newArrival: "新上架", newArrivalHelp: "在藏品上顯示「新上架」標籤，並列入「最新收藏」頁面。",
       featured: "列為精選藏品", featuredHelp: "公開後會在精選與收藏目錄排序中優先顯示。", published: "發布至網站", publishedHelp: "發布後訪客可看到此記錄；供應狀態若為「未公開」則仍不顯示。", saving: "儲存中…", save: "儲存藏品",
       titleHelp: "留空時會使用品牌及型號。",
-      internal: { title: "內部紀錄", onlyYou: "只有您看到", visitors: "訪客可見", intro: "供您自己存檔，這裡的筆記不會在網站上顯示。至於認證書和序號，訪客只會看到「已有紀錄」，不會看到號碼。", visitorsSee: "訪客看到：", onRecord: "已有紀錄", nothing: "不顯示" },
+      internal: { title: "內部紀錄", onlyYou: "只有您看到", visitors: "訪客可見", intro: "供您自己存檔，這裡的筆記不會在網站上顯示。至於認證書和序號，訪客只會看到模糊號碼和鎖頭圖示，不會看到號碼。", visitorsSee: "訪客看到：", onRecord: "已有紀錄", nothing: "不顯示" },
       importText: { label: "從現有藏品匯入文字", placeholder: "選擇藏品", import: "匯入文字", importing: "匯入中…", help: "會填入文案、規格及翻譯；不會複製照片、價格及內部紀錄。", done: "已匯入「{name}」的文字。請核對內容是否符合這件藏品。", undo: "復原", failed: "無法匯入文字，請再試一次。" },
       toolbar: { more: "更多操作", unsaved: "尚未儲存", saved: "已儲存", copyTitle: "複製藏品", copyNotice: "這是「{name}」的副本，按儲存後才會建立。請核對序號、證書及照片。", leaveTitle: "要離開而不儲存嗎？", leaveIntro: "此頁的修改尚未儲存。", stay: "繼續編輯", leave: "不儲存並離開" },
       languages: {
@@ -417,7 +417,7 @@ const messages = {
       newArrival: "新上架", newArrivalHelp: "在藏品上显示“新上架”标签，并列入“最新收藏”页面。",
       featured: "列为精选藏品", featuredHelp: "公开后会在精选与收藏目录排序中优先显示。", published: "发布到网站", publishedHelp: "发布后访客可以看到这条记录；供应状态若为“未公开”则仍不显示。", saving: "保存中…", save: "保存藏品",
       titleHelp: "留空时会使用品牌和型号。",
-      internal: { title: "内部记录", onlyYou: "仅您可见", visitors: "访客可见", intro: "供您自己存档，这里的笔记不会在网站上显示。至于认证书和序号，访客只会看到“已有记录”，不会看到号码。", visitorsSee: "访客看到：", onRecord: "已有记录", nothing: "不显示" },
+      internal: { title: "内部记录", onlyYou: "仅您可见", visitors: "访客可见", intro: "供您自己存档，这里的笔记不会在网站上显示。至于认证书和序号，访客只会看到模糊号码和锁形图标，不会看到号码。", visitorsSee: "访客看到：", onRecord: "已有记录", nothing: "不显示" },
       importText: { label: "从现有藏品导入文字", placeholder: "选择藏品", import: "导入文字", importing: "导入中…", help: "会填入文案、规格和翻译；不会复制照片、价格和内部记录。", done: "已导入“{name}”的文字。请核对内容是否符合这件藏品。", undo: "撤销", failed: "无法导入文字，请重试。" },
       toolbar: { more: "更多操作", unsaved: "尚未保存", saved: "已保存", copyTitle: "复制藏品", copyNotice: "这是“{name}”的副本，点击保存后才会创建。请核对序列号、证书和照片。", leaveTitle: "要离开而不保存吗？", leaveIntro: "此页面的修改尚未保存。", stay: "继续编辑", leave: "不保存并离开" },
       languages: {
